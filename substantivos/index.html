@@ -5,19 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Substantivos por sentido</title>
 <style>
-/* Mesmas cores do app de rimas (exp/index.html), claro e escuro */
+/* Mesmas cores do app de rimas (exp/index.html), claro e escuro.
+   Segue o tema do aparelho, ou o data-theme que o visualizador puser na raiz. */
 :root {
+  color-scheme:light dark;
   --primary:#1A252C; --accent:#E74C3C; --bg:#F0F3F4; --surface:#FFFFFF;
   --border:#DFE6EC; --text:#2C3E50; --muted:#7F8C8D; --mark:#FDEBD0;
   --c1:#27AE60; --c2:#2980B9; --c3:#8E44AD; --c4:#E67E22; --c5:#95A5A6;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme=light]) {
     --primary:#E8ECEF; --bg:#181C20; --surface:#23282E; --border:#3A4048;
     --text:#D5DBE0; --muted:#8A949E; --mark:#5A4520;
     --c1:#2ECC71; --c2:#3498DB; --c3:#9B59B6; --c4:#F39C12; --c5:#7F8C8D;
   }
 }
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --primary:#E8ECEF; --bg:#181C20; --surface:#23282E; --border:#3A4048;
+    --text:#D5DBE0; --muted:#8A949E; --mark:#5A4520;
+    --c1:#2ECC71; --c2:#3498DB; --c3:#9B59B6; --c4:#F39C12; --c5:#7F8C8D;
+}
+:root[data-theme=light] { color-scheme:light; }
 *,*::before,*::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html, body { margin:0; padding:0; }
 body {
@@ -173,10 +182,16 @@ mark { background:var(--mark); color:inherit; border-radius:2px; }
  * Lê dic/substantivos-sentidos.csv (Palavra, Seção, Categoria, Observação) — a fonte
  * de verdade do filtro "Sentido" do app — sem alterar nada. Só leitura.
  *
- * Estado na URL (o "voltar" do celular funciona):  #c=<categoria>  ·  #c=…&p=<palavra>
- * Busca, modo e filtros ficam só na página.
+ * Funciona em dois lugares sem mudar nada:
+ *   · no repositório (substantivos/index.html): lê ../dic/…csv, "Rimas" abre ../exp/
+ *   · publicada sozinha (com o CSV ao lado): lê ./substantivos-sentidos.csv, "Rimas" abre
+ *     o app no GitHub Pages
+ * A categoria aberta fica no hash, simples (#pessoas, #doencas): o voltar do navegador
+ * funciona e o link pode ser enviado. Ficha, busca, modo e filtros ficam só na página.
  */
-const CSV_URL = '../dic/substantivos-sentidos.csv';
+const CSV_URLS = ['substantivos-sentidos.csv', '../dic/substantivos-sentidos.csv'];
+const NO_REPO = /\/substantivos\/(index\.html)?$/.test(location.pathname);
+const RIMAS = NO_REPO ? '../exp/index.html' : 'https://guitorte.github.io/ptbr/exp/index.html';
 const LIMITE_BUSCA = 1200;               // palavras mostradas de uma vez na busca geral
 const coll = new Intl.Collator('pt-BR');
 const fmt = n => n.toLocaleString('pt-BR');
@@ -249,26 +264,17 @@ const cor = S => `var(--c${Math.min(5, Math.max(1, S.num))})`;
 const ehRuido = S => S.num >= 5;
 
 /* ── Estado ── */
-const est = { q: '', modo: 'tem', claude: false, multi: false };
-function rota() {
-  const p = new URLSearchParams(location.hash.slice(1));
-  return { c: p.get('c') || '', p: p.get('p') || '' };
-}
+const est = { q: '', modo: 'tem', claude: false, multi: false, p: '' };   // p = palavra da ficha aberta
+function rota() { return { c: location.hash.slice(1), p: est.p }; }
 function ir(c, p) {
-  const h = new URLSearchParams();
-  if (c) h.set('c', c);
-  if (p) h.set('p', p);
-  const s = h.toString();
-  history.pushState({ interno: true }, '', s ? '#' + s : location.pathname + location.search);
-  render();
+  est.p = p || '';
+  const alvo = c ? '#' + c : '';
+  if (location.hash !== alvo) location.hash = alvo;   // → hashchange → render
+  else render();
 }
-function voltar() {
-  if (history.state && history.state.interno) history.back();
-  else {
-    const r = rota();
-    history.replaceState(null, '', r.p && r.c ? '#c=' + encodeURIComponent(r.c) : location.pathname + location.search);
-    render();
-  }
+function voltar() {                                     // fecha a ficha; senão, volta ao início
+  if (est.p) { est.p = ''; render(); }
+  else if (location.hash) location.hash = '';
 }
 
 function passa(L) {
@@ -372,7 +378,7 @@ function ficha(w) {
       <span class="sec">Seção ${L.cat.secao.num} · ${esc(L.cat.secao.nome)}</span>
       ${L.obs ? `<span class="obs">${esc(L.obs)}</span>` : ''}</div>`;
   }
-  h += `<div class="botoes"><a href="../exp/index.html#molde=${encodeURIComponent(nome.toLowerCase())}">Buscar rimas</a>
+  h += `<div class="botoes"><a href="${RIMAS}#molde=${encodeURIComponent(nome.toLowerCase())}">Buscar rimas</a>
     <button id="fechar">Fechar</button></div>`;
   return h;
 }
@@ -400,8 +406,9 @@ function render() {
 /* ── Eventos ── */
 $('voltar').addEventListener('click', voltar);
 $('fundo').addEventListener('click', voltar);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && rota().p) voltar(); });
-window.addEventListener('popstate', render);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && est.p) voltar(); });
+window.addEventListener('hashchange', () => { est.p = ''; render(); });
+$('link-rimas').href = RIMAS;
 
 let espera = null;
 $('busca').addEventListener('input', e => {
@@ -421,12 +428,8 @@ document.body.addEventListener('click', async e => {
   const t = e.target.closest('button');
   if (!t) return;
   if (t.dataset.c) {                         // abrir categoria (cartão, título de grupo, ficha)
-    const daFicha = !!t.closest('#ficha');
-    if (daFicha) { est.q = ''; $('busca').value = ''; }
-    if (daFicha && history.state && history.state.interno) {
-      history.replaceState({ interno: true }, '', '#c=' + encodeURIComponent(t.dataset.c));
-      render();
-    } else ir(t.dataset.c);
+    if (t.closest('#ficha')) { est.q = ''; $('busca').value = ''; }
+    ir(t.dataset.c);
   } else if (t.dataset.w) {                  // abrir ficha da palavra
     ir(rota().c, t.dataset.w);
   } else if (t.dataset.letra) {
@@ -451,10 +454,19 @@ document.body.addEventListener('click', async e => {
   }
 });
 
-fetch(CSV_URL)
-  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-  .then(t => { carregar(t); render(); })
-  .catch(err => {
+(async () => {
+  let erro = null;
+  for (const url of CSV_URLS) {              // ao lado da página, senão em ../dic/
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const t = await r.text();
+      if (!/^\uFEFF?Palavra,/.test(t)) throw new Error('não parece o CSV');
+      carregar(t); render(); return;
+    } catch (e) { erro = e; }
+  }
+  throw erro;
+})().catch(err => {
     $('main').innerHTML = `<p class="vazio">Não consegui ler <code>dic/substantivos-sentidos.csv</code> (${esc(String(err.message || err))}).<br>
       Abra pelo servidor local, como o resto do projeto: <code>python -m http.server 8000</code> → <code>/substantivos/</code></p>`;
   });
