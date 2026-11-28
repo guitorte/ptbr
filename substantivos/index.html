@@ -71,6 +71,15 @@ h1 small { font-weight:400; color:var(--muted); font-size:13px; }
 }
 .chip.sel { border-color:var(--accent); }
 .chip .n { opacity:.7; font-variant-numeric:tabular-nums; }
+/* Número de sílabas: = ≤ ≥ e − valor +, tudo à esquerda (polegar esquerdo) */
+.linha-sil { display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap; }
+.linha-sil[hidden] { display:none; }
+.linha-sil .rot { font-size:13px; color:var(--muted); }
+.stepper { display:inline-flex; align-items:center; border:1.5px solid var(--border); border-radius:999px; overflow:hidden; }
+.stepper button { border:0; background:var(--bg); width:36px; height:30px; font-size:18px; line-height:1; }
+.stepper button:active { background:var(--border); }
+#sil-val { min-width:74px; text-align:center; font-size:13px; padding:0 4px; border:0; background:var(--surface); height:30px; }
+#sil-val.ativo { background:var(--accent); color:#fff; font-weight:600; }
 
 /* ── Conteúdo ── */
 main { max-width:760px; margin:0 auto; padding:10px 12px calc(28px + env(safe-area-inset-bottom)); }
@@ -140,7 +149,8 @@ mark { background:var(--mark); color:inherit; border-radius:2px; }
 }
 #fundo[hidden], #ficha[hidden] { display:none; }
 #ficha .alca { width:40px; height:4px; border-radius:2px; background:var(--border); margin:-4px auto 12px; }
-#ficha h2 { margin:0 0 12px; font-size:24px; color:var(--primary); }
+#ficha h2 { margin:0 0 4px; font-size:24px; color:var(--primary); }
+#ficha .divisao { margin:0 0 12px; color:var(--muted); font-size:14px; }
 #ficha .item { border-left:4px solid var(--cor); padding:6px 10px; margin-bottom:8px; background:var(--bg); border-radius:0 8px 8px 0; }
 #ficha .item button { border:0; background:none; padding:0; text-align:left; font-size:15px; text-decoration:underline; text-underline-offset:3px; }
 #ficha .item .sec { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
@@ -169,6 +179,17 @@ mark { background:var(--mark); color:inherit; border-radius:2px; }
       <button class="chip" id="f-claude">Sugestões Claude <span class="n"></span></button>
       <button class="chip" id="f-multi">Em 2+ categorias <span class="n"></span></button>
     </div>
+    <div class="linha-sil" id="linha-sil" hidden>
+      <span class="rot">Sílabas</span>
+      <div class="seg" role="group" aria-label="Comparação">
+        <button data-silmodo="eq" class="sel" aria-label="igual a">=</button><button data-silmodo="lte" aria-label="até">≤</button><button data-silmodo="gte" aria-label="a partir de">≥</button>
+      </div>
+      <div class="stepper">
+        <button id="sil-menos" aria-label="Menos sílabas">−</button>
+        <button id="sil-val" aria-live="polite" title="Toque para voltar a qualquer número">Qualquer</button>
+        <button id="sil-mais" aria-label="Mais sílabas">+</button>
+      </div>
+    </div>
   </div>
 </header>
 <main id="main"><p class="vazio">Carregando a lista…</p></main>
@@ -177,6 +198,7 @@ mark { background:var(--mark); color:inherit; border-radius:2px; }
 
 <script>
 'use strict';
+{
 /*
  * Navegador da classificação semântica dos substantivos.
  * Lê dic/substantivos-sentidos.csv (Palavra, Seção, Categoria, Observação) — a fonte
@@ -192,6 +214,10 @@ mark { background:var(--mark); color:inherit; border-radius:2px; }
 const CSV_URLS = ['substantivos-sentidos.csv', '../dic/substantivos-sentidos.csv'];
 const NO_REPO = /\/substantivos\/(index\.html)?$/.test(location.pathname);
 const RIMAS = NO_REPO ? '../exp/index.html' : 'https://guitorte.github.io/ptbr/exp/index.html';
+// Sílabas: o mesmo motor do app (som/engine.js, cópia fiel de silabificar), sem criar outra cópia.
+// Publicada sozinha, a página leva engine.js ao lado. Se não carregar, o filtro some e o resto funciona.
+const MOTOR_URL = NO_REPO ? '../som/engine.js' : 'engine.js';
+const SIL_MAX = 10;
 const LIMITE_BUSCA = 1200;               // palavras mostradas de uma vez na busca geral
 const coll = new Intl.Collator('pt-BR');
 const fmt = n => n.toLocaleString('pt-BR');
@@ -227,6 +253,18 @@ let SECOES = [];                 // [{num, nome, cats:[cat]}]
 const CATS = new Map();          // slug → {nome, slug, secao, linhas:[L]}
 const PORPALAVRA = new Map();    // palavra minúscula → [L]   (uma linha do CSV = L)
 let TOTAL_LINHAS = 0;
+const _silCache = new Map();
+// "aranha-armadeira" → a·ra·nha-ar·ma·dei·ra, 7 sílabas (cada parte do hífen à parte)
+function silabasDe(w) {
+  const S = window.Som;
+  if (!S || typeof S.silabificar !== 'function') return { ns: null, sil: '' };
+  const k = w.toLowerCase();
+  if (!_silCache.has(k)) {
+    const partes = k.split('-').filter(Boolean).map(p => S.silabificar(p));
+    _silCache.set(k, { ns: partes.reduce((a, p) => a + p.length, 0), sil: partes.map(p => p.join('·')).join('-') });
+  }
+  return _silCache.get(k);
+}
 
 function carregar(texto) {
   const [cab, ...dados] = lerCSV(texto.replace(/^﻿/, ''));
@@ -249,7 +287,7 @@ function carregar(texto) {
       C = { nome: catNome, slug: sl, secao: S, linhas: [] };
       S.mapa.set(catNome, C); S.cats.push(C); CATS.set(sl, C);
     }
-    const L = { w, f: dobrar(w), cat: C, obs, claude: /sugest[aã]o claude/i.test(obs) };
+    const L = { w, f: dobrar(w), cat: C, obs, claude: /sugest[aã]o claude/i.test(obs), ...silabasDe(w) };
     C.linhas.push(L);
     const k = w.toLowerCase();
     if (!PORPALAVRA.has(k)) PORPALAVRA.set(k, []);
@@ -264,7 +302,8 @@ const cor = S => `var(--c${Math.min(5, Math.max(1, S.num))})`;
 const ehRuido = S => S.num >= 5;
 
 /* ── Estado ── */
-const est = { q: '', modo: 'tem', claude: false, multi: false, p: '' };   // p = palavra da ficha aberta
+const est = { q: '', modo: 'tem', claude: false, multi: false, p: '',   // p = palavra da ficha aberta
+              silN: 0, silModo: 'eq' };                                     // silN 0 = qualquer
 function rota() { return { c: location.hash.slice(1), p: est.p }; }
 function ir(c, p) {
   est.p = p || '';
@@ -280,6 +319,11 @@ function voltar() {                                     // fecha a ficha; senão
 function passa(L) {
   if (est.claude && !L.claude) return false;
   if (est.multi && !ehMulti(L)) return false;
+  if (est.silN && L.ns != null) {
+    if (est.silModo === 'eq'  && L.ns !== est.silN) return false;
+    if (est.silModo === 'lte' && L.ns >   est.silN) return false;
+    if (est.silModo === 'gte' && L.ns <   est.silN) return false;
+  }
   const q = dobrar(est.q.trim());
   if (!q) return true;
   return est.modo === 'ini' ? L.f.startsWith(q) : est.modo === 'fim' ? L.f.endsWith(q) : L.f.includes(q);
@@ -311,7 +355,7 @@ function telaInicio() {
     if (ls.some(L => !ehRuido(L.cat.secao))) unicas.add(k);
     if (ls.length > 1) multi++;
   }
-  const filtrando = est.claude || est.multi;
+  const filtrando = est.claude || est.multi || est.silN > 0;
   let h = `<p class="resumo">${fmt(TOTAL_LINHAS)} linhas na sua classificação · ${fmt(unicas.size)} palavras com sentido
     (seções 1–4) · ${fmt(multi)} em mais de uma categoria.${filtrando ? ' <b>Filtro ativo:</b> contagens só das palavras que passam.' : ''}</p>`;
   for (const S of SECOES) {
@@ -373,6 +417,7 @@ function ficha(w) {
   if (!ls) return '';
   const nome = ls[0].w;
   let h = `<div class="alca"></div><h2>${esc(nome)}</h2>`;
+  if (ls[0].ns) h += `<p class="divisao">${esc(ls[0].sil)} · ${ls[0].ns} sílaba${ls[0].ns > 1 ? 's' : ''}</p>`;
   for (const L of ls) {
     h += `<div class="item" style="--cor:${cor(L.cat.secao)}"><button data-c="${L.cat.slug}">${esc(L.cat.nome)}</button>
       <span class="sec">Seção ${L.cat.secao.num} · ${esc(L.cat.secao.nome)}</span>
@@ -421,6 +466,19 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
   document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('sel', x === b));
   render();
 }));
+function mostrarSil() {
+  const v = $('sil-val');
+  v.textContent = est.silN ? `${{ eq: '', lte: 'até ', gte: '' }[est.silModo]}${est.silN}${est.silModo === 'gte' ? ' ou +' : ''}` : 'Qualquer';
+  v.classList.toggle('ativo', est.silN > 0);
+}
+$('sil-menos').addEventListener('click', () => { est.silN = Math.max(0, est.silN - 1); mostrarSil(); render(); });
+$('sil-mais').addEventListener('click', () => { est.silN = Math.min(SIL_MAX, est.silN + 1); mostrarSil(); render(); });
+$('sil-val').addEventListener('click', () => { est.silN = 0; mostrarSil(); render(); });
+document.querySelectorAll('[data-silmodo]').forEach(b => b.addEventListener('click', () => {
+  est.silModo = b.dataset.silmodo;
+  document.querySelectorAll('[data-silmodo]').forEach(x => x.classList.toggle('sel', x === b));
+  mostrarSil(); render();
+}));
 for (const [id, k] of [['f-claude', 'claude'], ['f-multi', 'multi']])
   $(id).addEventListener('click', () => { est[k] = !est[k]; $(id).classList.toggle('sel', est[k]); render(); });
 
@@ -454,7 +512,16 @@ document.body.addEventListener('click', async e => {
   }
 });
 
+function carregarScript(src) {
+  return new Promise((ok, falha) => {
+    const el = document.createElement('script');
+    el.src = src; el.onload = ok; el.onerror = () => falha(new Error('sem ' + src));
+    document.head.appendChild(el);
+  });
+}
 (async () => {
+  try { await carregarScript(MOTOR_URL); } catch (_) { /* sem motor: filtro de sílabas fica escondido */ }
+  $('linha-sil').hidden = !(window.Som && typeof window.Som.silabificar === 'function');
   let erro = null;
   for (const url of CSV_URLS) {              // ao lado da página, senão em ../dic/
     try {
@@ -470,6 +537,7 @@ document.body.addEventListener('click', async e => {
     $('main').innerHTML = `<p class="vazio">Não consegui ler <code>dic/substantivos-sentidos.csv</code> (${esc(String(err.message || err))}).<br>
       Abra pelo servidor local, como o resto do projeto: <code>python -m http.server 8000</code> → <code>/substantivos/</code></p>`;
   });
+}
 </script>
 </body>
 </html>
