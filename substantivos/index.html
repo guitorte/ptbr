@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Substantivos por sentido</title>
+<style>
+/* Mesmas cores do app de rimas (exp/index.html), claro e escuro.
+   Segue o tema do aparelho, ou o data-theme que o visualizador puser na raiz. */
+:root {
+  color-scheme:light dark;
+  --primary:#1A252C; --accent:#E74C3C; --bg:#F0F3F4; --surface:#FFFFFF;
+  --border:#DFE6EC; --text:#2C3E50; --muted:#7F8C8D; --mark:#FDEBD0;
+  --c1:#27AE60; --c2:#2980B9; --c3:#8E44AD; --c4:#E67E22; --c5:#95A5A6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --primary:#E8ECEF; --bg:#181C20; --surface:#23282E; --border:#3A4048;
+    --text:#D5DBE0; --muted:#8A949E; --mark:#5A4520;
+    --c1:#2ECC71; --c2:#3498DB; --c3:#9B59B6; --c4:#F39C12; --c5:#7F8C8D;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --primary:#E8ECEF; --bg:#181C20; --surface:#23282E; --border:#3A4048;
+    --text:#D5DBE0; --muted:#8A949E; --mark:#5A4520;
+    --c1:#2ECC71; --c2:#3498DB; --c3:#9B59B6; --c4:#F39C12; --c5:#7F8C8D;
+}
+:root[data-theme=light] { color-scheme:light; }
+*,*::before,*::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; padding:0; }
+body {
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background:var(--bg); color:var(--text); min-height:100dvh;
+}
+button { font:inherit; color:inherit; cursor:pointer; }
+
+/* ── Barra de cima: tudo alinhado à esquerda, ao alcance do polegar esquerdo ── */
+header {
+  position:sticky; top:0; z-index:10; background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:max(10px, env(safe-area-inset-top)) 12px 10px;
+}
+.topo { display:flex; align-items:center; gap:8px; max-width:760px; margin:0 auto; }
+#voltar {
+  flex:none; width:38px; height:38px; border-radius:11px; font-size:20px; line-height:1;
+  border:1.5px solid var(--border); background:var(--bg);
+}
+#voltar[hidden] { display:none; }
+h1 {
+  flex:1; min-width:0; margin:0; font-size:16px; font-weight:700; color:var(--primary);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+h1 small { font-weight:400; color:var(--muted); font-size:13px; }
+#link-rimas { flex:none; font-size:13px; color:var(--muted); text-decoration:none; padding:6px 2px; }
+.controles { max-width:760px; margin:0 auto; }
+#busca {
+  width:100%; margin-top:9px; padding:10px 12px; font-size:16px; /* 16px: iOS não dá zoom */
+  border-radius:11px; border:1.5px solid var(--border); background:var(--bg); color:var(--text);
+  -webkit-appearance:none; appearance:none;
+}
+#busca:focus { outline:none; border-color:var(--accent); background:var(--surface); }
+.linha-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center; }
+.seg { display:inline-flex; border:1.5px solid var(--border); border-radius:999px; overflow:hidden; }
+.seg button { border:0; background:var(--bg); padding:5px 11px; font-size:13px; }
+.seg button + button { border-left:1.5px solid var(--border); }
+.seg button.sel, .chip.sel { background:var(--accent); color:#fff; }
+.chip {
+  border:1.5px solid var(--border); background:var(--bg); border-radius:999px;
+  padding:5px 11px; font-size:13px; white-space:nowrap;
+}
+.chip.sel { border-color:var(--accent); }
+.chip .n { opacity:.7; font-variant-numeric:tabular-nums; }
+
+/* ── Conteúdo ── */
+main { max-width:760px; margin:0 auto; padding:10px 12px calc(28px + env(safe-area-inset-bottom)); }
+.resumo { color:var(--muted); font-size:12.5px; margin:4px 2px 10px; line-height:1.5; }
+.secao h2 {
+  display:flex; align-items:baseline; gap:8px; margin:16px 2px 7px;
+  font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);
+}
+.secao h2 .n { margin-left:auto; font-variant-numeric:tabular-nums; }
+.secao .nota { font-size:12px; color:var(--muted); margin:-2px 2px 8px; }
+.cat {
+  display:block; width:100%; text-align:left; margin-bottom:6px; padding:11px 12px 10px;
+  background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--cor);
+  border-radius:12px;
+}
+.cat:active { background:var(--bg); }
+.cat .l1 { display:flex; align-items:baseline; gap:10px; }
+.cat .nome { flex:1; font-size:15px; }
+.cat .n { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+.cat .barra { margin-top:7px; height:4px; border-radius:2px; background:var(--bg); overflow:hidden; }
+.cat .barra i { display:block; height:100%; background:var(--cor); border-radius:2px; }
+.cat.vazia { opacity:.45; }
+
+.letras { display:flex; flex-wrap:wrap; gap:4px; margin:2px 0 10px; }
+.letras button {
+  min-width:32px; height:32px; padding:0 6px; border-radius:8px; font-size:13px; font-weight:600;
+  border:1px solid var(--border); background:var(--surface);
+}
+.bloco h3, .grupo h3 {
+  display:flex; align-items:baseline; gap:8px; margin:14px 2px 7px; font-size:13px;
+  color:var(--muted); font-weight:600;
+}
+.grupo h3 button {
+  border:0; background:none; padding:0; font-weight:600; color:var(--text); font-size:14px;
+  text-decoration:underline; text-decoration-color:var(--cor); text-decoration-thickness:2px;
+  text-underline-offset:4px;
+}
+.grupo h3 .n { color:var(--muted); font-weight:400; font-variant-numeric:tabular-nums; }
+.grupo h3 .s { margin-left:auto; color:var(--muted); font-weight:400; font-size:12px; text-align:right; }
+.palavras { display:flex; flex-wrap:wrap; gap:6px; }
+.w {
+  position:relative; padding:5px 9px; font-size:15px; border-radius:8px;
+  border:1px solid var(--border); background:var(--surface);
+}
+.w:active { border-color:var(--accent); }
+.w.nota::after {            /* tem observação */
+  content:''; position:absolute; top:3px; right:3px; width:5px; height:5px;
+  border-radius:50%; background:var(--accent);
+}
+.w.multi { border-style:dashed; border-color:var(--muted); }   /* em mais de uma categoria */
+mark { background:var(--mark); color:inherit; border-radius:2px; }
+.mais { color:var(--muted); font-size:13px; margin:12px 2px; }
+.vazio { color:var(--muted); text-align:center; padding:40px 10px; }
+.legenda { display:flex; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:12px; margin:14px 2px 0; }
+.legenda span { display:inline-flex; align-items:center; gap:5px; }
+.legenda .ex { display:inline-block; width:18px; height:14px; border-radius:4px; border:1px solid var(--border); background:var(--surface); position:relative; }
+.legenda .ex.nota::after { content:''; position:absolute; top:2px; right:2px; width:4px; height:4px; border-radius:50%; background:var(--accent); }
+.legenda .ex.multi { border-style:dashed; border-color:var(--muted); }
+.acoes { display:flex; gap:8px; margin:2px 0 8px; }
+
+/* ── Ficha da palavra (folha de baixo) ── */
+#fundo { position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:20; }
+#ficha {
+  position:fixed; left:0; right:0; bottom:0; z-index:21; max-height:75dvh; overflow:auto;
+  background:var(--surface); border-radius:18px 18px 0 0; box-shadow:0 -6px 24px rgba(0,0,0,.18);
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+}
+#fundo[hidden], #ficha[hidden] { display:none; }
+#ficha .alca { width:40px; height:4px; border-radius:2px; background:var(--border); margin:-4px auto 12px; }
+#ficha h2 { margin:0 0 12px; font-size:24px; color:var(--primary); }
+#ficha .item { border-left:4px solid var(--cor); padding:6px 10px; margin-bottom:8px; background:var(--bg); border-radius:0 8px 8px 0; }
+#ficha .item button { border:0; background:none; padding:0; text-align:left; font-size:15px; text-decoration:underline; text-underline-offset:3px; }
+#ficha .item .sec { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+#ficha .item .obs { display:block; font-size:13px; margin-top:4px; font-style:italic; }
+#ficha .botoes { display:flex; gap:8px; margin-top:14px; }
+#ficha .botoes a, #ficha .botoes button {
+  padding:9px 14px; border-radius:11px; font-size:14px; text-decoration:none;
+  border:1.5px solid var(--border); background:var(--bg); color:var(--text);
+}
+#ficha .botoes a { background:var(--accent); border-color:var(--accent); color:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <button id="voltar" hidden aria-label="Voltar">‹</button>
+    <h1 id="titulo">Substantivos por sentido</h1>
+    <a id="link-rimas" href="../exp/index.html">Rimas ›</a>
+  </div>
+  <div class="controles">
+    <input id="busca" type="search" placeholder="Buscar palavra…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="linha-chips">
+      <div class="seg" role="group" aria-label="Onde buscar">
+        <button data-modo="ini">Início</button><button data-modo="tem" class="sel">Contém</button><button data-modo="fim">Fim</button>
+      </div>
+      <button class="chip" id="f-claude">Sugestões Claude <span class="n"></span></button>
+      <button class="chip" id="f-multi">Em 2+ categorias <span class="n"></span></button>
+    </div>
+  </div>
+</header>
+<main id="main"><p class="vazio">Carregando a lista…</p></main>
+<div id="fundo" hidden></div>
+<section id="ficha" hidden aria-live="polite"></section>
+
+<script>
+'use strict';
+/*
+ * Navegador da classificação semântica dos substantivos.
+ * Lê dic/substantivos-sentidos.csv (Palavra, Seção, Categoria, Observação) — a fonte
+ * de verdade do filtro "Sentido" do app — sem alterar nada. Só leitura.
+ *
+ * Funciona em dois lugares sem mudar nada:
+ *   · no repositório (substantivos/index.html): lê ../dic/…csv, "Rimas" abre ../exp/
+ *   · publicada sozinha (com o CSV ao lado): lê ./substantivos-sentidos.csv, "Rimas" abre
+ *     o app no GitHub Pages
+ * A categoria aberta fica no hash, simples (#pessoas, #doencas): o voltar do navegador
+ * funciona e o link pode ser enviado. Ficha, busca, modo e filtros ficam só na página.
+ */
+const CSV_URLS = ['substantivos-sentidos.csv', '../dic/substantivos-sentidos.csv'];
+const NO_REPO = /\/substantivos\/(index\.html)?$/.test(location.pathname);
+const RIMAS = NO_REPO ? '../exp/index.html' : 'https://guitorte.github.io/ptbr/exp/index.html';
+const LIMITE_BUSCA = 1200;               // palavras mostradas de uma vez na busca geral
+const coll = new Intl.Collator('pt-BR');
+const fmt = n => n.toLocaleString('pt-BR');
+// sem acento e sem cedilha, minúsculas: "Ação" → "acao" (mesmo comprimento do original)
+const dobrar = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = s => dobrar(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const $ = id => document.getElementById(id);
+
+// CSV mínimo, igual ao de build-sentidos.js: vírgula, aspas duplas, "" = aspa
+function lerCSV(texto) {
+  const linhas = [];
+  let campo = '', linha = [], aspas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (aspas) {
+      if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
+      else if (c === '"') aspas = false;
+      else campo += c;
+    } else if (c === '"') aspas = true;
+    else if (c === ',') { linha.push(campo); campo = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && texto[i + 1] === '\n') i++;
+      linha.push(campo); linhas.push(linha); linha = []; campo = '';
+    } else campo += c;
+  }
+  if (campo || linha.length) { linha.push(campo); linhas.push(linha); }
+  return linhas.filter(l => l.some(x => x.trim()));
+}
+
+/* ── Dados ── */
+let SECOES = [];                 // [{num, nome, cats:[cat]}]
+const CATS = new Map();          // slug → {nome, slug, secao, linhas:[L]}
+const PORPALAVRA = new Map();    // palavra minúscula → [L]   (uma linha do CSV = L)
+let TOTAL_LINHAS = 0;
+
+function carregar(texto) {
+  const [cab, ...dados] = lerCSV(texto.replace(/^﻿/, ''));
+  const iP = cab.indexOf('Palavra'), iS = cab.indexOf('Seção'), iC = cab.indexOf('Categoria'), iO = cab.indexOf('Observação');
+  if (iP < 0 || iS < 0 || iC < 0) throw new Error('CSV sem as colunas Palavra, Seção, Categoria');
+  const porSec = new Map();
+  for (const l of dados) {
+    const w = (l[iP] || '').trim().normalize('NFC');
+    if (!w) continue;
+    const secTxt = (l[iS] || '').trim(), catNome = (l[iC] || '').trim() || '(sem categoria)';
+    const obs = iO >= 0 ? (l[iO] || '').trim() : '';
+    const m = secTxt.match(/^(\d+)\.\s*(.*)$/);
+    const num = m ? +m[1] : 9, secNome = m ? m[2] : (secTxt || 'Sem seção');
+    let S = porSec.get(num);
+    if (!S) { S = { num, nome: secNome, mapa: new Map(), cats: [] }; porSec.set(num, S); }
+    let C = S.mapa.get(catNome);
+    if (!C) {
+      let sl = slug(catNome) || 'cat';
+      while (CATS.has(sl)) sl += '-';
+      C = { nome: catNome, slug: sl, secao: S, linhas: [] };
+      S.mapa.set(catNome, C); S.cats.push(C); CATS.set(sl, C);
+    }
+    const L = { w, f: dobrar(w), cat: C, obs, claude: /sugest[aã]o claude/i.test(obs) };
+    C.linhas.push(L);
+    const k = w.toLowerCase();
+    if (!PORPALAVRA.has(k)) PORPALAVRA.set(k, []);
+    PORPALAVRA.get(k).push(L);
+    TOTAL_LINHAS++;
+  }
+  SECOES = [...porSec.values()].sort((a, b) => a.num - b.num);
+  for (const C of CATS.values()) C.linhas.sort((a, b) => coll.compare(a.w, b.w));
+}
+const ehMulti = L => PORPALAVRA.get(L.w.toLowerCase()).length > 1;
+const cor = S => `var(--c${Math.min(5, Math.max(1, S.num))})`;
+const ehRuido = S => S.num >= 5;
+
+/* ── Estado ── */
+const est = { q: '', modo: 'tem', claude: false, multi: false, p: '' };   // p = palavra da ficha aberta
+function rota() { return { c: location.hash.slice(1), p: est.p }; }
+function ir(c, p) {
+  est.p = p || '';
+  const alvo = c ? '#' + c : '';
+  if (location.hash !== alvo) location.hash = alvo;   // → hashchange → render
+  else render();
+}
+function voltar() {                                     // fecha a ficha; senão, volta ao início
+  if (est.p) { est.p = ''; render(); }
+  else if (location.hash) location.hash = '';
+}
+
+function passa(L) {
+  if (est.claude && !L.claude) return false;
+  if (est.multi && !ehMulti(L)) return false;
+  const q = dobrar(est.q.trim());
+  if (!q) return true;
+  return est.modo === 'ini' ? L.f.startsWith(q) : est.modo === 'fim' ? L.f.endsWith(q) : L.f.includes(q);
+}
+// marca o trecho buscado (dobrar() preserva o comprimento, então os índices batem)
+function realce(L) {
+  const q = dobrar(est.q.trim());
+  if (!q) return esc(L.w);
+  const i = est.modo === 'ini' ? 0 : est.modo === 'fim' ? L.f.length - q.length : L.f.indexOf(q);
+  if (i < 0) return esc(L.w);
+  return esc(L.w.slice(0, i)) + '<mark>' + esc(L.w.slice(i, i + q.length)) + '</mark>' + esc(L.w.slice(i + q.length));
+}
+function botaoPalavra(L) {
+  const cls = 'w' + (L.obs ? ' nota' : '') + (ehMulti(L) ? ' multi' : '');
+  const tit = L.obs ? ` title="${esc(L.obs)}"` : '';
+  return `<button class="${cls}" data-w="${esc(L.w)}"${tit}>${realce(L)}</button>`;
+}
+const legenda = `<div class="legenda">
+  <span><i class="ex nota"></i> tem observação</span>
+  <span><i class="ex multi"></i> em mais de uma categoria</span>
+  <span>Toque numa palavra para ver a ficha</span></div>`;
+
+/* ── Telas ── */
+function telaInicio() {
+  const q = est.q.trim();
+  if (q) return telaBuscaGeral();
+  let unicas = new Set(), multi = 0;
+  for (const [k, ls] of PORPALAVRA) {
+    if (ls.some(L => !ehRuido(L.cat.secao))) unicas.add(k);
+    if (ls.length > 1) multi++;
+  }
+  const filtrando = est.claude || est.multi;
+  let h = `<p class="resumo">${fmt(TOTAL_LINHAS)} linhas na sua classificação · ${fmt(unicas.size)} palavras com sentido
+    (seções 1–4) · ${fmt(multi)} em mais de uma categoria.${filtrando ? ' <b>Filtro ativo:</b> contagens só das palavras que passam.' : ''}</p>`;
+  for (const S of SECOES) {
+    const cont = S.cats.map(C => C.linhas.filter(passa).length);
+    const tot = cont.reduce((a, b) => a + b, 0), max = Math.max(1, ...cont);
+    h += `<section class="secao"><h2><span>${S.num < 9 ? S.num + ' · ' : ''}${esc(S.nome)}</span><span class="n">${fmt(tot)}</span></h2>`;
+    if (ehRuido(S)) h += `<p class="nota">Fica fora do filtro Sentido do app (build-sentidos.js ignora esta seção).</p>`;
+    S.cats.forEach((C, i) => {
+      h += `<button class="cat${cont[i] ? '' : ' vazia'}" data-c="${C.slug}" style="--cor:${cor(S)}">
+        <div class="l1"><span class="nome">${esc(C.nome)}</span><span class="n">${fmt(cont[i])}</span></div>
+        <div class="barra"><i style="width:${(100 * cont[i] / max).toFixed(1)}%"></i></div></button>`;
+    });
+    h += `</section>`;
+  }
+  return h;
+}
+
+function telaBuscaGeral() {
+  let h = '', total = 0, mostradas = 0, ncats = 0;
+  const grupos = [];
+  for (const S of SECOES) for (const C of S.cats) {
+    const ls = C.linhas.filter(passa);
+    if (ls.length) { grupos.push([C, ls]); total += ls.length; ncats++; }
+  }
+  if (!total) return `<p class="vazio">Nenhuma palavra ${est.modo === 'ini' ? 'começa com' : est.modo === 'fim' ? 'termina em' : 'contém'} “${esc(est.q.trim())}”.</p>`;
+  h += `<p class="resumo">${fmt(total)} palavra${total > 1 ? 's' : ''} em ${ncats} categoria${ncats > 1 ? 's' : ''}.</p>`;
+  for (const [C, ls] of grupos) {
+    if (mostradas >= LIMITE_BUSCA) break;
+    const parte = ls.slice(0, LIMITE_BUSCA - mostradas);
+    mostradas += parte.length;
+    h += `<div class="grupo" style="--cor:${cor(C.secao)}"><h3><button data-c="${C.slug}">${esc(C.nome)}</button>
+      <span class="n">${fmt(ls.length)}</span><span class="s">${esc(C.secao.nome)}</span></h3>
+      <div class="palavras">${parte.map(botaoPalavra).join('')}</div></div>`;
+  }
+  if (mostradas < total) h += `<p class="mais">Mostrando ${fmt(mostradas)} de ${fmt(total)}. Digite mais letras ou abra uma categoria para ver todas.</p>`;
+  return h + legenda;
+}
+
+function telaCategoria(C) {
+  const ls = C.linhas.filter(passa);
+  if (!ls.length) return `<p class="vazio">Nada aqui com ${est.q.trim() ? `“${esc(est.q.trim())}”` : 'esse filtro'}.</p>`;
+  const blocos = new Map();
+  for (const L of ls) {
+    const ini = (L.f[0] || '#').toUpperCase();
+    if (!blocos.has(ini)) blocos.set(ini, []);
+    blocos.get(ini).push(L);
+  }
+  let h = `<p class="resumo">${fmt(ls.length)} de ${fmt(C.linhas.length)} palavra${C.linhas.length > 1 ? 's' : ''} · seção ${C.secao.num}, ${esc(C.secao.nome)}</p>`;
+  h += `<div class="acoes"><button class="chip" id="copiar">Copiar estas ${fmt(ls.length)}</button></div>`;
+  if (blocos.size > 3) h += `<nav class="letras">${[...blocos.keys()].map(k => `<button data-letra="${k}">${k}</button>`).join('')}</nav>`;
+  for (const [k, arr] of blocos)
+    h += `<div class="bloco" id="letra-${k}"><h3>${k} <span>${fmt(arr.length)}</span></h3>
+      <div class="palavras">${arr.map(botaoPalavra).join('')}</div></div>`;
+  return h + legenda;
+}
+
+function ficha(w) {
+  const ls = PORPALAVRA.get(w.toLowerCase());
+  if (!ls) return '';
+  const nome = ls[0].w;
+  let h = `<div class="alca"></div><h2>${esc(nome)}</h2>`;
+  for (const L of ls) {
+    h += `<div class="item" style="--cor:${cor(L.cat.secao)}"><button data-c="${L.cat.slug}">${esc(L.cat.nome)}</button>
+      <span class="sec">Seção ${L.cat.secao.num} · ${esc(L.cat.secao.nome)}</span>
+      ${L.obs ? `<span class="obs">${esc(L.obs)}</span>` : ''}</div>`;
+  }
+  h += `<div class="botoes"><a href="${RIMAS}#molde=${encodeURIComponent(nome.toLowerCase())}">Buscar rimas</a>
+    <button id="fechar">Fechar</button></div>`;
+  return h;
+}
+
+/* ── Desenho ── */
+let ultimaTela = '';
+function render() {
+  const r = rota(), C = CATS.get(r.c) || null;
+  const tela = C ? 'c:' + C.slug : 'inicio';
+  $('voltar').hidden = !C;
+  $('titulo').innerHTML = C ? `${esc(C.nome)} <small>${fmt(C.linhas.length)}</small>` : 'Substantivos por sentido';
+  $('busca').placeholder = C ? `Buscar em ${C.nome}…` : 'Buscar palavra…';
+  document.title = C ? `${C.nome} · Substantivos` : 'Substantivos por sentido';
+  // contagens dos chips de filtro, no escopo atual (categoria aberta ou tudo)
+  const escopo = C ? C.linhas : [...CATS.values()].flatMap(x => x.linhas);
+  $('f-claude').querySelector('.n').textContent = fmt(escopo.filter(L => L.claude).length);
+  $('f-multi').querySelector('.n').textContent = fmt(new Set(escopo.filter(ehMulti).map(L => L.w.toLowerCase())).size);
+  $('main').innerHTML = C ? telaCategoria(C) : telaInicio();
+  if (tela !== ultimaTela) { window.scrollTo(0, 0); ultimaTela = tela; }
+  const f = r.p ? ficha(r.p) : '';
+  $('ficha').innerHTML = f;
+  $('ficha').hidden = $('fundo').hidden = !f;
+}
+
+/* ── Eventos ── */
+$('voltar').addEventListener('click', voltar);
+$('fundo').addEventListener('click', voltar);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && est.p) voltar(); });
+window.addEventListener('hashchange', () => { est.p = ''; render(); });
+$('link-rimas').href = RIMAS;
+
+let espera = null;
+$('busca').addEventListener('input', e => {
+  est.q = e.target.value;
+  clearTimeout(espera);
+  espera = setTimeout(render, 120);
+});
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  est.modo = b.dataset.modo;
+  document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('sel', x === b));
+  render();
+}));
+for (const [id, k] of [['f-claude', 'claude'], ['f-multi', 'multi']])
+  $(id).addEventListener('click', () => { est[k] = !est[k]; $(id).classList.toggle('sel', est[k]); render(); });
+
+document.body.addEventListener('click', async e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.c) {                         // abrir categoria (cartão, título de grupo, ficha)
+    if (t.closest('#ficha')) { est.q = ''; $('busca').value = ''; }
+    ir(t.dataset.c);
+  } else if (t.dataset.w) {                  // abrir ficha da palavra
+    ir(rota().c, t.dataset.w);
+  } else if (t.dataset.letra) {
+    const el = $('letra-' + t.dataset.letra);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - document.querySelector('header').offsetHeight - 4, behavior: 'smooth' });
+  } else if (t.id === 'fechar') {
+    voltar();
+  } else if (t.id === 'copiar') {
+    const C = CATS.get(rota().c);
+    const txt = C.linhas.filter(passa).map(L => L.w).join('\n');
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    }
+    const antes = t.textContent;
+    t.textContent = ok ? 'Copiado ✓' : 'Não deu para copiar';
+    setTimeout(() => { t.textContent = antes; }, 1500);
+  }
+});
+
+(async () => {
+  let erro = null;
+  for (const url of CSV_URLS) {              // ao lado da página, senão em ../dic/
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const t = await r.text();
+      if (!/^\uFEFF?Palavra,/.test(t)) throw new Error('não parece o CSV');
+      carregar(t); render(); return;
+    } catch (e) { erro = e; }
+  }
+  throw erro;
+})().catch(err => {
+    $('main').innerHTML = `<p class="vazio">Não consegui ler <code>dic/substantivos-sentidos.csv</code> (${esc(String(err.message || err))}).<br>
+      Abra pelo servidor local, como o resto do projeto: <code>python -m http.server 8000</code> → <code>/substantivos/</code></p>`;
+  });
+</script>
+</body>
+</html>
