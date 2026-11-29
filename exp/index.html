@@ -611,6 +611,15 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   border-left: 3px solid var(--c-rima);
   background: rgba(39,174,96,0.08);
 }
+.lyrics-ausente { padding: 20px 6px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.lyrics-ausente p { margin: 0 0 8px; }
+.lyrics-ausente-rimas { color: var(--fg); }
+.lyrics-link {
+  display: inline-block; margin: 8px 0 0; padding: 8px 14px;
+  border: 1px solid var(--border); border-radius: 6px;
+  color: var(--fg); text-decoration: none; font-size: 13px;
+}
+.lyrics-link:hover { background: var(--hover); }
 
 /* ═══ FILTER SHEET (mobile) ════════════════════════════════ */
 /* Overlay */
@@ -2213,7 +2222,7 @@ function buscarCorpus(alvo) {
                 else if (sc >= 2) nearCount++;
             }
             if (maxScore >= 2) {
-                results.push({ a: item.a, t: item.t, g: item.g, stanza, maxScore, exactCount, nearCount });
+                results.push({ i: item.i, u: item.u, a: item.a, t: item.t, g: item.g, stanza, maxScore, exactCount, nearCount });
             }
         }
     }
@@ -2271,14 +2280,46 @@ function renderCorpus(results) {
 }
 
 /* ── Lyrics detail panel ─────────────────────────────────── */
-let letrasDict   = null;   // Map: "Artista§Titulo" → letra string
-let corpusScrollY = 0;     // saved scroll position for back-navigation
+// The full lyrics are not published: they live in the private repo
+// guitorte/ptbr-letras, whose montar.py splits them into 512 small files and
+// copies them to ../corpus-letras/ (git-ignored here). With that folder present
+// (the app run locally), a card opens the whole song; without it (the public
+// site), the panel shows a link to the song's page.
+const LETRAS_DIR    = '../corpus-letras/';
+const N_FRAG_LETRAS = 512;
+const _fragLetras   = new Map();   // "1a3" → Promise<{id: letra} | null>
+let _semLetrasLocais = false;      // a fragment answered 404: don't ask again
+let corpusScrollY = 0;             // saved scroll position for back-navigation
 
-async function carregarLetras() {
-    if (letrasDict) return;
-    const resp  = await fetch('../upload/letras_final.json');
-    const songs = await resp.json();
-    letrasDict  = new Map(songs.map(s => [`${s.artista}§${s.titulo}`, s.letra]));
+// Which file holds a song: same hash as montar.py — FNV-1a 32 over the id's
+// UTF-8 bytes, mod 512, three hex digits. Change both together.
+function _fragmentoLetra(id) {
+    let h = 0x811c9dc5;
+    for (const b of new TextEncoder().encode(id)) {
+        h ^= b;
+        h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return (h % N_FRAG_LETRAS).toString(16).padStart(3, '0');
+}
+
+async function carregarLetra(id) {
+    if (!id || _semLetrasLocais) return null;
+    const nome = _fragmentoLetra(id);
+    if (!_fragLetras.has(nome)) {
+        _fragLetras.set(nome, fetch(`${LETRAS_DIR}${nome}.json`)
+            .then(r => {
+                if (r.status === 404) _semLetrasLocais = true;
+                return r.ok ? r.json() : null;
+            })
+            .catch(() => null));
+    }
+    const frag = await _fragLetras.get(nome);
+    return (frag && frag[id]) || null;
+}
+
+// The song's page when the index knows it, else a web search for it
+function _linkLetra(r) {
+    return r.u || 'https://www.google.com/search?q=' + encodeURIComponent(`${r.t} ${r.a} letra`);
 }
 
 function lastWordOfLine(line) {
@@ -2292,12 +2333,27 @@ function lastWordOfLine(line) {
 }
 
 async function abrirLetra(r) {
-    await carregarLetras();
-    const letra = letrasDict.get(`${r.a}§${r.t}`);
-    if (!letra) return;
+    const letra = await carregarLetra(r.i);
+    const link  = `<a class="lyrics-link" href="${_escHtml(_linkLetra(r))}" target="_blank" rel="noopener">`
+                + (r.u ? 'Ver a letra no site ↗' : 'Buscar a letra ↗') + '</a>';
 
     // Save scroll position before leaving corpus view
     corpusScrollY = document.getElementById('corpus-viewport').scrollTop;
+
+    if (!letra) {
+        document.getElementById('lyrics-titulo').textContent  = r.t;
+        document.getElementById('lyrics-artista').textContent = r.a;
+        document.getElementById('lyrics-genero').textContent  = r.g || '';
+        document.getElementById('lyrics-body').innerHTML =
+            `<div class="lyrics-ausente">
+               <p>A letra completa não é publicada aqui.</p>
+               <p class="lyrics-ausente-rimas">Rimas da estrofe: ${r.stanza.map(x => '-' + _escHtml(x)).join(' · ')}</p>
+               ${link}
+             </div>`;
+        document.getElementById('corpus-viewport').classList.remove('active');
+        document.getElementById('lyrics-panel').classList.add('active');
+        return;
+    }
 
     // Build stanza key from this result's rima array
     const stanzaKey = r.stanza.join('|');
@@ -2320,7 +2376,7 @@ async function abrirLetra(r) {
     document.getElementById('lyrics-titulo').textContent  = r.t;
     document.getElementById('lyrics-artista').textContent = r.a;
     document.getElementById('lyrics-genero').textContent  = r.g || '';
-    document.getElementById('lyrics-body').innerHTML      = stanzaBlocks.join('');
+    document.getElementById('lyrics-body').innerHTML      = stanzaBlocks.join('') + (r.u ? link : '');
 
     // Switch to lyrics panel
     document.getElementById('corpus-viewport').classList.remove('active');

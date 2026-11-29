@@ -2,13 +2,18 @@
 /**
  * build-corpus.js
  *
- * Processes upload/letras_final.json → dic/corpus-schemes.json
+ * Processes the lyrics master file → dic/corpus-schemes.json
  *
- * Each song is stored as { a, t, g, s[] } where s is a deduplicated
- * list of stanzas, each stanza being an array of rimaPerfeita strings
- * (one per line, last word of each line).
+ * The lyrics live in the private repo guitorte/ptbr-letras (letras.jsonl, one
+ * song per line: {id, artista, titulo, genero, url?, letra}); this file only
+ * publishes their rhyme endings. A JSON array of songs works too.
  *
- * Run: node build-corpus.js
+ * Each song is stored as { i, a, t, g, u?, s[] }: i = song id (the key of its
+ * lyric in corpus-letras/), u = its page on the web when known, s = a
+ * deduplicated list of stanzas, each stanza being an array of rimaPerfeita
+ * strings (one per line, last word of each line). No lyric text.
+ *
+ * Run: node build-corpus.js [path]     (default ../ptbr-letras/letras.jsonl)
  */
 'use strict';
 
@@ -172,17 +177,32 @@ function processarLetra(letra) {
    MAIN
 ═══════════════════════════════════════════════════════════════ */
 
-const inPath  = path.join(__dirname, 'upload', 'letras_final.json');
-const outPath = path.join(__dirname, 'dic', 'corpus-schemes.json');
+// .jsonl (one song per line) or a .json array
+function lerMusicas(file) {
+    const txt = fs.readFileSync(file, 'utf8');
+    return /\.jsonl$/i.test(file)
+        ? txt.split('\n').filter(l => l.trim()).map(l => JSON.parse(l))
+        : JSON.parse(txt);
+}
 
-const songs   = JSON.parse(fs.readFileSync(inPath, 'utf8'));
+const inPath  = path.resolve(process.argv[2] || path.join(__dirname, '..', 'ptbr-letras', 'letras.jsonl'));
+const outPath = path.join(__dirname, 'dic', 'corpus-schemes.json');
+if (!fs.existsSync(inPath)) {
+    console.error(`ERROR: ${inPath} not found. Clone guitorte/ptbr-letras next to this repo, or pass the path.`);
+    process.exit(1);
+}
+
+const songs   = lerMusicas(inPath);
 const corpus  = [];
 let totalStanzas = 0;
 
 for (const song of songs) {
     const stanzas = processarLetra(song.letra);
     if (!stanzas.length) continue;
-    corpus.push({ a: song.artista, t: song.titulo, g: song.genero, s: stanzas });
+    const item = { i: song.id, a: song.artista, t: song.titulo, g: song.genero };
+    if (song.url) item.u = song.url;
+    item.s = stanzas;
+    corpus.push(item);
     totalStanzas += stanzas.length;
 }
 

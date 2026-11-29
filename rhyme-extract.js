@@ -2,14 +2,16 @@
 /**
  * rhyme-extract.js
  *
- * Processes letras_final.json and outputs the rhyme scheme of every song.
+ * Reads the lyrics master file (default ../ptbr-letras/letras.jsonl, the private
+ * repo guitorte/ptbr-letras; --file for another .jsonl or a .json array) and
+ * outputs the rhyme scheme of every song.
  * Uses the exact same phonetic engine as exp/index.html (silabificar,
  * identificarTonica, extrairRima) — no browser APIs required.
  *
  * Usage:
  *   node rhyme-extract.js [--song "Título"] [--artist "Artista"]
  *                         [--genre "Pagode"] [--index N]
- *                         [--output schemes|full]
+ *                         [--output schemes|full] [--file path]
  *
  * Output modes:
  *   schemes  (default) — compact: artist · title, then rhyme scheme per stanza
@@ -200,13 +202,15 @@ function extractScheme(letra) {
 
 function parseArgs() {
     let args = process.argv.slice(2);
-    let opts = { song: null, artist: null, genre: null, index: null, output: 'schemes' };
+    let opts = { song: null, artist: null, genre: null, index: null, output: 'schemes',
+                 file: path.join(__dirname, '..', 'ptbr-letras', 'letras.jsonl') };
     for (let i = 0; i < args.length; i++) {
         if (args[i] === '--song')   opts.song   = args[++i];
         if (args[i] === '--artist') opts.artist = args[++i];
         if (args[i] === '--genre')  opts.genre  = args[++i];
         if (args[i] === '--index')  opts.index  = parseInt(args[++i]);
         if (args[i] === '--output') opts.output = args[++i];
+        if (args[i] === '--file')   opts.file   = args[++i];
     }
     return opts;
 }
@@ -229,12 +233,15 @@ function formatSong(song, opts) {
 
 function main() {
     let opts = parseArgs();
-    let jsonPath = path.join(__dirname, 'upload', 'letras_final.json');
+    let jsonPath = path.resolve(opts.file);
     if (!fs.existsSync(jsonPath)) {
-        console.error(`ERROR: ${jsonPath} not found.`);
+        console.error(`ERROR: ${jsonPath} not found. Clone guitorte/ptbr-letras next to this repo, or use --file.`);
         process.exit(1);
     }
-    let songs = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+    let txt   = fs.readFileSync(jsonPath, 'utf8');
+    let songs = /\.jsonl$/i.test(jsonPath)
+        ? txt.split('\n').filter(l => l.trim()).map(l => JSON.parse(l))
+        : JSON.parse(txt);
 
     let selected = songs;
     if (opts.index !== null) {
