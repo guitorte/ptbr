@@ -59,7 +59,7 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 |------|---------|---------|
 | **exp/index.html** | Main web application | Phonetic engine, scoring, the three search modes, filters, corpus search, lyrics panel. Its only dependency is `../phonetic-engine.js`. |
 | **som/** | Similarity navigator | Mobile-first page with four zoom levels (word, ending/beginning, syllable, sound). Indexes the dictionary in a Web Worker. |
-| **substantivos/** | Noun classification browser | Sections and categories with counts, each category's words by letter, search by beginning/middle/end, filters for Claude's suggestions and words in 2+ categories, and a link from every word to its rhymes. Reads `dic/substantivos-sentidos.csv` directly, read-only. |
+| **substantivos/** | Noun classification browser | Sections and categories with counts, each category's words by letter, search by beginning/middle/end, filters for Claude's suggestions, words in 2+ categories and number of syllables (counted by `som/engine.js`), and a link from every word to its rhymes. Reads `dic/substantivos-sentidos.csv` directly, read-only. |
 | **song-analysis.html** | Eco Sonoro | Paste a lyric and get its phonetic analysis (rhymes, alliteration). Carries its own copy of the phonetic engine. |
 | **phonetic-engine.js** | Phonetic distance library | IPA consonant feature table (Chomsky & Halle 1968). Loaded in the browser by `exp/` and `som/`; the Node CLIs do **not** use it. |
 | **build-corpus.js** | Corpus builder CLI | Reads `upload/letras_final.json`, extracts rhyme schemes, deduplicates stanzas, outputs compact index to `dic/corpus-schemes.json` |
