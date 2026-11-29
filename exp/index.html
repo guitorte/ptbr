@@ -674,9 +674,12 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
 #filter-sheet .sil-range-row .r-btn { min-width: 44px; height: 44px; padding: 0 8px; font-size: 16px; }
 #filter-sheet .step-btn { width: 44px; height: 44px; border-radius: 12px; font-size: 22px; }
 /* Na folha, o número de sílabas fica no topo da tela: tudo alinhado à
-   esquerda, ao alcance do polegar esquerdo — = ≤ ≥ em cima e − valor +
-   embaixo (mais perto de onde o polegar vem) */
+   esquerda, ao alcance do polegar esquerdo — = ≤ ≥ em cima e − + valor
+   embaixo, numa grade de três colunas: − sob o =, + sob o ≤ e o valor sob
+   o ≥. O valor vem por último, então "Qualquer" ↔ "2" não move nenhum botão */
 #filter-sheet .sil-linha { flex-direction: column; align-items: flex-start; gap: 8px; }
+#filter-sheet .stepper { gap: 4px; }   /* mesmo espaço da linha = ≤ ≥ */
+#filter-sheet .step-val { width: auto; min-width: 44px; }   /* "2" centrado sob o ≥ */
 .sh-label {
   display: block; font-size: 10px; font-weight: 700;
   letter-spacing: 0.7px; text-transform: uppercase;
@@ -1153,8 +1156,8 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
         </div>
         <div class="stepper">
           <button class="step-btn" onclick="stepSilabas(-1)" aria-label="Menos sílabas">−</button>
-          <span class="step-val" id="step-val-sh" aria-live="polite">Qualquer</span>
           <button class="step-btn" onclick="stepSilabas(1)" aria-label="Mais sílabas">+</button>
+          <span class="step-val" id="step-val-sh" aria-live="polite">Qualquer</span>
         </div>
       </div>
     </div>
