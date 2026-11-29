@@ -40,9 +40,9 @@ ptbr/
 │   ├── PORTILEXICON-LICENSE    # MIT licence of PortiLexicon-UD
 │   ├── substantivos-sentidos.csv  # Semantic classification of the nouns (source, edit this)
 │   ├── sentidos.txt            # Generated from it, loaded by the app
-│   └── corpus-schemes.json     # 474 songs, 3,254 deduplicated stanzas, compact {a,t,g,s[]} (139 KB)
+│   └── corpus-schemes.json     # 1,758 songs, 7,931 deduplicated stanzas, compact {a,t,g,s[]} (372 KB)
 ├── upload/
-│   └── letras_final.json       # 478 song lyrics with full text (MPB, Pagode, Sertanejo, Pop/Rock, Rap…)
+│   └── letras_final.json       # 1,764 song lyrics with full text (Pagode, Samba, Funk, MPB, Sertanejo, Pop/Rock, Rap…)
 ├── backup/                     # Timestamped snapshots of exp/ taken before engine changes
 ├── README.md                   # This file
 ├── CLAUDE.md                   # Internal development documentation
@@ -66,8 +66,8 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 | **rhyme-extract.js** | Song analyzer CLI | Extracts rhyme schemes from individual songs. Flags: `--genre`, `--artist`, `--song`, `--index`, `--output` |
 | **dic/k-palavras.txt** | Default dictionary | Common-word list. The app keeps only lowercase, letters-only entries (31,074 words), dropping punctuation, names and acronyms. |
 | **dic/palavras.txt** | Full dictionary | 145,744 Portuguese words. Used by `exp/` only with `?dic=completo`, and by `som/`. |
-| **dic/corpus-schemes.json** | Corpus index | 3,254 deduplicated stanzas from 474 songs in compact format: `{a: artist, t: title, g: genre, s: [...]}` |
-| **upload/letras_final.json** | Song lyrics database | 478 songs with full text. Lazy-loaded in-browser on first card click. |
+| **dic/corpus-schemes.json** | Corpus index | 7,931 deduplicated stanzas from 1,758 songs in compact format: `{a: artist, t: title, g: genre, s: [...]}` |
+| **upload/letras_final.json** | Song lyrics database | 1,764 songs with full text (Pagode 889, Samba 336, Funk 174, MPB 111, Sertanejo 78…). Lazy-loaded in-browser on first card click. |
 | **CLAUDE.md** | Dev documentation | Codebase map, key functions, state variables, active branch info. |
 
 ---
@@ -137,7 +137,7 @@ Compares only the vowel sounds: `metade` (e·a·e) → `debate`, `beldade`, then
 - **★** — saved words
 
 ### ESQ Mode — Corpus Catalog (currently hidden)
-Searches the corpus of 474 real song lyrics for stanzas that match the rhyme profile of the typed word, showing each stanza's rhyme scheme with title, artist and genre. Clicking a card opens the full lyric with the matching stanza highlighted; **← Voltar** returns to the same scroll position.
+Searches the corpus of 1,758 real song lyrics for stanzas that match the rhyme profile of the typed word, showing each stanza's rhyme scheme with title, artist and genre. Clicking a card opens the full lyric with the matching stanza highlighted; **← Voltar** returns to the same scroll position.
 
 The code is still in `exp/index.html`, but its top-bar button (`btn-corpus`) was removed in June 2026 to declutter the bar, so the mode currently has no entry point in the interface.
 
@@ -321,7 +321,7 @@ Example: if you change `rimaPerfeita` weights, run a search for a common word an
 ## Performance Notes
 
 - **Dictionary load:** 31,074 words (about 1 s, ~50 MB), each fully analysed in memory on every page load; the full 145,744-word dictionary takes about 2.6 s and ~160 MB.
-- **Corpus index:** 139 KB, loaded on first use of corpus mode.
+- **Corpus index:** 372 KB, loaded on first use of corpus mode; full lyrics (2.2 MB) only when a card is opened.
 - **Lyrics lazy-loading:** full song text is fetched only when a corpus card is opened.
 - **Scoring:** every dictionary word is scored in memory per search, on the main thread — roughly 0.1–0.3 s per search in Consoantes/Vogais mode. (`som/` does its indexing in a Web Worker.)
 
