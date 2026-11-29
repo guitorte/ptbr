@@ -28,7 +28,7 @@ ptbr/
 ├── substantivos/index.html     # Browse the semantic classification of nouns (reads dic/substantivos-sentidos.csv)
 ├── song-analysis.html          # "Eco Sonoro": phonetic analysis of a full lyric
 ├── phonetic-engine.js          # IPA consonant distance engine (Chomsky & Halle features)
-├── build-corpus.js             # CLI: processes letras_final.json → dic/corpus-schemes.json
+├── build-corpus.js             # CLI: lyrics master file (private repo) → dic/corpus-schemes.json
 ├── rhyme-extract.js            # CLI: extracts rhyme schemes from individual songs
 ├── build-classes.js            # CLI: PortiLexicon-UD → dic/classes-*.txt (word classes)
 ├── build-sentidos.js           # CLI: dic/substantivos-sentidos.csv → dic/sentidos.txt (meanings)
@@ -40,9 +40,8 @@ ptbr/
 │   ├── PORTILEXICON-LICENSE    # MIT licence of PortiLexicon-UD
 │   ├── substantivos-sentidos.csv  # Semantic classification of the nouns (source, edit this)
 │   ├── sentidos.txt            # Generated from it, loaded by the app
-│   └── corpus-schemes.json     # 474 songs, 3,254 deduplicated stanzas, compact {a,t,g,s[]} (139 KB)
-├── upload/
-│   └── letras_final.json       # 478 song lyrics with full text (MPB, Pagode, Sertanejo, Pop/Rock, Rap…)
+│   └── corpus-schemes.json     # 6,350 songs, 32,232 deduplicated stanzas: rhyme endings only, no lyric text
+├── corpus-letras/              # (git-ignored) full lyrics in 512 small files, from the private repo
 ├── backup/                     # Timestamped snapshots of exp/ taken before engine changes
 ├── README.md                   # This file
 ├── CLAUDE.md                   # Internal development documentation
@@ -62,12 +61,12 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 | **substantivos/** | Noun classification browser | Sections and categories with counts, each category's words by letter, search by beginning/middle/end, filters for Claude's suggestions, words in 2+ categories and number of syllables (counted by `som/engine.js`), and a link from every word to its rhymes. Reads `dic/substantivos-sentidos.csv` directly, read-only. |
 | **song-analysis.html** | Eco Sonoro | Paste a lyric and get its phonetic analysis (rhymes, alliteration). Carries its own copy of the phonetic engine. |
 | **phonetic-engine.js** | Phonetic distance library | IPA consonant feature table (Chomsky & Halle 1968). Loaded in the browser by `exp/` and `som/`; the Node CLIs do **not** use it. |
-| **build-corpus.js** | Corpus builder CLI | Reads `upload/letras_final.json`, extracts rhyme schemes, deduplicates stanzas, outputs compact index to `dic/corpus-schemes.json` |
-| **rhyme-extract.js** | Song analyzer CLI | Extracts rhyme schemes from individual songs. Flags: `--genre`, `--artist`, `--song`, `--index`, `--output` |
+| **build-corpus.js** | Corpus builder CLI | Reads the lyrics master file (`../ptbr-letras/letras.jsonl`, or a path), extracts rhyme schemes, deduplicates stanzas, outputs compact index to `dic/corpus-schemes.json` |
+| **rhyme-extract.js** | Song analyzer CLI | Extracts rhyme schemes from individual songs. Flags: `--genre`, `--artist`, `--song`, `--index`, `--output`, `--file` |
 | **dic/k-palavras.txt** | Default dictionary | Common-word list. The app keeps only lowercase, letters-only entries (31,074 words), dropping punctuation, names and acronyms. |
 | **dic/palavras.txt** | Full dictionary | 145,744 Portuguese words. Used by `exp/` only with `?dic=completo`, and by `som/`. |
-| **dic/corpus-schemes.json** | Corpus index | 3,254 deduplicated stanzas from 474 songs in compact format: `{a: artist, t: title, g: genre, s: [...]}` |
-| **upload/letras_final.json** | Song lyrics database | 478 songs with full text. Lazy-loaded in-browser on first card click. |
+| **dic/corpus-schemes.json** | Corpus index | 32,232 deduplicated stanzas from 6,350 songs (MPB 1,744, Pagode 1,660, Trap 993, Arrocha 918, Sertanejo 352, Samba 335, Funk 173…): `{i: id, a: artist, t: title, g: genre, u: page URL, s: [...]}`. Rhyme endings only. |
+| **corpus-letras/** | Song lyrics (local only) | Not in the repo: the full lyrics live in the private repo `guitorte/ptbr-letras`, whose `montar.py` copies them here as 512 files of ~16 KB. Opening a card fetches only the file that holds that song. |
 | **CLAUDE.md** | Dev documentation | Codebase map, key functions, state variables, active branch info. |
 
 ---
@@ -90,7 +89,7 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 | `processarBusca()` | (from UI state) | `void` (updates DOM) | Main search: scores all dictionary words against `alvoAtual`, applies filters, renders results |
 | `renderCorpus(results)` | Array of stanzas | `void` | Renders ESQ mode corpus cards with rhyme schemes, titles, artists |
 | `buscarCorpus(perfil)` | Phonetic profile | Array of stanzas | Searches corpus index for stanzas matching the rhyme profile |
-| `abrirLetra(r)` | Stanza record | `void` | Lazy-loads full lyrics from `letras_final.json`, highlights matching stanza, opens lyrics panel |
+| `abrirLetra(r)` | Stanza record | `void` | Loads the song's lyric from `corpus-letras/`, highlights matching stanza, opens lyrics panel; without local lyrics, shows a link to the song's page |
 | `fecharLetra()` | (none) | `void` | Closes lyrics panel, restores scroll position in corpus viewport |
 | `toggleCorpusMode()` | (none) | `void` | Switches between rhyme-finder and ESQ corpus modes |
 
@@ -111,7 +110,7 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 | `modoBusca` | String | `'rima'`, `'cons'` or `'vog'`: which engine ranks the results |
 | `modoCorpus` | Boolean | `true` if ESQ corpus mode is active |
 | `corpusEsquemas` | Array or `null` | Loaded corpus index; `null` until first ESQ search |
-| `letrasDict` | Map | Lazily-built map of `"artista§titulo"` → lyric text |
+| `_fragLetras` | Map | Lyric files already fetched from `corpus-letras/` |
 | `corpusScrollY` | Number | Saved scroll position in `#corpus-viewport` for back-navigation |
 
 ---
@@ -137,7 +136,7 @@ Compares only the vowel sounds: `metade` (e·a·e) → `debate`, `beldade`, then
 - **★** — saved words
 
 ### ESQ Mode — Corpus Catalog (currently hidden)
-Searches the corpus of 474 real song lyrics for stanzas that match the rhyme profile of the typed word, showing each stanza's rhyme scheme with title, artist and genre. Clicking a card opens the full lyric with the matching stanza highlighted; **← Voltar** returns to the same scroll position.
+Searches the corpus of 6,350 real songs for stanzas that match the rhyme profile of the typed word, showing each stanza's rhyme scheme with title, artist and genre. Clicking a card opens the full lyric with the matching stanza highlighted when the lyrics are on your machine (`corpus-letras/`); on the public site it shows the stanza's rhymes and a link to the song's page. **← Voltar** returns to the same scroll position.
 
 The code is still in `exp/index.html`, but its top-bar button (`btn-corpus`) was removed in June 2026 to declutter the bar, so the mode currently has no entry point in the interface.
 
@@ -244,9 +243,13 @@ the include and exclude fields — and the rest sit below an **Outros filtros** 
 
 ```bash
 node build-corpus.js
-# Reads upload/letras_final.json → writes dic/corpus-schemes.json
+# Reads ../ptbr-letras/letras.jsonl (private repo, cloned next to this one) → writes dic/corpus-schemes.json
 # Run this after modifying lyrics, adding songs, or changing the phonetic engine
 ```
+
+The lyrics themselves are managed in the private repo: originals untouched in `fontes/`, one
+line per file in `fontes.json`, and `python3 montar.py` to rebuild `letras.jsonl` and the
+`corpus-letras/` files.
 
 ### Extract rhyme schemes from individual songs
 
@@ -321,8 +324,8 @@ Example: if you change `rimaPerfeita` weights, run a search for a common word an
 ## Performance Notes
 
 - **Dictionary load:** 31,074 words (about 1 s, ~50 MB), each fully analysed in memory on every page load; the full 145,744-word dictionary takes about 2.6 s and ~160 MB.
-- **Corpus index:** 139 KB, loaded on first use of corpus mode.
-- **Lyrics lazy-loading:** full song text is fetched only when a corpus card is opened.
+- **Corpus index:** 1.8 MB (426 KB gzipped), loaded on first use of corpus mode.
+- **Lyrics lazy-loading:** opening a card fetches one ~16 KB file, and only where `corpus-letras/` exists.
 - **Scoring:** every dictionary word is scored in memory per search, on the main thread — roughly 0.1–0.3 s per search in Consoantes/Vogais mode. (`som/` does its indexing in a Web Worker.)
 
 ---

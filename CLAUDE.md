@@ -2,7 +2,7 @@
 
 ## What this project is
 
-A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranked rhymes, near-rhymes, and assonances — or, in the stress-free **Consoantes** and **Vogais** modes, words with similar consonant or vowel skeletons. A secondary **ESQ mode** searches a corpus of 474 real song lyrics for stanzas sharing the same rhyme profile, and clicking a result opens the full song with the matching stanza highlighted.
+A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranked rhymes, near-rhymes, and assonances — or, in the stress-free **Consoantes** and **Vogais** modes, words with similar consonant or vowel skeletons. A secondary **ESQ mode** searches a corpus of 6,350 real songs for stanzas sharing the same rhyme profile; clicking a result opens the full song with the matching stanza highlighted — when the lyrics are on the machine (see *Lyrics: private repo*), otherwise a link to the song's page.
 
 > **ESQ mode has no entry point in the UI.** Its button (`btn-corpus`) was removed in commit `550fc85` (2026-06-28) to declutter the top bar; the code and its listeners are still there, null-guarded. Restoring it means adding the button back — don't assume users can reach it today.
 
@@ -14,16 +14,16 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 |------|------|
 | `exp/index.html` | Entire app — phonetic engine, scoring, UI, corpus, lyrics panel (~4,160 lines, self-contained) |
 | `phonetic-engine.js` | IPA consonant distance table (Chomsky & Halle features). Dual-mode: `window.PhoneticEngine` in the browser, `module.exports` in Node. Loaded by `exp/index.html` and `som/` (page + worker) via `../phonetic-engine.js` — the Node CLIs do *not* require it |
-| `build-corpus.js` | CLI: `upload/letras_final.json` → `dic/corpus-schemes.json` |
-| `rhyme-extract.js` | CLI: extract rhyme schemes from individual songs, with `--genre/--artist/--song/--index` flags |
+| `build-corpus.js` | CLI: `node build-corpus.js [path]` — lyrics master file (default `../ptbr-letras/letras.jsonl`, private repo) → `dic/corpus-schemes.json` |
+| `rhyme-extract.js` | CLI: extract rhyme schemes from individual songs, with `--genre/--artist/--song/--index` flags; reads `../ptbr-letras/letras.jsonl` unless `--file` names another `.jsonl` or `.json` |
 | `build-classes.js` | CLI: `node build-classes.js <PortiLexicon-UD clone>` → `dic/classes-comum.txt` + `dic/classes-completo.txt`. Re-run after changing either word list |
 | `dic/classes-comum.txt`, `dic/classes-completo.txt` | Word classes from PortiLexicon-UD (MIT, `dic/PORTILEXICON-LICENSE`): one line per class combination, `<codes>\t<word> <word> …`, codes `s a v d o`. `-comum` = default base (27,721 of 31,074 words); `-completo` = rest of `palavras.txt` (55,168 of 133,072), loaded only with `?dic=completo` |
 | `build-sentidos.js` | CLI: `node build-sentidos.js` → `dic/sentidos.txt` from `dic/substantivos-sentidos.csv`. Re-run after editing the CSV |
 | `dic/substantivos-sentidos.csv` | **The user's own semantic classification** of the nouns (`Palavra, Seção, Categoria, Observação`; 13,562 rows). Source of truth for the meaning filter — edit this, not `sentidos.txt`. Section 5 ("Ruídos": 1,718 adjectives/participles, 251 verbs/pronouns, 78 typos) is ignored by the build. 553 rows (2026-11-23) were classified by Claude, following the user's own choices for similar words, and say `sugestão Claude` in *Observação* — nouns the user's first pass had skipped. Add new rows by inserting lines, never by rewriting the file, so the user's own lines stay byte-identical |
 | `dic/sentidos.txt` | Generated: one line per category, `<code>\t<word> <word> …` (codes `pes lug obj ser aca con doe tem fic ins rel`); 11,406 words, 109 KB |
 | `dic/palavras.txt` | Full dictionary: 145,744 Portuguese words, one per line (1.5 MB). **Not the app's default base any more** — `exp/` uses it only with `?dic=completo`; `som/` still uses it |
-| `dic/corpus-schemes.json` | 474 songs × deduplicated stanzas in compact `{a,t,g,s[]}` format (139 KB) |
-| `upload/letras_final.json` | 478 song lyrics with full text (`{artista, titulo, letra, genero, fonte}`) — lazy-loaded in-browser on first card click |
+| `dic/corpus-schemes.json` | 6,350 songs × 32,232 deduplicated stanzas, `{i, a, t, g, u?, s[]}`: song id, artist, title, genre, page URL when known (1,342 songs, letras.mus.br), and the rhyme endings of each stanza — **no lyric text**. 1.8 MB, 426 KB gzipped, loaded on first ESQ use. `build-corpus.js` skips a song when no stanza has two rhyming lines (9 of 6,359) |
+| `corpus-letras/` | **Git-ignored.** The full lyrics in 512 files of ~16 KB (`xxx.json` = `{id: letra}`), copied here by the private repo's `montar.py`. Present on the user's machine, absent from the public site |
 | `som/` | **Som** — mobile-first "navegue semelhanças": one engine, four zoom levels (palavra `degustar`, fim `-bula` / início `ge-`, sílaba `ge`, som `t`). `engine.js` (G2P + weighted distances, dual-mode, testable in Node), `worker.js` (indexes `dic/palavras.txt` off the UI thread), `index.html` (UI). Loads `../phonetic-engine.js` |
 | `substantivos/index.html` | **Read-only browser of `dic/substantivos-sentidos.csv`** (2026-11-28): sections → categories with counts, each category's words by initial letter, search by início/contém/fim (accent- and cedilla-insensitive), filters *Sugestões Claude* (rows whose Observação says so), *Em 2+ categorias* and **Número de sílabas** (= ≤ ≥ and − value +, like `exp/`; 2026-11-28), word sheet with the syllable split, every category + note and a link to `../exp/index.html#molde=`. Syllables come from **`../som/engine.js`** loaded as a script (`window.Som.silabificar`, hyphenated words counted part by part) — it reuses that copy of the engine instead of adding a sixth, so an engine fix in `som/engine.js` reaches this page too; if the script fails, the syllable row hides and the rest works. The page's own script is wrapped in `{ }` so engine.js's globals can't clash with it. Reads the CSV itself — no build step, so it always shows the current classification. Hash = the open category, plain (`#pessoas`, `#doencas`), so links can be sent and back works. Also runs standalone (published as a claude.ai page with the CSV, and now `engine.js`, beside it): it tries `./substantivos-sentidos.csv` first, then `../dic/`, and "Buscar rimas" points to the GitHub Pages app when it is not inside the repo. Follows the viewer's `data-theme` as well as the system theme. Self-contained, same colours as `exp/` |
 | `song-analysis.html` | Standalone page "Eco Sonoro" — phonetic analysis of a full lyric. **Carries its own inlined copy of the phonetic engine** |
@@ -48,7 +48,8 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 | `processarBusca()` | Main search: scores all dictionary words against `alvoAtual`, applies filters |
 | `renderCorpus(results)` | Renders ESQ mode corpus cards |
 | `buscarCorpus(alvo)` | Finds corpus stanzas matching a phonetic profile |
-| `abrirLetra(r)` | Lazy-loads full lyrics, highlights matching stanza, shows lyrics panel |
+| `abrirLetra(r)` | Loads the song's lyric (`carregarLetra(r.i)`), highlights the matching stanza, shows the lyrics panel; with no lyric available, shows the panel with the stanza's rhymes and a link (`_linkLetra`: `r.u`, else a web search for title + artist) |
+| `carregarLetra(id)` / `_fragmentoLetra(id)` | Fetches only the one file of `corpus-letras/` that holds the song: FNV-1a 32 of the id's UTF-8 bytes, mod 512, three hex digits — the same sum as `montar.py`; change both together. One 404 sets `_semLetrasLocais` and stops further requests |
 | `fecharLetra()` | Returns to corpus view, restores scroll position |
 | `toggleCorpusMode()` | Switches between rhyme-finder and ESQ corpus views |
 | `calcEsqueleto(word)` | Phonetic consonant skeleton `{s, l, g, gs, leg}`: IPA symbols (`metade` → `mtd`, `gente` → `ʒŋt`), base letter of each consonant (`casa` → s `z` / l `s`), per-consonant gap cost (coda cheaper, coda nasal/`l` cheapest), readable legend `m·t·d`. A vowel-less input (`dt`) is read as the skeleton itself |
@@ -355,7 +356,8 @@ These bands and weights are Rima mode only; CONS and VOG map their own similarit
 | `CONTAGEM_SENTIDOS` | Results per meaning category and per group, for the chip counts |
 | `modoCorpus` | Boolean: ESQ mode active |
 | `corpusEsquemas` | Loaded corpus index (`null` until first ESQ use) |
-| `letrasDict` | `Map<"artista§titulo", letra>` — built lazily on first card click |
+| `_fragLetras` | `Map<file, Promise<{id: letra}>>` — lyric files already fetched from `corpus-letras/` |
+| `_semLetrasLocais` | `true` once a lyric file answered 404 (public site): cards go straight to the link |
 | `corpusScrollY` | Saved scroll position in `#corpus-viewport` for back-navigation |
 
 ---
@@ -382,10 +384,32 @@ On Windows: double-click `start.bat`.
 
 ---
 
+## Lyrics: private repo
+
+Since 2026-11-29 the full lyrics are **not** in this repo. They live in the private repo
+**`guitorte/ptbr-letras`**, cloned next to this one (`../ptbr-letras`):
+
+- `fontes/` — every lyrics file exactly as the user sent it (zips, JSONs, `Pagode.txt`, `Trap.txt`).
+- `fontes.json` — one entry per file, in priority order: format, genre, artist-name fixes,
+  what to drop, `incluir: false` for files left out. Decisions about the data go here, never
+  into hand edits of the output.
+- `montar.py` — cleans (site footers, `[Refrão]` marks, ``` debris), drops duplicates
+  (artist + title ignoring "(ao vivo)", "(part. …)", or identical opening lyrics; the
+  earlier source and the most-viewed version win), and writes `letras.jsonl` (the master,
+  one song per line, stable `id` = `artista--titulo`), `relatorio.md` and the 512 lyric
+  files, which it copies to `../ptbr/corpus-letras/`.
+- 6,359 songs (2026-11-29): MPB 1,746, Pagode 1,663, Trap 994, Arrocha 918, Sertanejo 352,
+  Samba 336, Funk 174, and smaller genres from the user's `letras_limpas.json`, whose genre
+  names are kept as they are (a `generos` map in `fontes.json` can unify them).
+
+The old `upload/letras_final.json` was removed from this repo on 2026-11-29; it is kept in
+`fontes/` of the private repo as a record. Earlier commits still contain it.
+
 ## Rebuild corpus index after changing lyrics or phonetic engine
 
 ```bash
-node build-corpus.js
+cd ../ptbr-letras && python3 montar.py    # only if the lyrics changed
+cd ../ptbr && node build-corpus.js        # reads ../ptbr-letras/letras.jsonl
 # output: dic/corpus-schemes.json
 ```
 
