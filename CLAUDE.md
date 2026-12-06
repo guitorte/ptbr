@@ -14,6 +14,8 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 |------|------|
 | `exp/index.html` | Entire app — phonetic engine, scoring, UI, corpus, lyrics panel (~4,160 lines, self-contained) |
 | `phonetic-engine.js` | IPA consonant distance table (Chomsky & Halle features). Dual-mode: `window.PhoneticEngine` in the browser, `module.exports` in Node. Loaded by `exp/index.html` and `som/` (page + worker) via `../phonetic-engine.js` — the Node CLIs do *not* require it |
+| `vogais.js` | **Shared vowel skeleton and distances** (2026-12-06): `calcEsqVogal`, `vogSub` (vowel substitution cost), `distEsq`, `simEsq`. Moved out of `exp/index.html` (VOG mode) so `frase/` uses the same code. Dual-mode: `window.Vogais` / `module.exports`. Loaded by `exp/index.html` (which keeps thin `distEsq`/`simEsq` wrappers defaulting to its consonant cost `_esqSub`) and by `frase/`. One copy — don't paste it back into a page |
+| `frase/` | **Phrase search by vowels** (2026-12-06): `caminho certo` → amigo verbo, palito reto, pai no templo. `motor.js` (dual-mode `Frase`, testable in Node) + `index.html`. See *Phrase search* |
 | `build-corpus.js` | CLI: `upload/letras_final.json` → `dic/corpus-schemes.json` |
 | `rhyme-extract.js` | CLI: extract rhyme schemes from individual songs, with `--genre/--artist/--song/--index` flags |
 | `build-classes.js` | CLI: `node build-classes.js <PortiLexicon-UD clone>` → `dic/classes-comum.txt` + `dic/classes-completo.txt`. Re-run after changing either word list |
@@ -57,7 +59,7 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 | `_regexGrafia(itens, âncora, normaliza)` | Spelling patterns with `*` = one letter, for Início/Terminação exata (anchored `^`/`$`) and the Com/Sem estas letras fields (unanchored, accent-folded) |
 | `consCategoria(W, A)` | Skeleton category (works on `esq` and `esqV` alike); in CONS mode: consonant category for the second chip row (`#cat-grid`, filter `FILTRO_CAT`, result field `catCons`): `'mesmas'` = exactly the anchor's consonants in any order (`metade` → método, ditame); a symbol `X` = exactly the anchor's minus `X` ("sem m" → tudo, dote, adote). Strict: no leftover consonant, not even a coda nasal, so substitutions (`batido`, `entada`) stay in the bands. Category words bypass `CONS_PISO` |
 | `calcScoreCons(item, alvo)` | CONS-mode score: weighted edit distance between skeletons (`distEsq`/`simEsq`, substitution cost from `phonetic-engine.js`, edge gaps ×0.6), mapped onto the same 160/130/100/60 bands; vowel sequence is only a ≤15-pt tiebreak |
-| `calcEsqVogal(silabas)` | Vowel skeleton, same shape as `calcEsqueleto` (`{s, l, g, gs, leg}`): one symbol per vowel sound — `a e i o u`, nasals `ã ẽ ĩ õ ũ` (tilde or coda m/n: `gente` → `ẽ·e`), diphthong glides `ɪ ʊ` with a cheaper gap (`peito` → `eⁱ·o`, `mão` → `ãᵘ`, `quase` → `ᵘa·e`); silent `u` of que/gui dropped; é = ê = e. Uses the syllable split only to tell diphthong from hiatus — stress is not consulted. Stored as `esqV` on every profile |
+| `calcEsqVogal(silabas)` | *(lives in `../vogais.js`, aliased in `exp/`)* Vowel skeleton, same shape as `calcEsqueleto` (`{s, l, g, gs, leg}`): one symbol per vowel sound — `a e i o u`, nasals `ã ẽ ĩ õ ũ` (tilde or coda m/n: `gente` → `ẽ·e`), diphthong glides `ɪ ʊ` with a cheaper gap (`peito` → `eⁱ·o`, `mão` → `ãᵘ`, `quase` → `ᵘa·e`); silent `u` of que/gui dropped; é = ê = e. Uses the syllable split only to tell diphthong from hiatus — stress is not consulted. Stored as `esqV` on every profile |
 | `calcScoreVog(item, alvo)` | VOG-mode score: `simEsq` over `esqV` with `_vogSub` costs (e~i, o~u 0.3; a~e 0.5; e~o 0.6; a~i 0.8; nasality +0.15), baseline `VOG_BASE_SIM` 0.45, same bands. Consonant-skeleton similarity adds at most +9 (ordering only) |
 | `setModo('rima'｜'cons'｜'vog')` | Three-way selector under the search box (`#modo-seg`, state `modoBusca`). `cons`/`vog` swap rhyme scoring for skeleton scoring and ignore stress entirely; all filters still apply. `_esqK()` returns which skeleton field (`esq`/`esqV`) the current mode compares |
 
@@ -101,6 +103,38 @@ then neighbours. Typing only vowels searches the pattern itself (`eae`, `oao`).
   unaccented spelling doesn't say which one a vowel is.
 - Calibration: from `metade`, 169 words share the exact sequence, ~13k pass the floor.
 - Hash: `#molde=metade&modo=vog`.
+
+---
+
+## Phrase search (`frase/`)
+
+Answers "what *line* sounds like this one?" — rap/pagode multisyllabic rhyme, consonants free.
+Built from the user's own examples for `caminho certo` (palito reto, pari concreto, maldito lerdo,
+amigo verbo, assim modesto, já sim concreto, pai no templo, vai correndo), which showed the rule:
+**strict at the end, loose at the start**.
+
+- **Fim** = vowels from the last stressed syllable to the end (`CER·to` → e·o). Candidates must land
+  on the same stressed vowel (oral ≈ nasal: `templo` serves `certo`); the rest by `simEsq` + `vogSub`.
+- **Embalo** = the vowels before it (default: from the previous stress, `MI·nho` → i·o; the −/+ stepper
+  extends it, `a·i·o`). Covered by the ending word's own pretonic vowels (`con·CRE·to` covers o) plus one
+  word before it, its own extra leading vowels free (`mal·DI·to`), or an oxytone/monosyllable + a small
+  unstressed word (`pai no`, `não pra`; `no`→`nos` before a plural; `na`/`da` avoided — they need a
+  feminine word next).
+- Vowels count as sounds, not syllables: `pai` (aⁱ) covers `ca·MI`.
+- Input: a phrase, or only vowels with the stressed ones in capitals (`a I o E o`).
+- Dictionary: `palavras.txt` ∪ `k-palavras.txt` (164k). Tiers: 1 = common list, 2 = known (has a
+  PortiLexicon class or a meaning), 3 = rare (`cumacaí`); tier 3 only with *raras* on.
+- Order: Comuns (k-palavras rank), Eco (consonant letters), Sorteio (shuffled, common-leaning).
+  🎲 draws lines weighted toward familiar words (index = n·rand³): a uniform draw gave mostly
+  obscure words. The **Sentido** filters per column are the best lever for striking lines
+  (embalo Pessoas + fim Objetos → *vigário berço*, *mártir botecos*).
+- Saved lines: `localStorage['frase-guardados']`. Hash: `#frase=caminho%20certo&n=3`.
+- `exp/`: a phrase typed in the search box shows a link "Buscar como frase →" to this page;
+  words in the assembled line link back to `exp/#molde=`.
+- Known limits: run-ups are one word (+ small word), so long run-ups (`saudade de você`) fill with
+  long `-mente` words; open/closed é/ê not distinguished (same as VOG); `k-palavras` brings news
+  vocabulary and junk (`naum`, `depo`).
+- No engine copy: uses `som/engine.js` (syllables, stress) and `vogais.js`.
 
 ---
 
@@ -298,6 +332,10 @@ compiled by `build-sentidos.js` into `dic/sentidos.txt`, loaded into `SENTIDOS_L
   apostrophe pass (`ENTRADA_OK`). Anything else sets `entradaInvalida`, clears the
   anchor and shows a message instead of results (before: the old word's results
   stayed on screen, and raw HTML from the box or a link reached `innerHTML`).
+- **Empty box = whole dictionary** (2026-12-06): emptying `#input-a` by any means
+  (backspace, cut) calls `clearAlvo()`, same as ✕, so the filters then run over every
+  word, A–Z (`n` + terminação `s, o` → 250 words). Before, erasing left the old anchor
+  silently ranking the results; only ✕ released it.
 - Lyric words in the lyrics panel deliberately **skip** `palavraValida` and go
   straight to `perfilFonetico`, exactly like `build-corpus.js`, so stanzas keep
   matching the pre-built corpus.

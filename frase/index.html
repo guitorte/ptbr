@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frase — rima por vogais</title>
+<style>
+/* Mesmas cores do app de rimas (exp/index.html), claro e escuro. */
+:root {
+  color-scheme:light dark;
+  --primary:#1A252C; --accent:#E74C3C; --bg:#F0F3F4; --surface:#FFFFFF;
+  --border:#DFE6EC; --text:#2C3E50; --muted:#7F8C8D; --mark:#FDEBD0;
+  --c1:#27AE60; --c2:#2980B9; --c5:#95A5A6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --primary:#E8ECEF; --bg:#181C20; --surface:#23282E; --border:#3A4048;
+    --text:#D5DBE0; --muted:#8A949E; --mark:#5A4520; --c1:#2ECC71; --c2:#3498DB; --c5:#7F8C8D;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --primary:#E8ECEF; --bg:#181C20; --surface:#23282E; --border:#3A4048;
+  --text:#D5DBE0; --muted:#8A949E; --mark:#5A4520; --c1:#2ECC71; --c2:#3498DB; --c5:#7F8C8D;
+}
+:root[data-theme=light] { color-scheme:light; }
+*,*::before,*::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; padding:0; height:100%; }
+body {
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background:var(--bg); color:var(--text);
+  display:flex; flex-direction:column; height:100dvh; max-width:920px; margin:0 auto;
+}
+button, input, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:10px 12px 8px; }
+.linha { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+#entrada { flex:1; min-width:0; font-size:18px; padding:9px 12px; border:1px solid var(--border);
+  border-radius:10px; background:var(--bg); outline:none; }
+#entrada:focus { border-color:var(--accent); }
+.btn { border:1px solid var(--border); background:var(--surface); border-radius:9px; padding:6px 10px; font-size:14px; }
+.btn.on { background:var(--primary); color:var(--surface); border-color:var(--primary); }
+.seg { display:inline-flex; border:1px solid var(--border); border-radius:9px; overflow:hidden; }
+.seg button { border:0; background:var(--surface); padding:6px 10px; font-size:14px; }
+.seg button + button { border-left:1px solid var(--border); }
+.seg button.on { background:var(--primary); color:var(--surface); }
+small, .mudo { color:var(--muted); font-size:13px; }
+
+#cadeia { display:flex; gap:4px; flex-wrap:wrap; margin:10px 0 6px; align-items:flex-end; }
+.sil { display:flex; flex-direction:column; align-items:center; padding:3px 6px; border-radius:7px;
+  border:1px solid transparent; min-width:30px; opacity:.45; }
+.sil b { font-size:15px; font-weight:500; }
+.sil i { font-style:normal; font-size:12px; color:var(--muted); }
+.sil.ton b { font-weight:800; text-transform:uppercase; }
+.sil.emb { opacity:1; background:var(--mark); }
+.sil.fim { opacity:1; border-color:var(--accent); }
+.sep { width:8px; }
+#passo { display:inline-flex; align-items:center; gap:6px; }
+#passo button { width:30px; height:30px; border-radius:50%; border:1px solid var(--border); background:var(--surface); }
+
+main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1px; background:var(--border); }
+.col { background:var(--bg); display:flex; flex-direction:column; min-height:0; }
+.col h2 { font-size:14px; margin:0; padding:8px 10px 2px; display:flex; justify-content:space-between; gap:6px; }
+.col h2 span { font-weight:400; color:var(--muted); }
+.filtros { display:flex; gap:4px; padding:4px 8px 6px; }
+.filtros select { flex:1; min-width:0; font-size:13px; padding:4px; border:1px solid var(--border);
+  border-radius:7px; background:var(--surface); }
+.lista { flex:1; overflow:auto; padding:0 6px 10px; -webkit-overflow-scrolling:touch; }
+.grupo { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding:8px 6px 3px; }
+.item { display:block; width:100%; text-align:left; border:0; background:none; padding:7px 8px;
+  border-radius:8px; font-size:16px; line-height:1.2; }
+.item:hover { background:var(--surface); }
+.item.sel { background:var(--primary); color:var(--surface); }
+.item .r { font-size:11px; color:var(--muted); margin-left:4px; }
+.item.sel .r { color:inherit; opacity:.7; }
+.mais { margin:6px; }
+.vazio { padding:18px 10px; color:var(--muted); font-size:14px; line-height:1.45; }
+
+#verso { background:var(--surface); border-top:1px solid var(--border); padding:8px 12px calc(8px + env(safe-area-inset-bottom)); }
+#verso .txt { font-size:20px; font-weight:600; min-height:26px; min-width:0; overflow-wrap:anywhere; }
+#verso .txt a { color:inherit; text-decoration:none; border-bottom:1px dotted var(--muted); }
+#verso .txt .vz { color:var(--muted); font-weight:400; font-size:15px; }
+
+.painel { position:fixed; inset:auto 0 0 0; max-height:70dvh; overflow:auto; background:var(--surface);
+  border-top:1px solid var(--border); box-shadow:0 -6px 24px rgba(0,0,0,.18); padding:10px 14px 24px;
+  max-width:920px; margin:0 auto; z-index:20; }
+.painel h3 { margin:4px 0 8px; font-size:15px; display:flex; justify-content:space-between; }
+.painel .v { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0;
+  border-bottom:1px solid var(--border); font-size:17px; }
+.painel .v button { border:0; background:none; font-size:15px; }
+.hidden { display:none !important; }
+#status { padding:30px 16px; text-align:center; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="linha">
+    <input id="entrada" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="caminho certo · ou vogais: a I o E o" aria-label="Frase ou vogais">
+    <button class="btn" id="limpar" aria-label="Limpar">✕</button>
+  </div>
+  <div id="cadeia"></div>
+  <div class="linha" id="controles">
+    <span id="passo"><small>Embalo</small><button id="menos" aria-label="Menos sílabas">−</button><b id="nAntes">2</b><button id="mais" aria-label="Mais sílabas">+</button></span>
+    <span class="seg" id="ordem">
+      <button data-o="comum" class="on">Comuns</button><button data-o="eco">Eco</button><button data-o="sorte">Sorteio</button>
+    </span>
+    <button class="btn" id="acaso" title="12 versos ao acaso">🎲 Versos</button>
+    <label class="mudo"><input type="checkbox" id="raras"> raras</label>
+  </div>
+</header>
+
+<div id="status">Carregando dicionário…</div>
+<main class="hidden" id="cols">
+  <section class="col">
+    <h2>① Fim <span id="nFim"></span></h2>
+    <div class="filtros"><select id="clsFim"></select><select id="senFim"></select></div>
+    <div class="lista" id="listaFim"></div>
+  </section>
+  <section class="col">
+    <h2>② Embalo <span id="nEmb"></span></h2>
+    <div class="filtros"><select id="clsEmb"></select><select id="senEmb"></select></div>
+    <div class="lista" id="listaEmb"></div>
+  </section>
+</main>
+
+<footer id="verso">
+  <div class="linha" style="justify-content:space-between">
+    <div class="txt" id="versoTxt"><span class="vz">Escolha um fim e um embalo</span></div>
+    <div class="linha">
+      <button class="btn" id="copiar">Copiar</button>
+      <button class="btn" id="guardar">☆ Guardar</button>
+      <button class="btn" id="verGuardados">Guardados <span id="nGuard"></span></button>
+    </div>
+  </div>
+</footer>
+
+<div class="painel hidden" id="painelAcaso"></div>
+<div class="painel hidden" id="painelGuard"></div>
+
+<script src="../phonetic-engine.js"></script>
+<script src="../som/engine.js"></script>
+<script src="../vogais.js"></script>
+<script src="motor.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+const CLASSES = [['', 'Classe'], ['s', 'Subst.'], ['a', 'Adj.'], ['v', 'Verbo'], ['d', 'Adv.']];
+const SENTIDOS = [['', 'Sentido'], ['pes','Pessoas'], ['lug','Lugares'], ['obj','Objetos'], ['ser','Corpo e seres'],
+  ['aca','Ações e eventos'], ['con','Conceitos'], ['doe','Doenças'], ['tem','Tempo, ciências, artes'],
+  ['fic','Ficcionais'], ['ins','Instituições'], ['rel','Relações e normas']];
+const LIMITE = 150;
+
+let I = null, A = null, P = null, nAntes = 0;
+let ordem = 'comum', raras = false;
+let fins = [], finalSel = null, embs = [], embSel = null, resto = null;
+let lim = { fim: LIMITE, emb: LIMITE };
+const CLS = new Map(), SEN = new Map();
+const cacheEmb = new Map();
+const guardados = JSON.parse(localStorage.getItem('frase-guardados') || '[]');
+
+/* ── carregar ─────────────────────────────────────────────── */
+const texto = u => fetch(u).then(r => r.ok ? r.text() : '').catch(() => '');
+const linhas = t => t.split(/\r?\n/).map(s => s.trim());
+const OK = /^[a-zà-öø-ÿ]+(-[a-zà-öø-ÿ]+)*$/;
+async function carregar() {
+  const [pal, com, c1, c2, sen] = await Promise.all(['../dic/palavras.txt', '../dic/k-palavras.txt',
+    '../dic/classes-comum.txt', '../dic/classes-completo.txt', '../dic/sentidos.txt'].map(texto));
+  if (!pal || !com) { $('status').textContent = '⚠ Não consegui carregar o dicionário. Abra via servidor local.'; return; }
+  for (const t of [c1, c2]) for (const l of linhas(t)) {
+    const tab = l.indexOf('\t'); if (tab < 0) continue;
+    const cod = l.slice(0, tab); for (const w of l.slice(tab + 1).split(' ')) if (w) CLS.set(w, cod);
+  }
+  for (const l of linhas(sen)) {
+    const tab = l.indexOf('\t'); if (tab < 0 || l[0] === '#') continue;
+    const cod = l.slice(0, tab);
+    for (const w of l.slice(tab + 1).split(' ')) if (w) (SEN.get(w) || SEN.set(w, []).get(w)).push(cod);
+  }
+  const conhecidas = new Set([...CLS.keys(), ...SEN.keys()]);
+  const comuns = linhas(com).filter(w => w.length > 1 && OK.test(w));
+  const palavras = linhas(pal).filter(w => w.length > 1 && OK.test(w));
+  I = await Frase.criarIndiceAos(palavras, comuns, conhecidas,
+    p => $('status').textContent = `Indexando ${Math.round(p * 100)}%…`);
+  $('status').classList.add('hidden'); $('cols').classList.remove('hidden');
+  lerHash();
+}
+
+/* ── busca ────────────────────────────────────────────────── */
+function buscar(frase, n) {
+  A = Frase.alvo(frase);
+  finalSel = null; embSel = null; cacheEmb.clear(); lim = { fim: LIMITE, emb: LIMITE };
+  if (!A) {
+    fins = []; embs = []; P = null; renderCadeia(); renderFins(); renderEmbs(); renderVerso();
+    if (frase.trim()) $('listaFim').innerHTML = `<div class="vazio">Não consegui ler <b>${esc(frase)}</b>. Use palavras (letras, acentos, ç) ou só vogais com a tônica em maiúscula: <b>a I o E o</b>.</div>`;
+    return;
+  }
+  nAntes = n == null ? A.antesPadrao : Math.max(0, Math.min(A.antesMax, n));
+  calcular();
+}
+function excluir() { return A.texto.toLowerCase().split(/\s+/); }
+function calcular() {
+  P = Frase.partes(A, nAntes);
+  fins = Frase.ordenar(Frase.finais(I, P, { excluir: excluir(), raras }).map(x => ({ ...x, txt: x.e.w })), ordem);
+  if (finalSel) finalSel = fins.find(f => f.txt === finalSel.txt) || null;
+  embSel = null; cacheEmb.clear();
+  renderCadeia(); renderFins(); calcEmbs(); escreverHash();
+}
+function embalosDe(f) {
+  const k = f.cobre + '|' + raras;
+  if (!cacheEmb.has(k)) cacheEmb.set(k, Frase.embalos(I, P, f, { excluir: excluir(), raras }));
+  return cacheEmb.get(k);
+}
+function calcEmbs() {
+  embs = []; resto = null;
+  if (finalSel) { const r = embalosDe(finalSel); resto = r.resto; embs = Frase.ordenar([...r.lista], ordem); }
+  lim.emb = LIMITE; renderEmbs(); renderVerso();
+}
+
+/* ── filtros ──────────────────────────────────────────────── */
+function passa(item, cls, sen) {
+  const w = item.e.w;
+  if (cls && !(CLS.get(w) || '').includes(cls)) return false;
+  if (sen && !(SEN.get(w) || []).includes(sen)) return false;
+  return true;
+}
+const visiveis = (lista, qual) => lista.filter(x => passa(x, $('cls' + qual).value, $('sen' + qual).value));
+
+/* ── desenho ─────────────────────────────────────────────── */
+function renderCadeia() {
+  if (!A) { $('cadeia').innerHTML = ''; $('nAntes').textContent = '–'; return; }
+  const ini = A.L - nAntes;
+  $('cadeia').innerHTML = A.sil.map((x, i) => {
+    const cls = ['sil', x.tonica ? 'ton' : '', i >= A.L ? 'fim' : i >= ini ? 'emb' : ''].join(' ');
+    return (i === A.L ? '<span class="sep"></span>' : '') +
+      `<span class="${cls}"><b>${esc(x.txt)}</b><i>${esc(x.sk.leg || '·')}</i></span>`;
+  }).join('');
+  $('nAntes').textContent = nAntes;
+}
+const NOMES = ['Iguais', 'Perto', 'Soltas'];
+function renderLista(el, lista, sel, chave, onTap, vazio) {
+  if (!lista.length) { el.innerHTML = `<div class="vazio">${vazio}</div>`; return; }
+  let html = '', g = -1;
+  lista.slice(0, lim[chave]).forEach((x, i) => {
+    const f = Frase.faixa(x.s);
+    if (f !== g) { g = f; html += `<div class="grupo">${NOMES[f]}</div>`; }
+    const r = x.e.nivel === 3 ? '<span class="r">rara</span>' : '';
+    html += `<button class="item${sel && sel.txt === x.txt ? ' sel' : ''}" data-i="${i}">${esc(x.txt)}${r}</button>`;
+  });
+  if (lista.length > lim[chave]) html += `<button class="btn mais" data-mais="1">mais ${Math.min(LIMITE, lista.length - lim[chave])} de ${lista.length - lim[chave]}</button>`;
+  el.innerHTML = html;
+  el.onclick = e => {
+    if (e.target.closest('[data-mais]')) { lim[chave] += LIMITE; onTap(null); return; }
+    const b = e.target.closest('.item'); if (b) onTap(lista[+b.dataset.i]);
+  };
+}
+function renderFins() {
+  const v = A ? visiveis(fins, 'Fim') : [];
+  $('nFim').textContent = A ? `${P.fim.leg} · ${v.length}` : '';
+  renderLista($('listaFim'), v, finalSel, 'fim', x => {
+    if (x) { finalSel = x; calcEmbs(); }
+    renderFins();
+  }, A ? 'Nenhum fim com estes filtros.' : 'Digite uma frase lá em cima — <b>caminho certo</b>, <b>pé no chão</b> — ou só as vogais com a tônica em maiúscula: <b>a I o E o</b>.<br><br>O fim (da última tônica em diante) tem de cair na mesma vogal; o embalo, antes dele, só precisa soar perto.');
+}
+function renderEmbs() {
+  const v = visiveis(embs, 'Emb');
+  $('nEmb').textContent = finalSel ? (resto && resto.s ? `falta ${resto.leg} · ${v.length}` : 'completo') : '';
+  const vazio = !finalSel ? 'Toque um fim em ①.'
+    : !resto || !resto.s ? `<b>${esc(finalSel.txt)}</b> já cobre o embalo sozinha.`
+    : 'Nenhum embalo com estes filtros.';
+  renderLista($('listaEmb'), v, embSel, 'emb', x => { if (x) embSel = x; renderEmbs(); renderVerso(); }, vazio);
+}
+function versoAtual() {
+  if (!finalSel) return '';
+  if (resto && resto.s && !embSel) return '';
+  return (embSel ? embSel.txt + ' ' : '') + finalSel.txt;
+}
+function renderVerso() {
+  const v = versoAtual();
+  $('versoTxt').innerHTML = v
+    ? v.split(' ').map(w => Frase.ATONAS.has(w) ? esc(w) : `<a href="../exp/index.html#molde=${encodeURIComponent(w)}" title="Rimas de ${esc(w)}">${esc(w)}</a>`).join(' ')
+    : `<span class="vz">${finalSel ? '… ' + esc(finalSel.txt) + ' — escolha um embalo' : 'Escolha um fim e um embalo'}</span>`;
+  $('guardar').textContent = v && guardados.includes(v) ? '★ Guardado' : '☆ Guardar';
+  $('nGuard').textContent = guardados.length || '';
+}
+
+/* ── versos ao acaso ──────────────────────────────────────── */
+function aoAcaso(n = 12) {
+  // Sorteio puxado para as conhecidas: índice = n·acaso³, numa lista das mais comuns
+  // para as mais raras. Sorteio uniforme dava quase só palavra obscura (há 4 raras
+  // para cada conhecida): "broadcasting godero", "parlapatear escorrego".
+  const puxa = l => l[Math.floor(l.length * Math.random() ** 3)];
+  const porUso = l => [...l].sort((a, b) => a.e.nivel - b.e.nivel || a.e.rank - b.e.rank);
+  const fv = porUso(visiveis(fins, 'Fim').filter(f => Frase.faixa(f.s) < 2));
+  const out = [], vistos = new Set();
+  for (let t = 0; t < n * 8 && out.length < n && fv.length; t++) {
+    const f = puxa(fv);
+    const r = embalosDe(f);
+    if (!r.resto.s) { if (!vistos.has(f.txt)) { vistos.add(f.txt); out.push({ f, emb: null }); } continue; }
+    const ev = porUso(visiveis(r.lista, 'Emb').filter(x => Frase.faixa(x.s) < 2));
+    if (!ev.length) continue;
+    const emb = puxa(ev), v = emb.txt + ' ' + f.txt;
+    if (!vistos.has(v)) { vistos.add(v); out.push({ f, emb }); }
+  }
+  const p = $('painelAcaso');
+  p.innerHTML = `<h3>Versos ao acaso <span><button class="btn" id="deNovo">🎲 de novo</button> <button class="btn" data-fecha>✕</button></span></h3>` +
+    (out.length ? out.map((x, i) => `<div class="v"><button data-i="${i}" style="text-align:left;flex:1">${esc((x.emb ? x.emb.txt + ' ' : '') + x.f.txt)}</button></div>`).join('')
+      : '<div class="vazio">Nada com estes filtros.</div>') +
+    '<div class="mudo" style="margin-top:8px">Fim e embalo sorteados entre os Iguais e Perto. Toque um para abrir nas colunas.</div>';
+  p.classList.remove('hidden');
+  p.onclick = e => {
+    if (e.target.closest('[data-fecha]')) { p.classList.add('hidden'); return; }
+    if (e.target.closest('#deNovo')) { aoAcaso(n); return; }
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    const x = out[+b.dataset.i];
+    finalSel = x.f; calcEmbs(); embSel = x.emb ? embs.find(e2 => e2.txt === x.emb.txt) || x.emb : null;
+    renderFins(); renderEmbs(); renderVerso(); p.classList.add('hidden');
+  };
+}
+
+/* ── guardados ────────────────────────────────────────────── */
+function salvarGuard() { localStorage.setItem('frase-guardados', JSON.stringify(guardados)); renderVerso(); }
+function renderGuard() {
+  const p = $('painelGuard');
+  p.innerHTML = `<h3>Guardados <span><button class="btn" id="copiarTodos">Copiar todos</button> <button class="btn" data-fecha>✕</button></span></h3>` +
+    (guardados.length ? guardados.map((v, i) => `<div class="v"><span>${esc(v)}</span><button data-del="${i}" aria-label="Apagar">✕</button></div>`).join('')
+      : '<div class="vazio">Nenhum verso guardado ainda.</div>');
+  p.onclick = e => {
+    if (e.target.closest('[data-fecha]')) { p.classList.add('hidden'); return; }
+    if (e.target.closest('#copiarTodos')) { navigator.clipboard?.writeText(guardados.join('\n')); return; }
+    const d = e.target.closest('[data-del]'); if (d) { guardados.splice(+d.dataset.del, 1); salvarGuard(); renderGuard(); }
+  };
+}
+
+/* ── hash: #frase=caminho certo&n=3 ───────────────────────── */
+function escreverHash() {
+  if (!A) { history.replaceState(null, '', location.pathname + location.search); return; }
+  history.replaceState(null, '', '#frase=' + encodeURIComponent(A.texto) + '&n=' + nAntes);
+}
+function lerHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  const f = h.get('frase');
+  if (f) { $('entrada').value = f; buscar(f, h.has('n') ? +h.get('n') : null); }
+  else buscar('', null);
+}
+
+/* ── eventos ──────────────────────────────────────────────── */
+for (const [id, op] of [['clsFim', CLASSES], ['clsEmb', CLASSES], ['senFim', SENTIDOS], ['senEmb', SENTIDOS]]) {
+  $(id).innerHTML = op.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('');
+  $(id).onchange = () => { lim = { fim: LIMITE, emb: LIMITE }; if (id.endsWith('Fim')) renderFins(); else renderEmbs(); };
+}
+let deb;
+$('entrada').addEventListener('input', e => {
+  clearTimeout(deb);
+  const v = e.target.value;
+  deb = setTimeout(() => I && buscar(v, null), 350);
+});
+$('entrada').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(deb); I && buscar(e.target.value, null); e.target.blur(); } });
+$('limpar').onclick = () => { $('entrada').value = ''; buscar('', null); $('entrada').focus(); };
+$('menos').onclick = () => { if (A && nAntes > 0) { nAntes--; calcular(); } };
+$('mais').onclick  = () => { if (A && nAntes < A.antesMax) { nAntes++; calcular(); } };
+$('ordem').onclick = e => {
+  const b = e.target.closest('[data-o]'); if (!b) return;
+  ordem = b.dataset.o;
+  for (const x of $('ordem').children) x.classList.toggle('on', x === b);
+  if (!A) return;
+  Frase.ordenar(fins, ordem); Frase.ordenar(embs, ordem); renderFins(); renderEmbs();
+};
+$('raras').onchange = e => { raras = e.target.checked; if (A) calcular(); };
+$('acaso').onclick = () => { if (A) aoAcaso(); };
+$('copiar').onclick = () => { const v = versoAtual(); if (v) navigator.clipboard?.writeText(v); };
+$('guardar').onclick = () => {
+  const v = versoAtual(); if (!v) return;
+  const i = guardados.indexOf(v); if (i >= 0) guardados.splice(i, 1); else guardados.unshift(v);
+  salvarGuard();
+};
+$('verGuardados').onclick = () => { renderGuard(); $('painelGuard').classList.toggle('hidden'); };
+
+renderVerso();
+carregar();
+}
+</script>
+</body>
+</html>
