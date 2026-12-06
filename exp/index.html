@@ -3919,7 +3919,10 @@ document.getElementById('input-a').addEventListener('input', e => {
     let val = e.target.value.trim();
     document.getElementById('btn-clear-a').classList.toggle('hidden', !val);
     clearTimeout(_debA);
-    if (!val && entradaInvalida !== null) { entradaInvalida = null; processarBusca(); }
+    // Caixa esvaziada (backspace, recortar…) = mesmo que o ✕: solta a palavra-base
+    // e os filtros passam a valer sobre o dicionário inteiro. Antes, a palavra
+    // antiga continuava ordenando os resultados com a caixa vazia.
+    if (!val && (alvoAtual || entradaInvalida !== null)) { clearAlvo(); return; }
     if (val.length < 2) return;
     _debA = setTimeout(() => setAlvoPalavra(val), 280);
 });

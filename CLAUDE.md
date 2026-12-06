@@ -298,6 +298,10 @@ compiled by `build-sentidos.js` into `dic/sentidos.txt`, loaded into `SENTIDOS_L
   apostrophe pass (`ENTRADA_OK`). Anything else sets `entradaInvalida`, clears the
   anchor and shows a message instead of results (before: the old word's results
   stayed on screen, and raw HTML from the box or a link reached `innerHTML`).
+- **Empty box = whole dictionary** (2026-12-06): emptying `#input-a` by any means
+  (backspace, cut) calls `clearAlvo()`, same as ✕, so the filters then run over every
+  word, A–Z (`n` + terminação `s, o` → 250 words). Before, erasing left the old anchor
+  silently ranking the results; only ✕ released it.
 - Lyric words in the lyrics panel deliberately **skip** `palavraValida` and go
   straight to `perfilFonetico`, exactly like `build-corpus.js`, so stanzas keep
   matching the pre-built corpus.
