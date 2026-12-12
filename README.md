@@ -14,6 +14,7 @@ python -m http.server 8000
 # or the mobile similarity navigator: http://localhost:8000/som/
 # or browse the noun classification:   http://localhost:8000/substantivos/
 # or search whole lines by vowels:     http://localhost:8000/frase/
+# or follow a verse's sound weave:     http://localhost:8000/gancho/
 ```
 
 On Windows, double-click `start.bat`.
@@ -28,6 +29,7 @@ ptbr/
 ├── som/                        # "Som": mobile similarity navigator (engine.js, worker.js, index.html)
 ├── substantivos/index.html     # Browse the semantic classification of nouns (reads dic/substantivos-sentidos.csv)
 ├── frase/                      # Phrase search by vowels (motor.js, index.html, README.md: full docs)
+├── gancho/                     # Hook ledger for flow (motor.js, index.html, calibrar.js, README.md: full docs)
 ├── vogais.js                   # Shared vowel skeleton and distances (exp/ and frase/)
 ├── song-analysis.html          # "Eco Sonoro": phonetic analysis of a full lyric
 ├── phonetic-engine.js          # IPA consonant distance engine (Chomsky & Halle features)
@@ -64,6 +66,7 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 | **som/** | Similarity navigator | Mobile-first page with four zoom levels (word, ending/beginning, syllable, sound). Indexes the dictionary in a Web Worker. |
 | **substantivos/** | Noun classification browser | Sections and categories with counts, each category's words by letter, search by beginning/middle/end, filters for Claude's suggestions, words in 2+ categories and number of syllables (counted by `som/engine.js`), and a link from every word to its rhymes. Reads `dic/substantivos-sentidos.csv` directly, read-only. |
 | **frase/** | Phrase search by vowels | Type a line (`caminho certo`) and get lines with the same vowel run (`amigo verbo`, `pai no templo`), consonants free. Three modes: vowels in order, run-up in any order, or all vowels in any order. 🎲 draws whole lines. Full docs in `frase/README.md`. |
+| **gancho/** | Hook ledger for flow | Write a verse and see its sound weave: each line coloured by which sounds catch an earlier hook and which open a new one; chips show what is caught, still in the air or dropped; strong echoes link lines that bring back a bundle of sounds. Calibrated against the lyrics corpus. Full docs in `gancho/README.md`. |
 | **song-analysis.html** | Eco Sonoro | Paste a lyric and get its phonetic analysis (rhymes, alliteration). Carries its own copy of the phonetic engine. |
 | **phonetic-engine.js** | Phonetic distance library | IPA consonant feature table (Chomsky & Halle 1968). Loaded in the browser by `exp/` and `som/`; the Node CLIs do **not** use it. |
 | **build-corpus.js** | Corpus builder CLI | Reads `upload/letras_final.json`, extracts rhyme schemes, deduplicates stanzas, outputs compact index to `dic/corpus-schemes.json` |

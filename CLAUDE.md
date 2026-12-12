@@ -16,6 +16,7 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 | `phonetic-engine.js` | IPA consonant distance table (Chomsky & Halle features). Dual-mode: `window.PhoneticEngine` in the browser, `module.exports` in Node. Loaded by `exp/index.html` and `som/` (page + worker) via `../phonetic-engine.js` — the Node CLIs do *not* require it |
 | `vogais.js` | **Shared vowel skeleton and distances** (2026-12-06): `calcEsqVogal`, `vogSub` (vowel substitution cost), `distEsq`, `simEsq`. Moved out of `exp/index.html` (VOG mode) so `frase/` uses the same code. Dual-mode: `window.Vogais` / `module.exports`. Loaded by `exp/index.html` (which keeps thin `distEsq`/`simEsq` wrappers defaulting to its consonant cost `_esqSub`) and by `frase/`. One copy — don't paste it back into a page |
 | `frase/` | **Phrase search by vowels** (2026-12-06): `caminho certo` → amigo verbo, palito reto, pai no templo. `motor.js` (dual-mode `Frase`, testable in Node) + `index.html`. Three modes since 2026-12-12 (Na ordem / Embalo livre / Paleta). **`frase/README.md` is the full record** — usage, algorithms, decisions, caveats, how to resume. See *Phrase search* |
+| `gancho/` | **Hook ledger for flow** (2026-12-12): write a verse, see which sounds *catch* an earlier hook (green) and which *open* one (orange), chips per sound (caught / in the air / dropped), strong echoes between lines. `motor.js` (dual-mode `Gancho`, testable in Node, reads by sound with `som/engine.js`), `index.html`, `calibrar.js` (real-vs-fake calibration on the lyrics corpus). **`gancho/README.md` is the full record.** See *Hook ledger* |
 | `build-corpus.js` | CLI: `upload/letras_final.json` → `dic/corpus-schemes.json` |
 | `rhyme-extract.js` | CLI: extract rhyme schemes from individual songs, with `--genre/--artist/--song/--index` flags |
 | `build-classes.js` | CLI: `node build-classes.js <PortiLexicon-UD clone>` → `dic/classes-comum.txt` + `dic/classes-completo.txt`. Re-run after changing either word list |
@@ -145,6 +146,28 @@ amigo verbo, assim modesto, já sim concreto, pai no templo, vai correndo), whic
   long `-mente` words; open/closed é/ê not distinguished (same as VOG); `k-palavras` brings news
   vocabulary and junk (`naum`, `depo`).
 - No engine copy: uses `som/engine.js` (syllables, stress) and `vogais.js`.
+
+---
+
+## Hook ledger (`gancho/`)
+
+The user's model of flow: every sound you use **opens a hook**; later lines **catch it back**, in any
+order and with any vowel beside it, while opening new ones — in a spiral (*Fala, mano* opens F L M N +
+a a a o; *na fama não falha* catches F M N and opens LH). Phase 1 = the ledger (read and show);
+Phase 2 (word suggestions) and Phase 3 (links with `frase/`, `exp/`) are planned, not built.
+
+- Reads by **sound** through `som/engine.js` — no new engine copy. Families: dʒ=d, tʃ=t, ʁ=ɾ=r,
+  nasal = oral, é = ê; weak final o/e named o/e but also catch u/i. Small words (`PEQUENAS`) ignored.
+- Ledger: `pega` (in memory, seen in an earlier line) / `abre` / `repete` (same line) / `neutro`;
+  a hook not caught within `memoria` lines (default 4) **drops**. Scope Bloco (blank line closes) or Música.
+- **Calibration changed the design** (`node gancho/calibrar.js`, real blocks vs blocks of random
+  lines): plain "did the sound come back" is near chance (real wins 58%), because R and S are a third
+  of all consonants. Above chance: **strong hooks** (rare sounds z ʒ ʃ ɲ ʎ, `FREQ` measured on the
+  lyrics: caught 32% real vs 23% fake) and **strong echoes** (best 4-syllable stretch vs the previous
+  2 lines, rarity-weighted, whole syllables +0.5; shown at ≥ 26 = p95 of fake: 21% of real lines vs 6%).
+  The page puts those forward and says it is a mirror, not a judge.
+- If `som/engine.js` changes, rerun `calibrar.js` and compare its frequency table with `FREQ`.
+- Saved text/config: `localStorage['gancho-texto']`, `['gancho-cfg']`. No hash.
 
 ---
 
