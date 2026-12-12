@@ -13,6 +13,7 @@ python -m http.server 8000
 # then open http://localhost:8000/exp/index.html
 # or the mobile similarity navigator: http://localhost:8000/som/
 # or browse the noun classification:   http://localhost:8000/substantivos/
+# or search whole lines by vowels:     http://localhost:8000/frase/
 ```
 
 On Windows, double-click `start.bat`.
@@ -26,6 +27,8 @@ ptbr/
 ├── exp/index.html              # Main application (JS + HTML + CSS, ~4,160 lines, self-contained)
 ├── som/                        # "Som": mobile similarity navigator (engine.js, worker.js, index.html)
 ├── substantivos/index.html     # Browse the semantic classification of nouns (reads dic/substantivos-sentidos.csv)
+├── frase/                      # Phrase search by vowels (motor.js, index.html, README.md: full docs)
+├── vogais.js                   # Shared vowel skeleton and distances (exp/ and frase/)
 ├── song-analysis.html          # "Eco Sonoro": phonetic analysis of a full lyric
 ├── phonetic-engine.js          # IPA consonant distance engine (Chomsky & Halle features)
 ├── build-corpus.js             # CLI: processes letras_final.json → dic/corpus-schemes.json
@@ -60,6 +63,7 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 | **exp/index.html** | Main web application | Phonetic engine, scoring, the three search modes, filters, corpus search, lyrics panel. Its only dependency is `../phonetic-engine.js`. |
 | **som/** | Similarity navigator | Mobile-first page with four zoom levels (word, ending/beginning, syllable, sound). Indexes the dictionary in a Web Worker. |
 | **substantivos/** | Noun classification browser | Sections and categories with counts, each category's words by letter, search by beginning/middle/end, filters for Claude's suggestions, words in 2+ categories and number of syllables (counted by `som/engine.js`), and a link from every word to its rhymes. Reads `dic/substantivos-sentidos.csv` directly, read-only. |
+| **frase/** | Phrase search by vowels | Type a line (`caminho certo`) and get lines with the same vowel run (`amigo verbo`, `pai no templo`), consonants free. Three modes: vowels in order, run-up in any order, or all vowels in any order. 🎲 draws whole lines. Full docs in `frase/README.md`. |
 | **song-analysis.html** | Eco Sonoro | Paste a lyric and get its phonetic analysis (rhymes, alliteration). Carries its own copy of the phonetic engine. |
 | **phonetic-engine.js** | Phonetic distance library | IPA consonant feature table (Chomsky & Halle 1968). Loaded in the browser by `exp/` and `som/`; the Node CLIs do **not** use it. |
 | **build-corpus.js** | Corpus builder CLI | Reads `upload/letras_final.json`, extracts rhyme schemes, deduplicates stanzas, outputs compact index to `dic/corpus-schemes.json` |

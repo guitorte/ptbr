@@ -91,6 +91,13 @@ main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) m
 .painel .v button { border:0; background:none; font-size:15px; }
 .hidden { display:none !important; }
 #status { padding:30px 16px; text-align:center; color:var(--muted); }
+#modoV { margin-top:6px; }
+#pegos { display:flex; flex-wrap:wrap; gap:4px; padding:0 8px 4px; }
+#pegos:empty { display:none; }
+.pego { border:1px solid var(--primary); background:var(--primary); color:var(--surface); border-radius:14px;
+  padding:3px 9px; font-size:14px; }
+.sil.pal { opacity:1; background:var(--mark); }
+#dica { padding:4px 0 0; }
 </style>
 </head>
 <body>
@@ -109,18 +116,26 @@ main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) m
     <button class="btn" id="acaso" title="12 versos ao acaso">🎲 Versos</button>
     <label class="mudo"><input type="checkbox" id="raras"> raras</label>
   </div>
+  <div class="linha" id="modoV">
+    <span class="seg" id="segModo" title="Como as vogais precisam bater">
+      <button data-m="fixa" class="on">Na ordem</button><button data-m="livre">Embalo livre</button><button data-m="paleta">Paleta</button>
+    </span>
+    <label class="mudo hidden" id="lblDitongo" title="pai = a + i (ligado) ou só a (desligado)"><input type="checkbox" id="ditongo" checked> ditongo = 2 vogais</label>
+  </div>
+  <div class="mudo" id="dica"></div>
 </header>
 
 <div id="status">Carregando dicionário…</div>
 <main class="hidden" id="cols">
   <section class="col">
-    <h2>① Fim <span id="nFim"></span></h2>
+    <h2><b id="tFim">① Fim</b> <span id="nFim"></span></h2>
     <div class="filtros"><select id="clsFim"></select><select id="senFim"></select></div>
     <div class="lista" id="listaFim"></div>
   </section>
   <section class="col">
-    <h2>② Embalo <span id="nEmb"></span></h2>
+    <h2><b id="tEmb">② Embalo</b> <span id="nEmb"></span></h2>
     <div class="filtros"><select id="clsEmb"></select><select id="senEmb"></select></div>
+    <div id="pegos"></div>
     <div class="lista" id="listaEmb"></div>
   </section>
 </main>
@@ -153,14 +168,24 @@ const SENTIDOS = [['', 'Sentido'], ['pes','Pessoas'], ['lug','Lugares'], ['obj',
   ['aca','Ações e eventos'], ['con','Conceitos'], ['doe','Doenças'], ['tem','Tempo, ciências, artes'],
   ['fic','Ficcionais'], ['ins','Instituições'], ['rel','Relações e normas']];
 const LIMITE = 150;
+// Três modos de casar as vogais (ver frase/README.md):
+//   fixa   = na ordem: fim estrito, embalo por semelhança (o original, 2026-12-06)
+//   livre  = fim estrito, embalo com as mesmas vogais em qualquer ordem
+//   paleta = só o conjunto de vogais da frase inteira; sem fim fixo
+const DICAS = {
+  fixa:   'Na ordem: o fim cai na mesma vogal tônica; o embalo, antes dele, soa perto e na mesma sequência.',
+  livre:  'Embalo livre: o fim continua igual; antes dele valem as mesmas vogais em qualquer ordem. Toque palavras em ② até fechar a conta.',
+  paleta: 'Paleta: só conta o conjunto de vogais da frase inteira, em qualquer ordem — não há fim fixo. Escolha uma palavra em ① e complete em ②.',
+};
 
 let I = null, A = null, P = null, nAntes = 0;
-let ordem = 'comum', raras = false;
-let fins = [], finalSel = null, embs = [], embSel = null, resto = null;
+let ordem = 'comum', raras = false, modoV = 'fixa', d2 = true;
+let fins = [], finalSel = null, embs = [], pegos = [], resto = null, falta = null;
 let lim = { fim: LIMITE, emb: LIMITE };
 const CLS = new Map(), SEN = new Map();
-const cacheEmb = new Map();
+const cache = new Map();
 const guardados = JSON.parse(localStorage.getItem('frase-guardados') || '[]');
+const livreOuPaleta = () => modoV !== 'fixa';
 
 /* ── carregar ─────────────────────────────────────────────── */
 const texto = u => fetch(u).then(r => r.ok ? r.text() : '').catch(() => '');
@@ -191,31 +216,72 @@ async function carregar() {
 /* ── busca ────────────────────────────────────────────────── */
 function buscar(frase, n) {
   A = Frase.alvo(frase);
-  finalSel = null; embSel = null; cacheEmb.clear(); lim = { fim: LIMITE, emb: LIMITE };
+  finalSel = null; pegos = []; cache.clear(); lim = { fim: LIMITE, emb: LIMITE };
   if (!A) {
     fins = []; embs = []; P = null; renderCadeia(); renderFins(); renderEmbs(); renderVerso();
     if (frase.trim()) $('listaFim').innerHTML = `<div class="vazio">Não consegui ler <b>${esc(frase)}</b>. Use palavras (letras, acentos, ç) ou só vogais com a tônica em maiúscula: <b>a I o E o</b>.</div>`;
+    escreverHash();
     return;
   }
   nAntes = n == null ? A.antesPadrao : Math.max(0, Math.min(A.antesMax, n));
   calcular();
 }
-function excluir() { return A.texto.toLowerCase().split(/\s+/); }
+function palavrasDaFrase() { return A.texto.toLowerCase().split(/\s+/); }
 function calcular() {
   P = Frase.partes(A, nAntes);
-  fins = Frase.ordenar(Frase.finais(I, P, { excluir: excluir(), raras }).map(x => ({ ...x, txt: x.e.w })), ordem);
+  const op = { excluir: palavrasDaFrase(), raras, d2 };
+  let lista;
+  if (modoV === 'fixa') lista = Frase.finais(I, P, op).map(x => ({ ...x, txt: x.e.w }));
+  else if (modoV === 'livre') lista = Frase.finaisLivre(I, P, op);
+  else lista = Frase.completar(I, Frase.contagemAlvo(A, P, 'paleta', d2), { ...op, consAlvo: Frase.consoantes(A.texto) });
+  fins = arrumarPaleta(Frase.ordenar(lista, ordem));
   if (finalSel) finalSel = fins.find(f => f.txt === finalSel.txt) || null;
-  embSel = null; cacheEmb.clear();
+  pegos = []; cache.clear();
   renderCadeia(); renderFins(); calcEmbs(); escreverHash();
 }
+// Paleta, coluna ①: primeiro as palavras que COMEÇAM o verso (deixam vogal para outra);
+// as que sozinhas já usam todas vêm no fim — quase só palavra longa e obscura
+// (abotoadura, açamoucado), e uma palavra só não faz verso.
+function arrumarPaleta(lista) {
+  if (modoV !== 'paleta') return lista;
+  for (const x of lista) x.grupo = x.completa ? 'Sozinha já usa todas' : 'Começa o verso';
+  return lista.filter(x => !x.completa).concat(lista.filter(x => x.completa));
+}
+// Modo na ordem: embalos por semelhança (um só)
 function embalosDe(f) {
-  const k = f.cobre + '|' + raras;
-  if (!cacheEmb.has(k)) cacheEmb.set(k, Frase.embalos(I, P, f, { excluir: excluir(), raras }));
-  return cacheEmb.get(k);
+  const k = 'fixa|' + f.cobre + '|' + raras;
+  if (!cache.has(k)) cache.set(k, Frase.embalos(I, P, f, { excluir: palavrasDaFrase(), raras }));
+  return cache.get(k);
+}
+// Modos livre/paleta: o que ainda falta depois do fim (ou da 1ª palavra) e das escolhidas
+function faltaDe(f, escolhidas) {
+  let T = modoV === 'livre' ? f.falta : f.sobra;
+  for (const x of escolhidas) T = Frase.menosC(T, Frase.cnt(x.e, d2));
+  return T;
+}
+function opcoesCompletar(f, escolhidas) {
+  const todas = [f, ...escolhidas];
+  return {
+    d2, raras,
+    excluir: palavrasDaFrase().concat(todas.map(x => x.e.w)),
+    semMono: todas.some(x => Frase.ehMono(x.e)),               // um monossílabo tônico por verso
+    semAtona: escolhidas.some(x => x.e.t < 0),                 // e uma átona
+    soCompleta: escolhidas.length >= 2,                        // da 3ª palavra do embalo em diante, só fecha
+    consAlvo: modoV === 'livre' ? P.consEmbalo : Frase.consoantes(A.texto),
+  };
+}
+function completarDe(f, escolhidas) {
+  const T = faltaDe(f, escolhidas), op = opcoesCompletar(f, escolhidas);
+  const k = [modoV, d2, raras, Frase.chaveC(T), op.semMono, op.semAtona, op.soCompleta, op.excluir.join(',')].join('|');
+  if (!cache.has(k)) cache.set(k, Frase.completar(I, T, op));
+  return { T, lista: cache.get(k) };
 }
 function calcEmbs() {
-  embs = []; resto = null;
-  if (finalSel) { const r = embalosDe(finalSel); resto = r.resto; embs = Frase.ordenar([...r.lista], ordem); }
+  embs = []; resto = null; falta = null;
+  if (finalSel) {
+    if (modoV === 'fixa') { const r = embalosDe(finalSel); resto = r.resto; embs = Frase.ordenar([...r.lista], ordem); }
+    else { const r = completarDe(finalSel, pegos); falta = r.T; embs = Frase.totalC(falta) ? Frase.ordenar([...r.lista], ordem) : []; }
+  }
   lim.emb = LIMITE; renderEmbs(); renderVerso();
 }
 
@@ -230,11 +296,17 @@ const visiveis = (lista, qual) => lista.filter(x => passa(x, $('cls' + qual).val
 
 /* ── desenho ─────────────────────────────────────────────── */
 function renderCadeia() {
+  $('passo').classList.toggle('hidden', modoV === 'paleta');
+  $('lblDitongo').classList.toggle('hidden', modoV === 'fixa');
+  $('dica').textContent = DICAS[modoV];
+  $('tFim').textContent = modoV === 'paleta' ? '① Palavra' : '① Fim';
+  $('tEmb').textContent = modoV === 'paleta' ? '② Completa' : '② Embalo';
   if (!A) { $('cadeia').innerHTML = ''; $('nAntes').textContent = '–'; return; }
   const ini = A.L - nAntes;
   $('cadeia').innerHTML = A.sil.map((x, i) => {
-    const cls = ['sil', x.tonica ? 'ton' : '', i >= A.L ? 'fim' : i >= ini ? 'emb' : ''].join(' ');
-    return (i === A.L ? '<span class="sep"></span>' : '') +
+    const papel = modoV === 'paleta' ? 'pal' : i >= A.L ? 'fim' : i >= ini ? 'emb' : '';
+    const cls = ['sil', x.tonica ? 'ton' : '', papel].join(' ');
+    return (i === A.L && modoV !== 'paleta' ? '<span class="sep"></span>' : '') +
       `<span class="${cls}"><b>${esc(x.txt)}</b><i>${esc(x.sk.leg || '·')}</i></span>`;
   }).join('');
   $('nAntes').textContent = nAntes;
@@ -242,11 +314,13 @@ function renderCadeia() {
 const NOMES = ['Iguais', 'Perto', 'Soltas'];
 function renderLista(el, lista, sel, chave, onTap, vazio) {
   if (!lista.length) { el.innerHTML = `<div class="vazio">${vazio}</div>`; return; }
-  let html = '', g = -1;
+  let html = '', g = null;
   lista.slice(0, lim[chave]).forEach((x, i) => {
-    const f = Frase.faixa(x.s);
-    if (f !== g) { g = f; html += `<div class="grupo">${NOMES[f]}</div>`; }
-    const r = x.e.nivel === 3 ? '<span class="r">rara</span>' : '';
+    const grupo = x.grupo || NOMES[Frase.faixa(x.s)];
+    if (grupo !== g) { g = grupo; html += `<div class="grupo">${esc(grupo)}</div>`; }
+    let r = x.e.nivel === 3 ? '<span class="r">rara</span>' : '';
+    if (x.sobra && !x.completa) r += `<span class="r">+${esc(Frase.legC(x.sobra))}</span>`;
+    if (x.falta && Frase.totalC(x.falta)) r += `<span class="r">falta ${esc(Frase.legC(x.falta))}</span>`;
     html += `<button class="item${sel && sel.txt === x.txt ? ' sel' : ''}" data-i="${i}">${esc(x.txt)}${r}</button>`;
   });
   if (lista.length > lim[chave]) html += `<button class="btn mais" data-mais="1">mais ${Math.min(LIMITE, lista.length - lim[chave])} de ${lista.length - lim[chave]}</button>`;
@@ -258,65 +332,132 @@ function renderLista(el, lista, sel, chave, onTap, vazio) {
 }
 function renderFins() {
   const v = A ? visiveis(fins, 'Fim') : [];
-  $('nFim').textContent = A ? `${P.fim.leg} · ${v.length}` : '';
+  const rot = !A ? '' : modoV === 'paleta' ? Frase.legC(Frase.contagemAlvo(A, P, 'paleta', d2)) : P.fim.leg;
+  $('nFim').textContent = A ? `${rot} · ${v.length}` : '';
   renderLista($('listaFim'), v, finalSel, 'fim', x => {
-    if (x) { finalSel = x; calcEmbs(); }
+    if (x) { finalSel = x; pegos = []; calcEmbs(); }
     renderFins();
-  }, A ? 'Nenhum fim com estes filtros.' : 'Digite uma frase lá em cima — <b>caminho certo</b>, <b>pé no chão</b> — ou só as vogais com a tônica em maiúscula: <b>a I o E o</b>.<br><br>O fim (da última tônica em diante) tem de cair na mesma vogal; o embalo, antes dele, só precisa soar perto.');
+  }, A ? 'Nenhuma palavra com estes filtros.' : 'Digite uma frase lá em cima — <b>caminho certo</b>, <b>na sombra do azul</b> — ou só as vogais com a tônica em maiúscula: <b>a I o E o</b>.<br><br>Embaixo, escolha como as vogais precisam bater: <b>Na ordem</b>, <b>Embalo livre</b> ou <b>Paleta</b>.');
+}
+function renderPegos() {
+  $('pegos').innerHTML = livreOuPaleta()
+    ? pegos.map((x, i) => `<button class="pego" data-p="${i}" title="Tirar">${esc(x.txt)} ✕</button>`).join('') : '';
 }
 function renderEmbs() {
   const v = visiveis(embs, 'Emb');
-  $('nEmb').textContent = finalSel ? (resto && resto.s ? `falta ${resto.leg} · ${v.length}` : 'completo') : '';
-  const vazio = !finalSel ? 'Toque um fim em ①.'
-    : !resto || !resto.s ? `<b>${esc(finalSel.txt)}</b> já cobre o embalo sozinha.`
-    : 'Nenhum embalo com estes filtros.';
-  renderLista($('listaEmb'), v, embSel, 'emb', x => { if (x) embSel = x; renderEmbs(); renderVerso(); }, vazio);
+  renderPegos();
+  let n = '', vazio;
+  if (!finalSel) vazio = modoV === 'paleta' ? 'Toque uma palavra em ①.' : 'Toque um fim em ①.';
+  else if (modoV === 'fixa') {
+    n = resto && resto.s ? `falta ${resto.leg} · ${v.length}` : 'completo';
+    vazio = !resto || !resto.s ? `<b>${esc(finalSel.txt)}</b> já cobre o embalo sozinha.` : 'Nenhum embalo com estes filtros.';
+  } else {
+    const t = Frase.totalC(falta);
+    n = t ? `falta ${Frase.legC(falta)} · ${v.length}` : 'completo';
+    vazio = !t ? 'Conta fechada: o verso está lá embaixo. Toque numa palavra escolhida (acima) para trocá-la.'
+      : 'Nada fecha o que falta com estes filtros. Tire uma palavra escolhida ou troque a de ①.';
+  }
+  $('nEmb').textContent = n;
+  const sel = modoV === 'fixa' ? pegos[0] : null;
+  renderLista($('listaEmb'), v, sel, 'emb', x => {
+    if (x) { if (modoV === 'fixa') pegos = [x]; else pegos = pegos.concat(x); }
+    if (modoV === 'fixa') { renderEmbs(); renderVerso(); } else if (x) calcEmbs(); else renderEmbs();
+  }, vazio);
 }
 function versoAtual() {
   if (!finalSel) return '';
-  if (resto && resto.s && !embSel) return '';
-  return (embSel ? embSel.txt + ' ' : '') + finalSel.txt;
+  if (modoV === 'fixa') {
+    if (resto && resto.s && !pegos.length) return '';
+    return (pegos[0] ? pegos[0].txt + ' ' : '') + finalSel.txt;
+  }
+  if (Frase.totalC(falta)) return '';
+  const ws = pegos.map(x => x.txt);
+  return (modoV === 'livre' ? [...ws, finalSel.txt] : [finalSel.txt, ...ws]).join(' ');
 }
 function renderVerso() {
   const v = versoAtual();
+  let vz = 'Escolha um fim e um embalo';
+  if (finalSel) {
+    const ws = pegos.map(x => x.txt), parte = modoV === 'paleta' ? [finalSel.txt, ...ws] : [...ws, '…', finalSel.txt];
+    vz = modoV === 'fixa' ? '… ' + finalSel.txt + ' — escolha um embalo'
+       : parte.join(' ') + (falta && Frase.totalC(falta) ? ` — falta ${Frase.legC(falta)}` : '');
+  } else if (modoV === 'paleta') vz = 'Escolha uma palavra e complete';
   $('versoTxt').innerHTML = v
     ? v.split(' ').map(w => Frase.ATONAS.has(w) ? esc(w) : `<a href="../exp/index.html#molde=${encodeURIComponent(w)}" title="Rimas de ${esc(w)}">${esc(w)}</a>`).join(' ')
-    : `<span class="vz">${finalSel ? '… ' + esc(finalSel.txt) + ' — escolha um embalo' : 'Escolha um fim e um embalo'}</span>`;
+      + (livreOuPaleta() ? ' <small title="Nos modos livres a ordem das palavras é sua">↔</small>' : '')
+    : `<span class="vz">${esc(vz)}</span>`;
   $('guardar').textContent = v && guardados.includes(v) ? '★ Guardado' : '☆ Guardar';
   $('nGuard').textContent = guardados.length || '';
 }
 
 /* ── versos ao acaso ──────────────────────────────────────── */
+// Sorteio puxado para as conhecidas: índice = n·acaso³, numa lista das mais comuns
+// para as mais raras. Sorteio uniforme dava quase só palavra obscura (há 4 raras
+// para cada conhecida): "broadcasting godero", "parlapatear escorrego".
+// E só da lista comum, quando ela tem candidatas bastantes: as "conhecidas" do nível 2
+// têm classe gramatical mas são obscuras (gargaú, japu, vatapu, dorna).
+let usadas = new Set();
+const puxa = l => l[Math.floor(l.length * Math.random() ** 3)];
+const porUso = l => {
+  const s = [...l].sort((a, b) => a.e.nivel - b.e.nivel || a.e.rank - b.e.rank);
+  const comuns = s.filter(x => x.e.nivel === 1);
+  return comuns.length >= 8 ? comuns : s;
+};
+function sortearFixa(fv) {
+  const f = puxa(fv), r = embalosDe(f);
+  if (!r.resto.s) return { f, pegos: [] };
+  const ev = porUso(visiveis(r.lista, 'Emb').filter(x => Frase.faixa(x.s) < 2 && !usadas.has(x.e.w)));
+  return ev.length ? { f, pegos: [puxa(ev)] } : null;
+}
+// Livre/paleta: vai escolhendo palavras que cabem até fechar a conta (até 3 no embalo)
+// Átonas soltas ficam fora do sorteio: em ordem livre não concordam com nada
+// ("nas luz bacilo", "um cagar isso"). Nas listas elas continuam, no fim de cada grupo.
+function sortearLivre(fv) {
+  const f = puxa(fv), esc2 = [];
+  for (let passo = 0; passo < 3; passo++) {
+    const { T, lista } = completarDe(f, esc2);
+    if (!Frase.totalC(T)) return { f, pegos: esc2 };
+    const ev = visiveis(lista, 'Emb').filter(x => x.e.t >= 0 && !usadas.has(x.e.w));
+    const fecha = porUso(ev.filter(x => x.completa)), cabe = porUso(ev.filter(x => !x.completa));
+    if (!fecha.length && !cabe.length) return null;
+    const x = fecha.length && (esc2.length || !cabe.length || Math.random() < 0.4) ? puxa(fecha) : puxa(cabe);
+    esc2.push(x);
+  }
+  return Frase.totalC(faltaDe(f, esc2)) ? null : { f, pegos: esc2 };
+}
+function textoDe(x) {
+  const ws = x.pegos.map(p => p.txt);
+  return (modoV === 'paleta' ? [x.f.txt, ...ws] : [...ws, x.f.txt]).join(' ');
+}
 function aoAcaso(n = 12) {
-  // Sorteio puxado para as conhecidas: índice = n·acaso³, numa lista das mais comuns
-  // para as mais raras. Sorteio uniforme dava quase só palavra obscura (há 4 raras
-  // para cada conhecida): "broadcasting godero", "parlapatear escorrego".
-  const puxa = l => l[Math.floor(l.length * Math.random() ** 3)];
-  const porUso = l => [...l].sort((a, b) => a.e.nivel - b.e.nivel || a.e.rank - b.e.rank);
-  const fv = porUso(visiveis(fins, 'Fim').filter(f => Frase.faixa(f.s) < 2));
-  const out = [], vistos = new Set();
+  let fv = visiveis(fins, 'Fim').filter(f => f.e.t >= 0);   // paleta: o sorteio não começa por "da"/"no"
+  if (modoV !== 'paleta') fv = fv.filter(f => Frase.faixa(f.s) < 2);
+  fv = porUso(fv);
+  const out = [];
+  usadas = new Set();          // cada palavra cheia uma vez só por sorteio ("pra isso" saía 4 vezes em 12)
   for (let t = 0; t < n * 8 && out.length < n && fv.length; t++) {
-    const f = puxa(fv);
-    const r = embalosDe(f);
-    if (!r.resto.s) { if (!vistos.has(f.txt)) { vistos.add(f.txt); out.push({ f, emb: null }); } continue; }
-    const ev = porUso(visiveis(r.lista, 'Emb').filter(x => Frase.faixa(x.s) < 2));
-    if (!ev.length) continue;
-    const emb = puxa(ev), v = emb.txt + ' ' + f.txt;
-    if (!vistos.has(v)) { vistos.add(v); out.push({ f, emb }); }
+    const x = modoV === 'fixa' ? sortearFixa(fv) : sortearLivre(fv);
+    if (!x) continue;
+    const cheias = [x.f, ...x.pegos].map(p => p.e).filter(e => e.t >= 0).map(e => e.w);
+    if (cheias.some(w => usadas.has(w))) continue;
+    cheias.forEach(w => usadas.add(w)); out.push(x);
   }
   const p = $('painelAcaso');
+  const nota = { fixa: 'Fim e embalo sorteados entre os Iguais e Perto.',
+                 livre: 'Fim sorteado entre os Iguais e Perto; embalo com as mesmas vogais, em qualquer ordem — arrume as palavras como soar melhor.',
+                 paleta: 'Palavras sorteadas que, juntas, usam exatamente as vogais da frase — a ordem é sua.' }[modoV];
   p.innerHTML = `<h3>Versos ao acaso <span><button class="btn" id="deNovo">🎲 de novo</button> <button class="btn" data-fecha>✕</button></span></h3>` +
-    (out.length ? out.map((x, i) => `<div class="v"><button data-i="${i}" style="text-align:left;flex:1">${esc((x.emb ? x.emb.txt + ' ' : '') + x.f.txt)}</button></div>`).join('')
+    (out.length ? out.map((x, i) => `<div class="v"><button data-i="${i}" style="text-align:left;flex:1">${esc(textoDe(x))}</button></div>`).join('')
       : '<div class="vazio">Nada com estes filtros.</div>') +
-    '<div class="mudo" style="margin-top:8px">Fim e embalo sorteados entre os Iguais e Perto. Toque um para abrir nas colunas.</div>';
+    `<div class="mudo" style="margin-top:8px">${nota} Toque um para abrir nas colunas.</div>`;
   p.classList.remove('hidden');
   p.onclick = e => {
     if (e.target.closest('[data-fecha]')) { p.classList.add('hidden'); return; }
     if (e.target.closest('#deNovo')) { aoAcaso(n); return; }
     const b = e.target.closest('[data-i]'); if (!b) return;
     const x = out[+b.dataset.i];
-    finalSel = x.f; calcEmbs(); embSel = x.emb ? embs.find(e2 => e2.txt === x.emb.txt) || x.emb : null;
-    renderFins(); renderEmbs(); renderVerso(); p.classList.add('hidden');
+    finalSel = x.f; pegos = x.pegos.slice(); calcEmbs();
+    renderFins(); p.classList.add('hidden');
   };
 }
 
@@ -334,19 +475,30 @@ function renderGuard() {
   };
 }
 
-/* ── hash: #frase=caminho certo&n=3 ───────────────────────── */
+/* ── hash: #frase=caminho certo&n=3&v=livre&d=1 ───────────── */
 function escreverHash() {
   if (!A) { history.replaceState(null, '', location.pathname + location.search); return; }
-  history.replaceState(null, '', '#frase=' + encodeURIComponent(A.texto) + '&n=' + nAntes);
+  let h = '#frase=' + encodeURIComponent(A.texto) + '&n=' + nAntes;
+  if (modoV !== 'fixa') h += '&v=' + modoV;
+  if (!d2) h += '&d=1';
+  history.replaceState(null, '', h);
 }
 function lerHash() {
   const h = new URLSearchParams(location.hash.slice(1));
+  if (['livre', 'paleta'].includes(h.get('v'))) setModoV(h.get('v'), false);
+  if (h.get('d') === '1') { d2 = false; $('ditongo').checked = false; }
   const f = h.get('frase');
   if (f) { $('entrada').value = f; buscar(f, h.has('n') ? +h.get('n') : null); }
   else buscar('', null);
 }
 
 /* ── eventos ──────────────────────────────────────────────── */
+function setModoV(m, refazer = true) {
+  modoV = m;
+  for (const x of $('segModo').children) x.classList.toggle('on', x.dataset.m === m);
+  finalSel = null; pegos = [];
+  if (refazer && A) calcular(); else { renderCadeia(); renderFins(); renderEmbs(); renderVerso(); }
+}
 for (const [id, op] of [['clsFim', CLASSES], ['clsEmb', CLASSES], ['senFim', SENTIDOS], ['senEmb', SENTIDOS]]) {
   $(id).innerHTML = op.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('');
   $(id).onchange = () => { lim = { fim: LIMITE, emb: LIMITE }; if (id.endsWith('Fim')) renderFins(); else renderEmbs(); };
@@ -366,7 +518,14 @@ $('ordem').onclick = e => {
   ordem = b.dataset.o;
   for (const x of $('ordem').children) x.classList.toggle('on', x === b);
   if (!A) return;
-  Frase.ordenar(fins, ordem); Frase.ordenar(embs, ordem); renderFins(); renderEmbs();
+  fins = arrumarPaleta(Frase.ordenar(fins, ordem)); Frase.ordenar(embs, ordem); renderFins(); renderEmbs();
+};
+$('segModo').onclick = e => { const b = e.target.closest('[data-m]'); if (b && b.dataset.m !== modoV) setModoV(b.dataset.m); };
+$('ditongo').onchange = e => { d2 = e.target.checked; if (A) calcular(); };
+$('pegos').onclick = e => {
+  const b = e.target.closest('[data-p]'); if (!b) return;
+  pegos = pegos.slice(0, +b.dataset.p);          // tira esta e as que vieram depois
+  calcEmbs();
 };
 $('raras').onchange = e => { raras = e.target.checked; if (A) calcular(); };
 $('acaso').onclick = () => { if (A) aoAcaso(); };
@@ -378,6 +537,7 @@ $('guardar').onclick = () => {
 };
 $('verGuardados').onclick = () => { renderGuard(); $('painelGuard').classList.toggle('hidden'); };
 
+renderCadeia();
 renderVerso();
 carregar();
 }

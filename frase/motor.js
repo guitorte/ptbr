@@ -11,6 +11,12 @@
  *              opcionalmente com uma palavrinha átona (pai NO templo).
  * Vogais contam como som, não como sílaba: "pai" (aⁱ) cobre "ca·MI".
  *
+ * Dois experimentos de ordem livre (2026-12-12; ver frase/README.md):
+ *   livre  = o fim continua estrito, mas o embalo vale com as mesmas vogais em
+ *            qualquer ordem ("na sombra do azul" → trabalho anos luz).
+ *   paleta = nem o fim é fixo: só o conjunto de vogais da frase inteira conta
+ *            (a a a o o u → proposta facção, ultrapassar gordo).
+ *
  * Depende de ../som/engine.js (silabificar, identificarTonica) e de ../vogais.js
  * (esqueleto vocálico e custos — os mesmos do modo VOG de exp/). Não copia nenhum
  * dos dois. Navegador: window.Frase; Node: module.exports.
@@ -109,6 +115,15 @@ function entrada(w, rank) {
 // palavras: array de strings; comuns: array na ordem de frequência (k-palavras)
 // conhecidas: Set de palavras com classe gramatical ou sentido (PortiLexicon / CSV do usuário).
 // nível 1 = lista comum, 2 = conhecida, 3 = rara (nomes de planta, arcaísmos: "cumacaí").
+// Desde 2026-12-12: palavra CURTA (até 4 letras) da lista comum, sem classe nem
+// sentido, também é rara — é por aí que entravam "du", "art", "mto", "naum", "depo",
+// "voce", "in", "of" (texto de notícia). Tornar rara toda comum sem classe (3.162)
+// levava junto "comigo", "conosco", "dentre", "e-mail", "bem-estar".
+// Sem os arquivos de classe (conhecidas vazio), volta à regra antiga.
+function nivel(w, rank, conhecidas) {
+    if (!conhecidas.size || conhecidas.has(w)) return rank !== Infinity ? 1 : 2;
+    return rank !== Infinity && [...w].length > 4 ? 1 : 3;
+}
 function criarIndice(palavras, comuns, conhecidas = new Set()) {
     const rank = new Map();
     comuns.forEach((w, i) => { if (!rank.has(w)) rank.set(w, i); });
@@ -117,7 +132,7 @@ function criarIndice(palavras, comuns, conhecidas = new Set()) {
         if (vistos.has(w)) return; vistos.add(w);
         const e = entrada(w, rank.has(w) ? rank.get(w) : Infinity);
         if (!e) return;
-        e.nivel = e.rank !== Infinity ? 1 : conhecidas.has(w) ? 2 : 3;
+        e.nivel = nivel(w, e.rank, conhecidas);
         lista.push(e); porPalavra.set(w, e);
         if (e.t >= 0) {
             if (!porTonica.has(e.tonica)) porTonica.set(e.tonica, []);
@@ -141,7 +156,7 @@ function criarIndiceAos(palavras, comuns, conhecidas, aoAvancar) {
             for (; i < fimLote; i++) {
                 const w = todas[i]; if (vistos.has(w)) continue; vistos.add(w);
                 const e = entrada(w, rank.has(w) ? rank.get(w) : Infinity); if (!e) continue;
-                e.nivel = e.rank !== Infinity ? 1 : conhecidas.has(w) ? 2 : 3;
+                e.nivel = nivel(w, e.rank, conhecidas);
                 I.lista.push(e); I.porPalavra.set(w, e);
                 if (e.t >= 0) { if (!I.porTonica.has(e.tonica)) I.porTonica.set(e.tonica, []); I.porTonica.get(e.tonica).push(e); }
             }
@@ -236,6 +251,75 @@ function embalos(I, P, final, { piso = 0.8, excluir = [], comAtona = true, raras
     return { resto, lista: res };
 }
 
+/* ── vogais em qualquer ordem: contagens ─────────────────── */
+// Contagem [a, e, i, o, u]. Nasal conta como oral (som·bra → o). Semivogal de ditongo
+// (pai, não, outro) conta como i/u se ditongo2 (padrão: "pai" = a + i, como o filtro
+// "Vogais em qualquer ordem" de exp/), ou não conta (pai = a).
+const V5 = 'aeiou';
+function contar(s, ditongo2 = true) {
+    const c = [0, 0, 0, 0, 0];
+    for (const ch of s) {
+        let v = ORAL[ch] || ch;
+        if (GLIDE(ch)) { if (!ditongo2) continue; v = ch === 'ɪ' ? 'i' : 'u'; }
+        const i = V5.indexOf(v); if (i >= 0) c[i]++;
+    }
+    return c;
+}
+const cabe   = (x, T) => x[0] <= T[0] && x[1] <= T[1] && x[2] <= T[2] && x[3] <= T[3] && x[4] <= T[4];
+const menosC = (T, x) => T.map((n, i) => n - x[i]);
+const totalC = T => T[0] + T[1] + T[2] + T[3] + T[4];
+const legC   = T => T.flatMap((n, i) => Array(n).fill(V5[i])).join('·');
+const chaveC = T => T.join('');
+function cnt(e, d2, parte = 'todo') {
+    const k = parte + (d2 ? '2' : '1');
+    if (!e._c) e._c = {};
+    return e._c[k] || (e._c[k] = contar(e[parte].s, d2));
+}
+const ehMono = e => e.t >= 0 && e.nSil === 1;     // só, mar, nós: fáceis demais, uma por verso
+
+// Contagem do alvo: livre = só o embalo; paleta = a frase inteira
+function contagemAlvo(A, P, modo, d2) {
+    if (modo === 'paleta') return contar(juntar(A.sil.map(x => x.sk)).s, d2);
+    return contar(P.embalo.s, d2);
+}
+
+// ① no modo livre: o fim é tão estrito quanto no modo normal; as pretônicas da
+// palavra final têm de caber nas vogais do embalo (con·CRE·to gasta um o).
+function finaisLivre(I, P, { d2 = true, piso = 0.72, excluir = [], raras = false } = {}) {
+    const fora = new Set(excluir), M = contar(P.embalo.s, d2), res = [];
+    for (const e of I.porTonica.get(P.tonica) || []) {
+        if (fora.has(e.w) || (!raras && e.nivel > 2)) continue;
+        const sFim = sim(P.fim, e.fim);
+        if (sFim < piso) continue;
+        const pre = cnt(e, d2, 'pre');
+        if (!cabe(pre, M)) continue;
+        res.push({ e, txt: e.w, s: sFim, sFim, falta: menosC(M, pre), eco: simLetras(P.consFim, e.consFim) });
+    }
+    return res;
+}
+// ① no modo paleta: qualquer palavra cujas vogais caibam no conjunto da frase
+// ② nos dois modos: palavras que cabem no que falta. "Completa" fecha a conta;
+// "Cabe" deixa sobra para mais uma palavra. Átonas (na, do, pra) entram como
+// palavras, já que a ordem é livre. Regras contra entulho: no máximo um
+// monossílabo tônico e uma átona por verso; da 3ª palavra em diante, só as que completam.
+function completar(I, T, { d2 = true, excluir = [], raras = false, semMono = false, semAtona = false,
+                           soCompleta = false, consAlvo = '' } = {}) {
+    const fora = new Set(excluir), res = [], n = totalC(T);
+    if (!n) return res;
+    for (const e of I.lista) {
+        if (fora.has(e.w) || (!raras && e.nivel > 2)) continue;
+        if (e.t < 0 && (semAtona || !ATONAS.has(e.w))) continue;
+        if (semMono && ehMono(e)) continue;
+        const c = cnt(e, d2);
+        if (!cabe(c, T)) continue;
+        const sobra = menosC(T, c), completa = totalC(sobra) === 0;
+        if (!completa && (soCompleta || totalC(c) === 0)) continue;
+        res.push({ e, txt: e.w, s: completa ? 1 : 0.9, completa, sobra, grupo: completa ? 'Completa' : 'Cabe — sobra vogal',
+                   eco: simLetras(consAlvo, e.cons) });
+    }
+    return res;
+}
+
 /* ── ordem e faixas ──────────────────────────────────────── */
 const FAIXAS = [{ min: 0.97, nome: 'igual' }, { min: 0.86, nome: 'perto' }, { min: 0, nome: 'solto' }];
 const faixa = s => FAIXAS.findIndex(f => s >= f.min);
@@ -247,7 +331,8 @@ function ordenar(lista, modo) {
     }[modo];
     // Sorteio: embaralha, mas as comuns tendem a vir antes das só conhecidas, e estas antes das raras
     if (modo === 'sorte') for (const x of lista) x.sorte = Math.random() + (x.e.nivel - 1) * 0.6;
-    return lista.sort((a, b) => faixa(a.s) - faixa(b.s) || cmp(a, b) || b.s - a.s);
+    // Átonas (na, do, pra — só aparecem como palavra nos modos livre/paleta) depois das cheias do mesmo grupo
+    return lista.sort((a, b) => faixa(a.s) - faixa(b.s) || (a.e.t < 0) - (b.e.t < 0) || cmp(a, b) || b.s - a.s);
 }
 
 /* ── nota de um verso pronto (para testar com versos escritos à mão) ── */
@@ -260,7 +345,8 @@ function notaVerso(I, P, verso) {
     return { verso, ok: true, fim: sim(P.fim, ult.fim), embalo: simEntrada(run, P.embalo), leg: juntar([run, ult.fim]).leg };
 }
 
-const Frase = { criarIndice, criarIndiceAos, alvo, partes, finais, embalos, ordenar, faixa, FAIXAS, notaVerso, juntar, fatia, tam, ATONAS };
+const Frase = { criarIndice, criarIndiceAos, alvo, partes, finais, embalos, ordenar, faixa, FAIXAS, notaVerso, juntar, fatia, tam, ATONAS,
+                contar, cnt, cabe, menosC, totalC, legC, chaveC, ehMono, contagemAlvo, finaisLivre, completar, consoantes };
 if (typeof module !== 'undefined' && module.exports) module.exports = Frase;
 if (typeof self !== 'undefined') self.Frase = Frase;
 })();
