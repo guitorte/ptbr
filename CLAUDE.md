@@ -15,7 +15,7 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 | `exp/index.html` | Entire app — phonetic engine, scoring, UI, corpus, lyrics panel (~4,160 lines, self-contained) |
 | `phonetic-engine.js` | IPA consonant distance table (Chomsky & Halle features). Dual-mode: `window.PhoneticEngine` in the browser, `module.exports` in Node. Loaded by `exp/index.html` and `som/` (page + worker) via `../phonetic-engine.js` — the Node CLIs do *not* require it |
 | `vogais.js` | **Shared vowel skeleton and distances** (2026-12-06): `calcEsqVogal`, `vogSub` (vowel substitution cost), `distEsq`, `simEsq`. Moved out of `exp/index.html` (VOG mode) so `frase/` uses the same code. Dual-mode: `window.Vogais` / `module.exports`. Loaded by `exp/index.html` (which keeps thin `distEsq`/`simEsq` wrappers defaulting to its consonant cost `_esqSub`) and by `frase/`. One copy — don't paste it back into a page |
-| `frase/` | **Phrase search by vowels** (2026-12-06): `caminho certo` → amigo verbo, palito reto, pai no templo. `motor.js` (dual-mode `Frase`, testable in Node) + `index.html`. See *Phrase search* |
+| `frase/` | **Phrase search by vowels** (2026-12-06): `caminho certo` → amigo verbo, palito reto, pai no templo. `motor.js` (dual-mode `Frase`, testable in Node) + `index.html`. Three modes since 2026-12-12 (Na ordem / Embalo livre / Paleta). **`frase/README.md` is the full record** — usage, algorithms, decisions, caveats, how to resume. See *Phrase search* |
 | `build-corpus.js` | CLI: `upload/letras_final.json` → `dic/corpus-schemes.json` |
 | `rhyme-extract.js` | CLI: extract rhyme schemes from individual songs, with `--genre/--artist/--song/--index` flags |
 | `build-classes.js` | CLI: `node build-classes.js <PortiLexicon-UD clone>` → `dic/classes-comum.txt` + `dic/classes-completo.txt`. Re-run after changing either word list |
@@ -123,7 +123,17 @@ amigo verbo, assim modesto, já sim concreto, pai no templo, vai correndo), whic
 - Vowels count as sounds, not syllables: `pai` (aⁱ) covers `ca·MI`.
 - Input: a phrase, or only vowels with the stressed ones in capitals (`a I o E o`).
 - Dictionary: `palavras.txt` ∪ `k-palavras.txt` (164k). Tiers: 1 = common list, 2 = known (has a
-  PortiLexicon class or a meaning), 3 = rare (`cumacaí`); tier 3 only with *raras* on.
+  PortiLexicon class or a meaning), 3 = rare (`cumacaí`); tier 3 only with *raras* on. A common-list
+  word of ≤4 letters with no class/meaning is tier 3 too (`naum`, `depo`, `mto` — 276 words; the
+  first try, without the length limit, hid 3,162 real ones like `comigo`).
+- **Three modes** (`#segModo`, hash `v=livre|paleta`):
+  **Na ordem** (above); **Embalo livre** = ending fixed as above, run-up vowels in any order
+  (`na sombra do azul`: ends in `luz`, then a·a·o·o in any order → `advogado luz`, `da acordo luz`);
+  **Paleta** = all the phrase's vowels in any order, no stress (`para computador`).
+  Free modes count vowels `[a,e,i,o,u]` (nasal → oral; glides count as i/u unless *ditongo* is off,
+  `d=1`). The run-up is built by picking words (chips `#pegos`): one stressed monosyllable, one
+  small word, and from the third pick on only words that close the count. `motor.js`:
+  `contar`, `contagemAlvo`, `finaisLivre`, `completar`.
 - Order: Comuns (k-palavras rank), Eco (consonant letters), Sorteio (shuffled, common-leaning).
   🎲 draws lines weighted toward familiar words (index = n·rand³): a uniform draw gave mostly
   obscure words. The **Sentido** filters per column are the best lever for striking lines
