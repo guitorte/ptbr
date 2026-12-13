@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gancho — abra sons, pegue de volta</title>
+<style>
+/* Mesmas cores do app de rimas (exp/) e de frase/, claro e escuro. */
+:root {
+  color-scheme:light dark;
+  --primary:#1A252C; --accent:#E74C3C; --bg:#F0F3F4; --surface:#FFFFFF;
+  --border:#DFE6EC; --text:#2C3E50; --muted:#7F8C8D; --mark:#FDEBD0;
+  --pega:#1E8449; --abre:#D35400; --eco:#2980B9; --caiu:#95A5A6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --primary:#E8ECEF; --bg:#181C20; --surface:#23282E; --border:#3A4048;
+    --text:#D5DBE0; --muted:#8A949E; --mark:#5A4520; --pega:#2ECC71; --abre:#F39C12; --eco:#5DADE2; --caiu:#7F8C8D;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --primary:#E8ECEF; --bg:#181C20; --surface:#23282E; --border:#3A4048;
+  --text:#D5DBE0; --muted:#8A949E; --mark:#5A4520; --pega:#2ECC71; --abre:#F39C12; --eco:#5DADE2; --caiu:#7F8C8D;
+}
+:root[data-theme=light] { color-scheme:light; }
+*,*::before,*::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; padding:0; }
+body {
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background:var(--bg); color:var(--text); max-width:920px; margin:0 auto; min-height:100dvh;
+}
+button, textarea { font:inherit; color:inherit; }
+button { cursor:pointer; }
+a { color:inherit; }
+small, .mudo { color:var(--muted); font-size:13px; }
+.hidden { display:none !important; }
+
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:10px 12px 8px;
+  position:sticky; top:0; z-index:5; }
+.linha { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.logo { font-size:18px; }
+.esp { flex:1; }
+.btn { border:1px solid var(--border); background:var(--surface); border-radius:9px; padding:6px 10px; font-size:14px; }
+.seg { display:inline-flex; border:1px solid var(--border); border-radius:9px; overflow:hidden; }
+.seg button { border:0; background:var(--surface); padding:6px 10px; font-size:14px; }
+.seg button + button { border-left:1px solid var(--border); }
+.seg button.on { background:var(--primary); color:var(--surface); }
+#passo { display:inline-flex; align-items:center; gap:6px; }
+#passo button { width:30px; height:30px; border-radius:50%; border:1px solid var(--border); background:var(--surface); }
+#controles { margin-top:8px; }
+
+main { padding:10px 12px 40px; }
+#texto { width:100%; min-height:30dvh; resize:vertical; font-size:17px; line-height:1.45; padding:10px 12px;
+  border:1px solid var(--border); border-radius:10px; background:var(--surface); outline:none; }
+#texto:focus { border-color:var(--accent); }
+
+#painel { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin:10px 0; }
+#resumo { font-size:15px; margin-bottom:6px; }
+#resumo b { font-weight:700; }
+.chips { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin:5px 0; }
+.chips .rot { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); width:100%; }
+.chip { border:1.5px solid var(--border); background:var(--bg); border-radius:14px; padding:3px 9px; font-size:15px; min-width:34px; }
+.chip small { font-size:11px; margin-left:3px; color:inherit; opacity:.75; }
+.chip.forte { font-weight:800; }
+.chip.est-pego { border-color:var(--pega); color:var(--pega); }
+.chip.est-noar { border-color:var(--abre); color:var(--abre); border-style:dashed; }
+.chip.est-caiu { color:var(--caiu); text-decoration:line-through; }
+.chip.sel { background:var(--primary); color:var(--surface); border-color:var(--primary); text-decoration:none; }
+#noar { margin-top:4px; }
+
+#leitura { margin-top:6px; }
+.ln { display:grid; grid-template-columns:22px minmax(0,1fr); gap:2px 8px; padding:7px 0; border-bottom:1px solid var(--border); }
+.ln .num { color:var(--muted); font-size:12px; padding-top:4px; text-align:right; }
+.ln .ws { font-size:19px; line-height:1.5; overflow-wrap:anywhere; }
+.ln .meta { grid-column:2; font-size:12px; color:var(--muted); display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.meta .p { color:var(--pega); } .meta .a { color:var(--abre); }
+.eco { border:1px solid var(--eco); color:var(--eco); background:none; border-radius:10px; padding:1px 8px; font-size:12px; }
+.eco.sel { background:var(--eco); color:var(--surface); }
+.s.ton { border-bottom:2px solid var(--border); }
+.st-pega { color:var(--pega); }
+.st-abre { color:var(--abre); }
+.st-repete { color:var(--abre); opacity:.55; }
+.st-neutro { color:var(--muted); }
+.forte { font-weight:800; text-decoration:underline dotted; text-underline-offset:3px; }
+.bloco { font-size:13px; padding:8px 0 4px; color:var(--muted); }
+.bloco b { color:var(--text); }
+/* seguir o fio / ver o eco */
+#leitura.foco [data-g], #leitura.foco .st-neutro { opacity:.28; }
+#leitura.foco .acesa { opacity:1 !important; background:var(--mark); border-radius:3px; }
+.vazio { padding:18px 6px; color:var(--muted); font-size:15px; line-height:1.5; }
+
+details { margin-top:14px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:8px 12px; }
+details summary { cursor:pointer; font-weight:600; }
+details p, details li { font-size:14px; line-height:1.5; }
+details ul { padding-left:18px; }
+.amostra { font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="linha">
+    <b class="logo">Gancho</b><small>abra sons, pegue de volta</small>
+    <span class="esp"></span>
+    <a class="mudo" href="../frase/index.html">Frase →</a>
+  </div>
+  <div class="linha" id="controles">
+    <span class="seg" id="escopo" title="A linha em branco fecha a conta (Bloco) ou a conta corre a música inteira">
+      <button data-e="bloco" class="on">Bloco</button><button data-e="musica">Música</button>
+    </span>
+    <span id="passo" title="Quantas linhas um gancho espera antes de cair">
+      <small>Memória</small><button id="menos" aria-label="Menos linhas">−</button><b id="mem">4</b><button id="mais" aria-label="Mais linhas">+</button>
+    </span>
+    <span class="esp"></span>
+    <button class="btn" id="exA" title="Exemplo de verso amarrado">Ex. amarrado</button>
+    <button class="btn" id="exS" title="Exemplo de verso solto">Ex. solto</button>
+    <button class="btn" id="limpar" aria-label="Limpar">✕</button>
+  </div>
+</header>
+
+<main>
+  <textarea id="texto" autocomplete="off" autocapitalize="sentences" spellcheck="false"
+    placeholder="Escreva o verso aqui, uma linha por verso.&#10;Linha em branco separa blocos.&#10;&#10;Fala, mano, a fama não falha…"
+    aria-label="Verso"></textarea>
+
+  <section id="painel" class="hidden">
+    <div id="resumo"></div>
+    <div class="chips" id="chipsC"></div>
+    <div class="chips" id="chipsV"></div>
+    <div class="mudo" id="noar"></div>
+  </section>
+
+  <section id="leitura"></section>
+
+  <details id="ajuda">
+    <summary>Como ler</summary>
+    <p>Cada som que você usa <b>abre um gancho</b>; os versos seguintes o <b>pegam de volta</b>, em qualquer ordem e com qualquer vogal do lado, enquanto abrem sons novos — em espiral. A página lê pelo <b>som</b>, não pela letra: <i>c</i>, <i>qu</i> e <i>k</i> são o mesmo gancho; <i>lh</i> não é <i>l</i>; <i>mano</i> termina em <i>u</i>.</p>
+    <ul>
+      <li><span class="st-pega amostra">verde</span> — som que pega um gancho (apareceu numa linha anterior, dentro da memória).</li>
+      <li><span class="st-abre amostra">laranja</span> — som que abre gancho novo. <span class="st-repete amostra">Laranja claro</span> = repetido na mesma linha (aliteração; aparece, mas não paga gancho).</li>
+      <li><span class="st-neutro">cinza</span> — palavra pequena (<i>de, que, o, na…</i>): não conta, senão todo <i>de</i> pegaria D e E de graça.</li>
+      <li><span class="forte">negrito sublinhado</span> — som raro (z, j, ch, nh, lh): <b>gancho forte</b>. R e S são um terço de todas as consoantes das letras e voltam quase sempre por acaso; o que pesa é o raro voltar.</li>
+      <li><button class="eco" tabindex="-1">eco ↔ 2</button> — um trecho desta linha devolve um <b>pacote</b> de sons de um trecho da linha 2 (sílabas inteiras contam mais: <i>malha ↔ falha</i>), forte demais para ser acaso. Toque para ver de onde vem.</li>
+      <li><b>Chips</b> — o estado de cada som no fim do texto: <span style="color:var(--pega)">pego</span>, <span style="color:var(--abre)">no ar</span> (com há quantas linhas abriu) ou <span style="color:var(--caiu);text-decoration:line-through">caiu</span>. Toque num chip para <b>seguir o fio</b> dele pelo verso.</li>
+      <li><b>Memória</b> — quantas linhas um gancho espera antes de cair. <b>Bloco / Música</b> — se a linha em branco fecha a conta.</li>
+    </ul>
+    <p class="mudo">É um espelho, não um juiz. O ritmo — onde cada sílaba cai na batida — não entra; e a pronúncia é uma só (o S de <i>sexta</i> sai como "ch", o X de <i>táxi</i> sai "ch"). Detalhes em <a href="README.md">README</a>.</p>
+  </details>
+</main>
+
+<script src="../phonetic-engine.js"></script>
+<script src="../som/engine.js"></script>
+<script src="motor.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+// Exemplos próprios (não são letras de ninguém): um amarrado, um solto.
+const EXEMPLOS = {
+  amarrado: 'Fala, mano, a fama não falha\nna manha, na malha, ninguém me atrapalha\no plano é a palha que a chama espalha\ne a chama da fama no mano não falha',
+  solto: 'Hoje acordei cedo e fui trabalhar\no ônibus atrasou de novo\ncomprei um café na esquina\ne cheguei cansado no escritório',
+};
+
+let cfg = { escopo: 'bloco', memoria: 4 };
+try { Object.assign(cfg, JSON.parse(localStorage.getItem('gancho-cfg') || '{}')); } catch (e) {}
+let R = null, foco = null;   // foco: { tipo: 'g'|'e', v }
+
+const ORDEM_ST = { pega: 3, abre: 2, repete: 1, neutro: 0 };
+const grafemas = s => s.match(/ch|lh|nh|qu|gu|qü|gü|rr|ss|sc|sç|xc|./gi) || [];
+
+function spanSons(letras, sons) {
+  if (!sons.length) return esc(letras);
+  const um = (txt, ss) => {
+    const vivos = ss.filter(x => x.st && x.st !== 'neutro');
+    let st = 'neutro';
+    for (const x of ss) if (ORDEM_ST[x.st || 'neutro'] > ORDEM_ST[st]) st = x.st;
+    const forte = vivos.some(x => x.tipo === 'c' && Gancho.forca('c', x.k) === 'forte');
+    const g = [...new Set(vivos.map(x => x.g))].join(' ');
+    const e = [...new Set(ss.flatMap(x => x.eco || []))].join(' ');
+    const tit = vivos.map(x => `${Gancho.rotulo(x.g)}: ${x.st}`).join(', ');
+    return `<span class="st-${st}${forte ? ' forte' : ''}"${g ? ` data-g="${esc(g)}"` : ''}${e ? ` data-e="${esc(e)}"` : ''}${tit ? ` title="${esc(tit)}"` : ''}>${esc(txt)}</span>`;
+  };
+  const gs = grafemas(letras);
+  if (gs.length === sons.length) return gs.map((g, i) => um(g, [sons[i]])).join('');
+  return um(letras, sons);
+}
+
+function renderLinha(L) {
+  let html = '', pos = 0;
+  for (const p of L.palavras) {
+    html += esc(L.txt.slice(pos, p.ini));
+    html += `<span class="w${p.pequena ? ' peq' : ''}">` + p.sil.map(s =>
+      `<span class="s${s.t ? ' ton' : ''}">` + s.partes.map(pt => spanSons(pt.letras, pt.sons)).join('') + '</span>').join('') + '</span>';
+    pos = p.fim;
+  }
+  html += esc(L.txt.slice(pos));
+  const rot = ks => ks.map(k => esc(Gancho.rotulo(k))).join(' ');
+  const meta = [];
+  if (L.pega.length) meta.push(`<span class="p">pega ${rot(L.pega)}</span>`);
+  if (L.abre.length) meta.push(`<span class="a">abre ${rot(L.abre)}</span>`);
+  if (L.eco) meta.push(`<button class="eco" data-eco="${L.eco.id}" title="Pacote de sons que volta da linha ${L.eco.com + 1}">eco ↔ ${L.eco.com + 1}</button>`);
+  return `<div class="ln"><span class="num">${L.n + 1}</span><div class="ws">${html}</div><div class="meta">${meta.join('')}</div></div>`;
+}
+
+function resumoBloco(b) {
+  const ecos = b.linhas.filter(L => L.eco).length;
+  return `pegou <b>${b.pegos} de ${b.abertos}</b> ganchos · fortes <b>${b.fortesPegos} de ${b.fortes}</b> · ` +
+    `<b>${ecos}</b> eco${ecos === 1 ? '' : 's'} forte${ecos === 1 ? '' : 's'}`;
+}
+
+function chip(c) {
+  const extra = c.estado === 'noar' ? `<small>${c.idade ? c.idade + ' lin.' : 'agora'}</small>` : c.vezes > 1 ? `<small>×${c.vezes}</small>` : '';
+  const tit = { pego: 'pego', noar: 'no ar — esperando voltar', caiu: 'caiu — abriu e não voltou a tempo' }[c.estado];
+  const sel = foco && foco.tipo === 'g' && foco.v === c.k ? ' sel' : '';
+  return `<button class="chip est-${c.estado}${c.forca === 'forte' ? ' forte' : ''}${sel}" data-k="${esc(c.k)}" title="${esc(c.rot)}: ${tit}">${esc(c.rot)}${extra}</button>`;
+}
+
+function render() {
+  const txt = $('texto').value;
+  try { localStorage.setItem('gancho-texto', txt); } catch (e) {}
+  R = Gancho.analisar(txt, cfg);
+  const vivas = R.linhas.filter(L => !L.vazia);
+  if (!vivas.length) {
+    $('painel').classList.add('hidden');
+    $('leitura').innerHTML = `<div class="vazio">Escreva um verso aí em cima — ou toque em <b>Ex. amarrado</b> e <b>Ex. solto</b> para comparar. Cada linha aparece aqui colorida: <span class="st-pega">verde</span> pega um som que já veio, <span class="st-abre">laranja</span> abre um som novo.</div>`;
+    return;
+  }
+  $('painel').classList.remove('hidden');
+  // resumo: o bloco atual (o último), ou o texto todo se houver um bloco só
+  const ultimo = R.blocos[R.blocos.length - 1];
+  $('resumo').innerHTML = (R.blocos.length > 1 ? `<small>Último bloco:</small> ` : '') + resumoBloco(ultimo);
+  const ordC = { forte: 0, media: 1, leve: 2 };
+  const cs = [...R.consoantes].sort((a, b) => ordC[a.forca] - ordC[b.forca]);
+  $('chipsC').innerHTML = `<span class="rot">Consoantes · raras primeiro</span>` + cs.map(chip).join('');
+  $('chipsV').innerHTML = `<span class="rot">Vogais</span>` + R.vogais.map(chip).join('');
+  $('noar').innerHTML = R.noAr.length
+    ? 'No ar: ' + R.noAr.map(c => `<b class="${c.forca === 'forte' ? 'forte' : ''}">${esc(c.rot)}</b> ${c.idade ? `(há ${c.idade} lin.)` : '(agora)'}`).join(' · ')
+    : 'Nada no ar: todos os ganchos foram pegos ou caíram.';
+  // leitura, com o resumo de cada bloco quando há mais de um
+  let html = '', b = -1;
+  for (const L of R.linhas) {
+    if (L.vazia) continue;
+    if (L.bloco !== b) {
+      b = L.bloco;
+      if (R.blocos.length > 1) html += `<div class="bloco">Bloco ${b + 1} — ${resumoBloco(R.blocos[b])}</div>`;
+    }
+    html += renderLinha(L);
+  }
+  $('leitura').innerHTML = html;
+  aplicarFoco();
+}
+
+function aplicarFoco() {
+  const lei = $('leitura');
+  lei.classList.toggle('foco', !!foco);
+  lei.querySelectorAll('.acesa').forEach(el => el.classList.remove('acesa'));
+  lei.querySelectorAll('.eco.sel').forEach(el => el.classList.remove('sel'));
+  document.querySelectorAll('.chip.sel').forEach(el => el.classList.remove('sel'));
+  if (!foco) return;
+  if (foco.tipo === 'g') {
+    lei.querySelectorAll('[data-g]').forEach(el => { if (el.dataset.g.split(' ').includes(foco.v)) el.classList.add('acesa'); });
+    document.querySelectorAll('.chip').forEach(el => { if (el.dataset.k === foco.v) el.classList.add('sel'); });
+  } else {
+    lei.querySelectorAll('[data-e]').forEach(el => { if (el.dataset.e.split(' ').includes(foco.v)) el.classList.add('acesa'); });
+    lei.querySelectorAll(`.eco[data-eco="${foco.v}"]`).forEach(el => el.classList.add('sel'));
+  }
+}
+
+function setEscopo(e) {
+  cfg.escopo = e;
+  document.querySelectorAll('#escopo button').forEach(b => b.classList.toggle('on', b.dataset.e === e));
+  salvarCfg(); render();
+}
+function setMemoria(m) {
+  cfg.memoria = Math.max(1, Math.min(12, m));
+  $('mem').textContent = cfg.memoria;
+  salvarCfg(); render();
+}
+function salvarCfg() { try { localStorage.setItem('gancho-cfg', JSON.stringify(cfg)); } catch (e) {} }
+
+let tempo = null;
+$('texto').addEventListener('input', () => { clearTimeout(tempo); tempo = setTimeout(render, 180); });
+$('escopo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setEscopo(b.dataset.e); });
+$('menos').onclick = () => setMemoria(cfg.memoria - 1);
+$('mais').onclick = () => setMemoria(cfg.memoria + 1);
+$('exA').onclick = () => { $('texto').value = EXEMPLOS.amarrado; foco = null; render(); };
+$('exS').onclick = () => { $('texto').value = EXEMPLOS.solto; foco = null; render(); };
+$('limpar').onclick = () => { $('texto').value = ''; foco = null; render(); $('texto').focus(); };
+$('painel').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  foco = foco && foco.tipo === 'g' && foco.v === c.dataset.k ? null : { tipo: 'g', v: c.dataset.k };
+  aplicarFoco();
+});
+$('leitura').addEventListener('click', e => {
+  const b = e.target.closest('.eco');
+  if (b) { foco = foco && foco.tipo === 'e' && foco.v === b.dataset.eco ? null : { tipo: 'e', v: b.dataset.eco }; aplicarFoco(); return; }
+  const s = e.target.closest('[data-g]');
+  if (s) { const k = s.dataset.g.split(' ')[0]; foco = foco && foco.tipo === 'g' && foco.v === k ? null : { tipo: 'g', v: k }; aplicarFoco(); return; }
+  if (foco) { foco = null; aplicarFoco(); }
+});
+
+// início
+document.querySelectorAll('#escopo button').forEach(b => b.classList.toggle('on', b.dataset.e === cfg.escopo));
+$('mem').textContent = cfg.memoria;
+let salvo = null;
+try { salvo = localStorage.getItem('gancho-texto'); } catch (e) {}
+$('texto').value = salvo != null ? salvo : '';
+if (typeof Gancho === 'undefined' || typeof Som === 'undefined') {
+  $('leitura').innerHTML = '<div class="vazio">Não consegui carregar o motor de sons (../som/engine.js).</div>';
+} else render();
+}
+</script>
+</body>
+</html>
