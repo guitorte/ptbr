@@ -42,6 +42,8 @@ header { background:var(--surface); border-bottom:1px solid var(--border); paddi
 .logo { font-size:18px; }
 .esp { flex:1; }
 .btn { border:1px solid var(--border); background:var(--surface); border-radius:9px; padding:6px 10px; font-size:14px; }
+.btn.on { background:var(--primary); color:var(--surface); border-color:var(--primary); }
+.btn:disabled { opacity:.45; }
 .seg { display:inline-flex; border:1px solid var(--border); border-radius:9px; overflow:hidden; }
 .seg button { border:0; background:var(--surface); padding:6px 10px; font-size:14px; }
 .seg button + button { border-left:1px solid var(--border); }
@@ -95,6 +97,27 @@ details summary { cursor:pointer; font-weight:600; }
 details p, details li { font-size:14px; line-height:1.5; }
 details ul { padding-left:18px; }
 .amostra { font-weight:700; }
+
+/* sugestões (fase 2) */
+#sug { margin:10px 0 0; }
+#sugCorpo { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin-top:8px; }
+.filtros { display:flex; gap:6px; margin:6px 0; }
+.filtros select { flex:1; min-width:0; font-size:13px; padding:5px; border:1px solid var(--border); border-radius:7px; background:var(--bg); }
+.lista-sug { max-height:45dvh; overflow:auto; -webkit-overflow-scrolling:touch; }
+.item { display:block; width:100%; text-align:left; border:0; background:none; padding:6px 6px; border-radius:8px; font-size:16px; line-height:1.25; }
+.item:hover { background:var(--bg); }
+.item.sel { background:var(--primary); color:var(--surface); }
+.item .tg { font-size:11px; margin-left:5px; white-space:nowrap; }
+.tg-p { color:var(--pega); font-weight:700; } .tg-a { color:var(--muted); }
+.item.sel .tg-p, .item.sel .tg-a { color:inherit; opacity:.8; }
+.grupo { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding:8px 6px 3px; }
+.cols2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+.cols2 h3 { font-size:13px; margin:4px 4px 2px; }
+.cols2 .lista-sug { max-height:38dvh; }
+#montado { display:flex; gap:6px; align-items:center; flex-wrap:wrap; border-top:1px solid var(--border); padding-top:8px; margin-top:6px; }
+#versoM { flex:1; min-width:0; font-size:18px; font-weight:600; overflow-wrap:anywhere; }
+#versoM .vz { color:var(--muted); font-weight:400; font-size:14px; }
+#acasoL { margin-top:6px; }
 </style>
 </head>
 <body>
@@ -123,6 +146,31 @@ details ul { padding-left:18px; }
     placeholder="Escreva o verso aqui, uma linha por verso.&#10;Linha em branco separa blocos.&#10;&#10;Fala, mano, a fama não falha…"
     aria-label="Verso"></textarea>
 
+  <section id="sug">
+    <div class="linha">
+      <button class="btn" id="abrirSug" aria-expanded="false">💡 Sugestões</button>
+      <span class="seg hidden" id="segSug"><button data-s="palavras" class="on">Palavras</button><button data-s="verso">Verso</button></span>
+      <label class="mudo hidden" id="lblRaras" title="Inclui palavras menos comuns (conhecidas, fora da lista comum)"><input type="checkbox" id="raras"> raras</label>
+    </div>
+    <div id="sugCorpo" class="hidden">
+      <div class="mudo" id="sugStatus"></div>
+      <div class="filtros hidden" id="sugFiltros"><select id="fCls" aria-label="Classe"></select><select id="fSen" aria-label="Sentido"></select></div>
+      <div id="sugPal" class="lista-sug"></div>
+      <div id="sugVer" class="hidden">
+        <div class="cols2">
+          <div><h3>① Fim <small id="nFim"></small></h3><div class="lista-sug" id="lFim"></div></div>
+          <div><h3>② Embalo <small id="nEmb"></small></h3><div class="lista-sug" id="lEmb"></div></div>
+        </div>
+        <div id="montado">
+          <span id="versoM"><span class="vz">Escolha um fim e um embalo</span></span>
+          <button class="btn" id="inserirV" disabled>↵ Inserir linha</button>
+          <button class="btn" id="dadoV" title="Versos ao acaso entre os que mais pegam ganchos">🎲</button>
+        </div>
+        <div id="acasoL"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="painel" class="hidden">
     <div id="resumo"></div>
     <div class="chips" id="chipsC"></div>
@@ -142,6 +190,7 @@ details ul { padding-left:18px; }
       <li><span class="forte">negrito sublinhado</span> — som raro (z, j, ch, nh, lh): <b>gancho forte</b>. R e S são um terço de todas as consoantes das letras e voltam quase sempre por acaso; o que pesa é o raro voltar.</li>
       <li><button class="eco" tabindex="-1">eco ↔ 2</button> — um trecho desta linha devolve um <b>pacote</b> de sons de um trecho da linha 2 (sílabas inteiras contam mais: <i>malha ↔ falha</i>), forte demais para ser acaso. Toque para ver de onde vem.</li>
       <li><b>Chips</b> — o estado de cada som no fim do texto: <span style="color:var(--pega)">pego</span>, <span style="color:var(--abre)">no ar</span> (com há quantas linhas abriu) ou <span style="color:var(--caiu);text-decoration:line-through">caiu</span>. Toque num chip para <b>seguir o fio</b> dele pelo verso.</li>
+      <li><b>💡 Sugestões</b> — <b>Palavras</b> que pegam os ganchos vivos (das últimas linhas), com os raros e os que estão no ar (prestes a cair) na frente; <span class="tg-p">verde</span> = o que pega, <span class="tg-a">+cinza</span> = o que abre de novo. <b>Verso</b> = linhas que <b>rimam pelas vogais</b> com a última linha (o motor de <a href="../frase/index.html">Frase</a>) e pegam ganchos pelas consoantes: escolha um fim, depois um embalo, e insira. Tocar numa palavra a insere onde está o cursor.</li>
       <li><b>Memória</b> — quantas linhas um gancho espera antes de cair. <b>Bloco / Música</b> — se a linha em branco fecha a conta.</li>
     </ul>
     <p class="mudo">É um espelho, não um juiz. O ritmo — onde cada sílaba cai na batida — não entra; e a pronúncia é uma só (o S de <i>sexta</i> sai como "ch", o X de <i>táxi</i> sai "ch"). Detalhes em <a href="README.md">README</a>.</p>
@@ -150,6 +199,8 @@ details ul { padding-left:18px; }
 
 <script src="../phonetic-engine.js"></script>
 <script src="../som/engine.js"></script>
+<script src="../vogais.js"></script>
+<script src="../frase/motor.js"></script>
 <script src="motor.js"></script>
 <script>
 {
@@ -222,6 +273,7 @@ function render() {
   R = Gancho.analisar(txt, cfg);
   const vivas = R.linhas.filter(L => !L.vazia);
   if (!vivas.length) {
+    atualizarSug();
     $('painel').classList.add('hidden');
     $('leitura').innerHTML = `<div class="vazio">Escreva um verso aí em cima — ou toque em <b>Ex. amarrado</b> e <b>Ex. solto</b> para comparar. Cada linha aparece aqui colorida: <span class="st-pega">verde</span> pega um som que já veio, <span class="st-abre">laranja</span> abre um som novo.</div>`;
     return;
@@ -249,6 +301,7 @@ function render() {
   }
   $('leitura').innerHTML = html;
   aplicarFoco();
+  atualizarSug();
 }
 
 function aplicarFoco() {
@@ -299,6 +352,186 @@ $('leitura').addEventListener('click', e => {
   if (s) { const k = s.dataset.g.split(' ')[0]; foco = foco && foco.tipo === 'g' && foco.v === k ? null : { tipo: 'g', v: k }; aplicarFoco(); return; }
   if (foco) { foco = null; aplicarFoco(); }
 });
+
+/* ── sugestões (fase 2) ───────────────────────────────────── */
+const CLASSES = [['', 'Classe'], ['s', 'Subst.'], ['a', 'Adj.'], ['v', 'Verbo'], ['d', 'Adv.']];
+const SENTIDOS = [['', 'Sentido'], ['pes','Pessoas'], ['lug','Lugares'], ['obj','Objetos'], ['ser','Corpo e seres'],
+  ['aca','Ações e eventos'], ['con','Conceitos'], ['doe','Doenças'], ['tem','Tempo, ciências, artes'],
+  ['fic','Ficcionais'], ['ins','Instituições'], ['rel','Relações e normas']];
+const LIM = 150;
+let sugAberto = false, sugModo = 'palavras', DIC = null, carregando = false;
+let filtro = { cls: '', sen: '', raras: false }, candCache = null;
+let alvoTxt = null, alvoR = null, fins = [], fimSel = null, embs = null, embSel = null;
+
+const texto2 = u => fetch(u).then(r => r.ok ? r.text() : '').catch(() => '');
+const linhasDe = t => t.split(/\r?\n/).map(x => x.trim());
+const OKW = /^[a-zà-öø-ÿ]+(-[a-zà-öø-ÿ]+)*$/;
+async function carregarDic() {
+  if (DIC || carregando) return;
+  carregando = true;
+  $('sugStatus').textContent = 'Carregando dicionário…';
+  const [pal, com, c1, c2, sen] = await Promise.all(['../dic/palavras.txt', '../dic/k-palavras.txt',
+    '../dic/classes-comum.txt', '../dic/classes-completo.txt', '../dic/sentidos.txt'].map(texto2));
+  if (!pal || !com) { $('sugStatus').textContent = '⚠ Não consegui carregar o dicionário.'; carregando = false; return; }
+  const CLS = new Map(), SEN = new Map();
+  for (const t of [c1, c2]) for (const l of linhasDe(t)) {
+    const tab = l.indexOf('\t'); if (tab < 0) continue;
+    const cod = l.slice(0, tab); for (const w of l.slice(tab + 1).split(' ')) if (w) CLS.set(w, cod);
+  }
+  for (const l of linhasDe(sen)) {
+    const tab = l.indexOf('\t'); if (tab < 0 || l[0] === '#') continue;
+    const cod = l.slice(0, tab); for (const w of l.slice(tab + 1).split(' ')) if (w) (SEN.get(w) || SEN.set(w, []).get(w)).push(cod);
+  }
+  const conhecidas = new Set([...CLS.keys(), ...SEN.keys()]);
+  const I = await Frase.criarIndiceAos(linhasDe(pal).filter(w => w.length > 1 && OKW.test(w)),
+    linhasDe(com).filter(w => w.length > 1 && OKW.test(w)), conhecidas,
+    p => $('sugStatus').textContent = `Indexando ${Math.round(p * 100)}%…`);
+  DIC = { I, CLS, SEN, conhecidas, todas: new Set(I.lista.map(e => e.w)) };
+  carregando = false;
+  $('fCls').innerHTML = CLASSES.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+  $('fSen').innerHTML = SENTIDOS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+  $('sugFiltros').classList.remove('hidden');
+  $('lblRaras').classList.remove('hidden');
+  atualizarSug();
+}
+// Palavra aceita: comum (ou conhecida, com "raras"), com classe ou sentido, sem hífen,
+// sem plural cujo singular existe, e dentro dos filtros de classe e sentido.
+function okPal(e) {
+  if (!DIC.conhecidas.has(e.w) || e.w.includes('-')) return false;
+  if (filtro.raras ? e.nivel > 2 : e.nivel !== 1) return false;
+  if (e.w.endsWith('s') && DIC.todas.has(e.w.slice(0, -1))) return false;
+  if (filtro.cls && !(DIC.CLS.get(e.w) || '').includes(filtro.cls)) return false;
+  if (filtro.sen && !(DIC.SEN.get(e.w) || []).includes(filtro.sen)) return false;
+  return true;
+}
+function candidatas() {
+  const k = JSON.stringify(filtro);
+  if (!candCache || candCache.k !== k) candCache = { k, l: DIC.I.lista.filter(e => e.t >= 0 && okPal(e)) };
+  return candCache.l;
+}
+const rotK = k => esc(Gancho.rotulo(k)) + (Gancho.forca('c', k) === 'forte' ? '★' : '');
+const tags = x => `<span class="tg tg-p">${x.pega.map(rotK).join(' ')}</span>` + (x.abre.length ? `<span class="tg tg-a">+${x.abre.map(k => esc(Gancho.rotulo(k))).join('')}</span>` : '');
+function listaHTML(lista, sel, grupoDe) {
+  let html = '', g = null;
+  lista.slice(0, LIM).forEach((x, i) => {
+    const gr = grupoDe ? grupoDe(x) : null;
+    if (gr && gr !== g) { g = gr; html += `<div class="grupo">${esc(gr)}</div>`; }
+    html += `<button class="item${sel && sel.txt === x.txt ? ' sel' : ''}" data-i="${i}">${esc(x.txt)}${tags(x)}</button>`;
+  });
+  return html;
+}
+
+let V = null;
+function atualizarSug() {
+  if (!sugAberto || !DIC || !R) return;
+  V = Gancho.vivos(R);
+  if (!V) {
+    $('sugStatus').textContent = 'Escreva pelo menos uma linha: as sugestões pegam os ganchos que ela abriu.';
+    $('sugPal').innerHTML = ''; $('lFim').innerHTML = ''; $('lEmb').innerHTML = ''; return;
+  }
+  const noAr = R.noAr.filter(c => c.tipo === 'c').map(c => esc(c.rot) + (c.forca === 'forte' ? '★' : ''));
+  $('sugStatus').innerHTML = `Ganchos vivos: <b>${[...V.set].map(rotK).join(' ')}</b>` + (noAr.length ? ` · no ar: <b>${noAr.join(' ')}</b>` : '');
+  if (sugModo === 'palavras') renderPalavras(); else renderVersoSug();
+}
+let palLista = [];
+function renderPalavras() {
+  palLista = Gancho.sugerirPalavras(V, candidatas(), LIM);
+  $('sugPal').innerHTML = palLista.length ? listaHTML(palLista) : '<div class="vazio">Nenhuma palavra com estes filtros pega 2 ganchos.</div>';
+}
+function renderVersoSug() {
+  if (alvoTxt !== V.ultima.txt) {
+    alvoTxt = V.ultima.txt; alvoR = Gancho.alvoRima(Frase, V);
+    fimSel = null; embs = null; embSel = null; $('acasoL').innerHTML = '';
+  }
+  if (!alvoR) { $('lFim').innerHTML = `<div class="vazio">Não consegui ler a rima de “${esc(alvoTxt)}”.</div>`; $('lEmb').innerHTML = ''; montar(); return; }
+  fins = Gancho.sugerirFins(Frase, DIC.I, V, alvoR, okPal, LIM);
+  if (fimSel) { fimSel = fins.find(f => f.txt === fimSel.txt) || null; }
+  $('nFim').textContent = `${alvoR.P.fim.leg} · ${fins.length}`;
+  $('lFim').innerHTML = fins.length ? listaHTML(fins, fimSel, x => x.rima ? 'Rima próxima' : 'Rima igual') : '<div class="vazio">Nenhum fim com estes filtros.</div>';
+  renderEmbs();
+}
+function renderEmbs() {
+  embs = fimSel ? Gancho.sugerirEmbalos(Frase, DIC.I, V, alvoR, fimSel, okPal, LIM) : null;
+  if (embSel && embs) embSel = embs.lista.find(x => x.txt === embSel.txt) || null;
+  $('nEmb').textContent = embs && !embs.completo ? `${alvoR.P.embalo.leg} · ${embs.lista.length}` : '';
+  $('lEmb').innerHTML = !fimSel ? '<div class="vazio">Escolha um fim.</div>'
+    : embs.completo ? '<div class="vazio">Este fim já cobre o embalo.</div>'
+    : embs.lista.length ? listaHTML(embs.lista, embSel) : '<div class="vazio">Nenhum embalo com estes filtros.</div>';
+  montar();
+}
+function versoAtual() {
+  if (!fimSel) return null;
+  if (embs && embs.completo) return fimSel.txt;
+  return embSel ? embSel.txt + ' ' + fimSel.txt : null;
+}
+function montar() {
+  const v = versoAtual();
+  $('versoM').innerHTML = v ? esc(v) : `<span class="vz">${fimSel ? 'Agora um embalo' : 'Escolha um fim e um embalo'}</span>`;
+  $('inserirV').disabled = !v;
+}
+function inserirPalavra(w) {
+  const t = $('texto'), a = t.selectionStart ?? t.value.length, b = t.selectionEnd ?? a;
+  const antes = t.value.slice(0, a), depois = t.value.slice(b);
+  const pre = antes && !/[\s]$/.test(antes) ? ' ' : '', pos = depois && !/^[\s,.!?;:]/.test(depois) ? ' ' : '';
+  t.value = antes + pre + w + pos + depois;
+  const c = (antes + pre + w).length; t.setSelectionRange(c, c);
+  render();
+}
+function inserirLinha(v) {
+  const t = $('texto');
+  t.value = t.value.replace(/\s+$/, '') + (t.value.trim() ? '\n' : '') + v;
+  t.setSelectionRange(t.value.length, t.value.length);
+  render();
+}
+function acaso(n = 6) {
+  if (!fins.length) return;
+  const pool = [...fins].sort((a, b) => b.nota - a.nota).slice(0, 30), out = new Set();
+  for (let t = 0; t < n * 4 && out.size < n; t++) {
+    const f = pool[Math.floor(pool.length * Math.random() ** 2)];
+    const r = Gancho.sugerirEmbalos(Frase, DIC.I, V, alvoR, f, okPal, 10);
+    if (r.completo) { out.add(f.txt); continue; }
+    if (!r.lista.length) continue;
+    out.add(r.lista[Math.floor(Math.min(r.lista.length, 8) * Math.random())].txt + ' ' + f.txt);
+  }
+  $('acasoL').innerHTML = [...out].map(v => `<button class="item" data-v="${esc(v)}">${esc(v)} <span class="tg tg-a">↵</span></button>`).join('');
+}
+
+$('abrirSug').onclick = () => {
+  sugAberto = !sugAberto;
+  $('abrirSug').setAttribute('aria-expanded', sugAberto);
+  $('abrirSug').classList.toggle('on', sugAberto);
+  $('sugCorpo').classList.toggle('hidden', !sugAberto);
+  $('segSug').classList.toggle('hidden', !sugAberto);
+  $('lblRaras').classList.toggle('hidden', !sugAberto || !DIC);
+  if (sugAberto) { if (!DIC) carregarDic(); else atualizarSug(); }
+};
+$('segSug').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  sugModo = b.dataset.s;
+  document.querySelectorAll('#segSug button').forEach(x => x.classList.toggle('on', x === b));
+  $('sugPal').classList.toggle('hidden', sugModo !== 'palavras');
+  $('sugVer').classList.toggle('hidden', sugModo !== 'verso');
+  atualizarSug();
+});
+$('fCls').onchange = () => { filtro.cls = $('fCls').value; atualizarSug(); };
+$('fSen').onchange = () => { filtro.sen = $('fSen').value; atualizarSug(); };
+$('raras').onchange = () => { filtro.raras = $('raras').checked; atualizarSug(); };
+$('sugPal').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) inserirPalavra(palLista[+b.dataset.i].txt); });
+$('lFim').addEventListener('click', e => {
+  const b = e.target.closest('.item'); if (!b) return;
+  fimSel = fins[+b.dataset.i]; embSel = null;
+  $('lFim').querySelectorAll('.item').forEach(x => x.classList.toggle('sel', x === b));
+  renderEmbs();
+});
+$('lEmb').addEventListener('click', e => {
+  const b = e.target.closest('.item'); if (!b || !embs) return;
+  embSel = embs.lista[+b.dataset.i];
+  $('lEmb').querySelectorAll('.item').forEach(x => x.classList.toggle('sel', x === b));
+  montar();
+});
+$('inserirV').onclick = () => { const v = versoAtual(); if (v) inserirLinha(v); };
+$('dadoV').onclick = () => acaso();
+$('acasoL').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) inserirLinha(b.dataset.v); });
 
 // início
 document.querySelectorAll('#escopo button').forEach(b => b.classList.toggle('on', b.dataset.e === cfg.escopo));

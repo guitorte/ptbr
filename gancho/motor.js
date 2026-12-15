@@ -286,7 +286,109 @@ function ecos(linhas, escopo) {
     });
 }
 
+/* ── sugestões (fase 2, 2026-12-15) ───────────────────────────
+   Palavras e versos que pegam os ganchos vivos. As VOGAIS vêm da rima (motor de
+   frase/: finais e embalos pela última linha); as CONSOANTES, dos ganchos.
+   Nota de um trecho = Σ surpresa das consoantes vivas que ele pega (×1,5 se o
+   gancho está no ar, prestes a cair) − Σ surpresa das consoantes novas que abre
+   − 4 por sílaba além de 3 (sem isso, "profissionalismo" e "justificadores"
+   ganhavam só por terem muitas consoantes). Vogal não entra na nota: com 5 vogais,
+   toda palavra pega alguma. */
+
+// Ganchos vivos: consoantes das últimas `memoria` linhas do bloco atual
+// (do texto todo em "Música"), fora de palavra pequena.
+function vivos(R) {
+    const ls = R.linhas.filter(L => !L.vazia);
+    const ult = ls[ls.length - 1];
+    if (!ult) return null;
+    const set = new Set();
+    for (const L of ls) {
+        if (ult.n - L.n >= R.memoria || (R.escopo === 'bloco' && L.bloco !== ult.bloco)) continue;
+        for (const p of L.palavras) if (!p.pequena)
+            for (const sy of p.sil) for (const pt of sy.partes) for (const x of pt.sons) if (x.peso && x.tipo === 'c') set.add(x.k);
+    }
+    const urg = new Set(R.noAr.filter(c => c.tipo === 'c').map(c => c.k));
+    const ws = new Set();
+    for (const L of ls) for (const p of L.palavras) if (p.orig.length >= 4) ws.add(p.orig.toLowerCase());
+    return { set, urg, raizes: [...ws].map(raiz), ultima: ult };
+}
+// Raiz grosseira para não sugerir a mesma palavra em outra forma (trabalhar → trabalhador).
+const raiz = w => w.slice(0, Math.min(6, Math.max(4, w.length - 2)));
+const mesmaRaiz = (V, txt) => txt.toLowerCase().split(/\s+/).some(w => w.length >= 4 && V.raizes.some(r => w.startsWith(r)));
+
+const cacheCons = new Map();
+function consDe(w) {
+    let c = cacheCons.get(w);
+    if (c) return c;
+    const p = lerPalavra(w, 0), ks = [];
+    if (!p.pequena) for (const sy of p.sil) for (const pt of sy.partes) for (const x of pt.sons)
+        if (x.peso && x.tipo === 'c' && !ks.includes(x.k)) ks.push(x.k);
+    c = { ks, nSil: p.pequena ? 0 : p.sil.length };
+    cacheCons.set(w, c);
+    return c;
+}
+function notaTrecho(V, txt) {
+    let bits = 0, custo = 0, nSil = 0;
+    const pega = [], abre = [];
+    for (const w of txt.toLowerCase().split(/\s+/)) {
+        if (!w) continue;
+        const c = consDe(w);
+        nSil += c.nSil;
+        for (const k of c.ks) {
+            if (pega.includes(k) || abre.includes(k)) continue;
+            const b = surpresa({ tipo: 'c', k });
+            if (V.set.has(k)) { bits += b * (V.urg.has(k) ? 1.5 : 1); pega.push(k); }
+            else { custo += b; abre.push(k); }
+        }
+    }
+    return { nota: bits - custo - 4 * Math.max(0, nSil - 3), pega, abre };
+}
+// Vale mostrar? Pega 2+ ganchos, ou 1 forte.
+const util = r => r.pega.length >= 2 || r.pega.some(k => forca('c', k) === 'forte');
+
+// Palavras soltas. `cand`: entradas do índice de frase/ ({ w, ... }) já filtradas pela página.
+function sugerirPalavras(V, cand, lim = 200) {
+    const out = [];
+    for (const e of cand) {
+        if (mesmaRaiz(V, e.w)) continue;
+        const r = notaTrecho(V, e.w);
+        if (util(r)) out.push({ e, txt: e.w, ...r });
+    }
+    return out.sort((a, b) => b.nota - a.nota).slice(0, lim);
+}
+
+// Versos que rimam com a última linha (vogais, pelo motor de frase/) e pegam ganchos.
+// F = o objeto Frase; I = índice dele; ok(e) = filtro da página (nível, classe, sentido).
+function alvoRima(F, V) {
+    const txt = V.ultima.txt.replace(/[^\p{L}\s-]/gu, ' ').replace(/\s+/g, ' ').trim();
+    const A = F.alvo(txt);
+    return A ? { A, P: F.partes(A, A.antesPadrao) } : null;
+}
+function sugerirFins(F, I, V, alvo, ok, lim = 120) {
+    const out = [];
+    for (const f of F.finais(I, alvo.P, { raras: true })) {
+        if (F.faixa(f.s) > 1 || !ok(f.e) || mesmaRaiz(V, f.e.w)) continue;
+        const r = notaTrecho(V, f.e.w);
+        out.push({ ...f, txt: f.e.w, ...r, rima: F.faixa(f.s) });
+    }
+    // rima igual antes de rima próxima; dentro de cada uma, pela nota dos ganchos
+    return out.sort((a, b) => a.rima - b.rima || b.nota - a.nota).slice(0, lim);
+}
+function sugerirEmbalos(F, I, V, alvo, fim, ok, lim = 120) {
+    const r = F.embalos(I, alvo.P, fim, { raras: true });
+    if (!r.resto || !r.resto.s) return { completo: true, lista: [] };
+    const out = [], vistos = new Set();
+    for (const x of r.lista) {
+        if (F.faixa(x.s) > 1 || !ok(x.e) || vistos.has(x.txt) || mesmaRaiz(V, x.e.w)) continue;
+        vistos.add(x.txt);
+        const n = notaTrecho(V, x.txt + ' ' + fim.txt);
+        out.push({ ...x, ...n });
+    }
+    return { completo: false, lista: out.sort((a, b) => b.nota - a.nota).slice(0, lim) };
+}
+
 const Gancho = { analisar, lerLinha, lerPalavra, partesGraf, rotulo, forca, surpresa, FREQ, PEQUENAS, PESO, JANELA, OLHAR,
+    vivos, notaTrecho, mesmaRaiz, raiz, util, sugerirPalavras, alvoRima, sugerirFins, sugerirEmbalos,
     get ECO_BITS() { return ECO_BITS; }, get BONUS_SIL() { return BONUS_SIL; },
     _calibrar(o) { if (o.bits != null) ECO_BITS = o.bits; if (o.bonus != null) BONUS_SIL = o.bonus; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = Gancho;
