@@ -11,8 +11,9 @@ Built 2026-12-12 from the user's description of how flow works in rap:
 > bring those sounds back somehow, while opening new ones that are brought back later. Always in a
 > spiral. The loop can close within a block or across the whole song.
 
-Phase 1 (this) is the **ledger**: it reads and shows. Phase 2 (suggestions) and Phase 3 (links to
-`frase/` and `exp/`) are not built yet — see §6.
+Phase 1 is the **ledger**: it reads and shows. Phase 2 (2026-12-15) adds **suggestions**: words and
+whole lines that catch the live hooks — vowels from the rhyme, consonants from the hooks (§2b).
+Phase 3 (links to `frase/` and `exp/`) is not built yet — see §6.
 
 ---
 
@@ -26,6 +27,7 @@ Phase 1 (this) is the **ledger**: it reads and shows. Phase 2 (suggestions) and 
 | **Ex. amarrado / Ex. solto** | Two example verses (written for this page, not anyone's lyrics) to compare a tight weave with a loose one. |
 | Summary | For the last block: hooks caught out of opened, **strong** hooks caught, strong echoes. |
 | Chips | Every sound in the text, consonants rarest first, then vowels. Green = caught (×n), dashed orange = in the air (how many lines ago), grey struck = dropped. **Tap a chip to follow its thread** through the verse. |
+| **💡 Sugestões** | Opens the suggestions (loads the dictionary the first time, ~2 s). **Palavras**: words that catch the live hooks, tap to insert at the cursor. **Verso**: ① endings that rhyme with the last line, ② run-ups for the chosen ending, the assembled line and **↵ Inserir linha**; 🎲 draws 6 lines among those that catch the most. Filters Classe / Sentido and *raras*, as in `frase/`. Each item shows in green what it catches (★ = rare) and in grey (+) what it opens. |
 | Reading | Each line coloured; under it: `pega …` (sounds it catches), `abre …` (sounds it opens) and, when there is one, **eco ↔ n** — tap it to see which stretch of line *n* this line echoes. |
 
 Colours in the reading:
@@ -72,6 +74,33 @@ with `som/engine.js` (`Som.transcrever`), so it adds no new copy of the phonetic
    comes back. Shown only at **≥ 26** and with ≥ 2 shared consonants and ≥ 3 shared sounds.
 5. **Chips.** State of each sound at the end of the text: `noar` (in memory, never caught; with age),
    `pego`, or `caiu`.
+
+### 2b. Suggestions (Phase 2)
+
+Built from a simulation the user approved (2026-12-13). Functions in `motor.js`, testable in Node:
+
+- `vivos(R)` — the **live hooks**: consonants of the last `memoria` lines of the current block (whole
+  text in Música), outside small words; **urgent** = those still in the air (never caught, about to
+  drop); plus rough roots of every word of 4+ letters in the text.
+- `notaTrecho(V, txt)` — score of a word or line: Σ surprise of the live consonants it catches
+  (×1.5 if urgent) − Σ surprise of the new consonants it opens − 4 per syllable beyond 3. Vowels are
+  left out of the score: with 5 vowels every word catches some.
+- `sugerirPalavras(V, cand)` — single words, kept only if they catch 2+ hooks or 1 strong one.
+- `alvoRima(Frase, V)`, `sugerirFins`, `sugerirEmbalos` — lines that **rhyme by vowels** with the last
+  line, through `frase/motor.js` (`finais`, `embalos`, default run-up), keeping rhyme bands *igual*
+  and *perto*, then ordered by the hook score. Endings: *igual* first, then by score; run-ups: by the
+  score of run-up + ending together.
+- Exclusions: same rough root as any word already in the text (`trabalhar` doesn't suggest
+  `trabalhador`), plurals whose singular exists, hyphenated words, unknown words (no class or meaning);
+  common list only unless *raras*.
+
+The page loads `vogais.js` and `frase/motor.js` (no copies) and builds the same index as `frase/`
+(`criarIndiceAos`), only when suggestions are opened. Each list takes 30–550 ms after loading.
+
+Examples (Node, 2026-12-15): after *Fala, mano, a fama não falha* → words *filho, folha, felina,
+fórmula*; endings *malha* (LH★), *lama*, *calha*; lines *inflação malha*, *filão malha*. After
+*…ninguém me atrapalha* → endings *tamanha*, *ganha* (catch the NH★ in the air). After *Hoje acordei
+cedo e fui trabalhar* → *festejar*, *brincalhão*; endings *batalhar*, *trajar* (catch J★ and LH★).
 
 ---
 
@@ -123,6 +152,10 @@ it is a mirror, not a judge.
 | Echo = best 4-syllable stretch vs previous 2 lines | whole lines / any distance | Calibration: window 4, look-back 2 separated best; longer windows add chance. |
 | Threshold 26 | show every echo | p95 of fake lines is 26.6: below that, chance makes the same echoes. |
 | New page | a 4th mode of `frase/` | Here you write many lines; there you search for one. |
+| Suggestions on this page | in `frase/` | Only this page knows which hooks are live. The dictionary loads only when they are opened, so writing stays light. |
+| Rhyme by vowels, hooks by consonants | hooks for both | Vowels are always caught (5 of them); the rhyme is what makes vowels matter. |
+| −4 per syllable beyond 3 | no length cost | Long news words (*justificadores*, *profissionalismo*) topped the lists just by holding many consonants. |
+| Exclude same root | allow | Suggesting *trabalhador* for a verse ending in *trabalhar* is repetition, not a new hook. |
 | Summary for the last block | whole text | You are writing the last block; earlier blocks show their own summary inline. |
 
 ---
@@ -143,8 +176,9 @@ it is a mirror, not a judge.
 
 ## 6. Next phases (planned, not built)
 
-- **Phase 2 — suggestions.** Words that catch the most open hooks, oldest and strongest first; filter
-  "opens at most 1 new"; tap to insert at the cursor. Same dictionary and tiers as `frase/`.
+- ~~Phase 2 — suggestions~~ built 2026-12-15 (§2b). Possible next steps: an "opens at most 1 new"
+  filter; the run-up stepper of `frase/`; suggestions for a line in the middle of the text (today they
+  always follow the last line); vowel hooks for the free-order modes of `frase/`.
 - **Phase 3 — links.** Send a line from `frase/` to the pad; words link to their rhymes in `exp/`.
 - Ideas: a per-line "chance level" so the echo strength reads as "x times above chance"; a regional
   pronunciation switch; reading rhythm from syllable counts per line.
@@ -163,11 +197,28 @@ console.log(r.blocos[0]);"
 node gancho/calibrar.js        # frequencies + real-vs-fake numbers (~7 s)
 ```
 
-Regression checks (2026-12-12):
+Suggestions in Node — see §2b for the expected examples; the same index as `frase/` (this short filter keeps plurals, which the page drops):
+
+```bash
+node -e "
+const fs = require('fs'), F = require('./frase/motor.js'), G = require('./gancho/motor.js');
+const L = f => fs.readFileSync(f, 'utf8').split(/\r?\n/).map(s => s.trim()).filter(w => w.length > 1 && /^[a-zà-öø-ÿ]+(-[a-zà-öø-ÿ]+)*$/.test(w));
+const conh = new Set(); for (const f of ['classes-comum.txt', 'classes-completo.txt', 'sentidos.txt'])
+  for (const l of fs.readFileSync('dic/' + f, 'utf8').split('\n')) (l.split('\t')[1] || '').split(' ').forEach(w => w && conh.add(w));
+const I = F.criarIndice(L('dic/palavras.txt'), L('dic/k-palavras.txt'), conh);
+const ok = e => e.nivel === 1 && conh.has(e.w) && !e.w.includes('-');
+const V = G.vivos(G.analisar('Fala, mano, a fama não falha'));
+console.log(G.sugerirPalavras(V, I.lista.filter(e => e.t >= 0 && ok(e))).slice(0, 10).map(x => x.txt).join(' '));
+const al = G.alvoRima(F, V); console.log(G.sugerirFins(F, I, V, al, ok).slice(0, 10).map(x => x.txt).join(' '));"
+```
+
+Regression checks (2026-12-12; suggestions 2026-12-15):
 - `Ex. amarrado`: 10 of 16 hooks, strong 2 of 3, echoes on lines 2, 3, 4 (28.4 · 26.5 · 27.4).
 - `Ex. solto`: 12 of 19, strong 0 of 4, no echo.
 - *Fala, mano* opens f a l m n o; *na fama não falha* then catches f a m n o and opens lh.
 - Browser at 390 px: no horizontal scroll, no console errors.
+- Suggestions (browser): dictionary ~2 s; inserting a word goes to the cursor; inserting a line
+  appends it and the rhyme then follows the new last line; 🎲 gives 6 lines; Sentido filter works.
 
 Open question for the user: paste two or three verses you consider tight and one you find loose —
 if the page disagrees with your ear, that's the next calibration.

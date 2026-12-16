@@ -16,7 +16,7 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 | `phonetic-engine.js` | IPA consonant distance table (Chomsky & Halle features). Dual-mode: `window.PhoneticEngine` in the browser, `module.exports` in Node. Loaded by `exp/index.html` and `som/` (page + worker) via `../phonetic-engine.js` — the Node CLIs do *not* require it |
 | `vogais.js` | **Shared vowel skeleton and distances** (2026-12-06): `calcEsqVogal`, `vogSub` (vowel substitution cost), `distEsq`, `simEsq`. Moved out of `exp/index.html` (VOG mode) so `frase/` uses the same code. Dual-mode: `window.Vogais` / `module.exports`. Loaded by `exp/index.html` (which keeps thin `distEsq`/`simEsq` wrappers defaulting to its consonant cost `_esqSub`) and by `frase/`. One copy — don't paste it back into a page |
 | `frase/` | **Phrase search by vowels** (2026-12-06): `caminho certo` → amigo verbo, palito reto, pai no templo. `motor.js` (dual-mode `Frase`, testable in Node) + `index.html`. Three modes since 2026-12-12 (Na ordem / Embalo livre / Paleta). **`frase/README.md` is the full record** — usage, algorithms, decisions, caveats, how to resume. See *Phrase search* |
-| `gancho/` | **Hook ledger for flow** (2026-12-12): write a verse, see which sounds *catch* an earlier hook (green) and which *open* one (orange), chips per sound (caught / in the air / dropped), strong echoes between lines. `motor.js` (dual-mode `Gancho`, testable in Node, reads by sound with `som/engine.js`), `index.html`, `calibrar.js` (real-vs-fake calibration on the lyrics corpus). **`gancho/README.md` is the full record.** See *Hook ledger* |
+| `gancho/` | **Hook ledger for flow** (2026-12-12): write a verse, see which sounds *catch* an earlier hook (green) and which *open* one (orange), chips per sound (caught / in the air / dropped), strong echoes between lines. `motor.js` (dual-mode `Gancho`, testable in Node, reads by sound with `som/engine.js`), `index.html`, `calibrar.js` (real-vs-fake calibration on the lyrics corpus). 💡 suggestions (2026-12-15) reuse `frase/motor.js`. **`gancho/README.md` is the full record.** See *Hook ledger* |
 | `build-corpus.js` | CLI: `upload/letras_final.json` → `dic/corpus-schemes.json` |
 | `rhyme-extract.js` | CLI: extract rhyme schemes from individual songs, with `--genre/--artist/--song/--index` flags |
 | `build-classes.js` | CLI: `node build-classes.js <PortiLexicon-UD clone>` → `dic/classes-comum.txt` + `dic/classes-completo.txt`. Re-run after changing either word list |
@@ -154,7 +154,11 @@ amigo verbo, assim modesto, já sim concreto, pai no templo, vai correndo), whic
 The user's model of flow: every sound you use **opens a hook**; later lines **catch it back**, in any
 order and with any vowel beside it, while opening new ones — in a spiral (*Fala, mano* opens F L M N +
 a a a o; *na fama não falha* catches F M N and opens LH). Phase 1 = the ledger (read and show);
-Phase 2 (word suggestions) and Phase 3 (links with `frase/`, `exp/`) are planned, not built.
+Phase 2 (2026-12-15) = **suggestions** (💡): words and lines that catch the live hooks — vowels
+from the rhyme with the last line (`frase/motor.js` `finais`/`embalos`), consonants from the hooks
+(`vivos`, `notaTrecho`: rare and in-the-air hooks first, −4 per syllable beyond 3, same root excluded).
+The page then loads `vogais.js` + `frase/motor.js` and builds `frase/`'s index only when 💡 is opened.
+Phase 3 (links with `frase/`, `exp/`) is planned, not built.
 
 - Reads by **sound** through `som/engine.js` — no new engine copy. Families: dʒ=d, tʃ=t, ʁ=ɾ=r,
   nasal = oral, é = ê; weak final o/e named o/e but also catch u/i. Small words (`PEQUENAS`) ignored.
