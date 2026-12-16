@@ -20,20 +20,23 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 | `build-corpus.js` | CLI: `upload/letras_final.json` → `dic/corpus-schemes.json` |
 | `rhyme-extract.js` | CLI: extract rhyme schemes from individual songs, with `--genre/--artist/--song/--index` flags |
 | `build-classes.js` | CLI: `node build-classes.js <PortiLexicon-UD clone>` → `dic/classes-comum.txt` + `dic/classes-completo.txt`. Re-run after changing either word list |
-| `dic/classes-comum.txt`, `dic/classes-completo.txt` | Word classes from PortiLexicon-UD (MIT, `dic/PORTILEXICON-LICENSE`): one line per class combination, `<codes>\t<word> <word> …`, codes `s a v d o`. `-comum` = default base (27,721 of 31,074 words); `-completo` = rest of `palavras.txt` (55,168 of 133,072), loaded only with `?dic=completo` |
+| `dic/classes-comum.txt`, `dic/classes-completo.txt` | Word classes from PortiLexicon-UD (MIT, `dic/PORTILEXICON-LICENSE`): one line per class combination, `<codes>\t<word> <word> …`, codes `s a v d o`. `-comum` = default base, `k-palavras` + `acrescimos.txt` (39,878 of 45,501 words); `-completo` = rest of `palavras.txt` (43,011 of 118,645), loaded only with `?dic=completo` |
 | `build-sentidos.js` | CLI: `node build-sentidos.js` → `dic/sentidos.txt` from `dic/substantivos-sentidos.csv`. Re-run after editing the CSV |
-| `dic/substantivos-sentidos.csv` | **The user's own semantic classification** of the nouns (`Palavra, Seção, Categoria, Observação`; 13,562 rows). Source of truth for the meaning filter — edit this, not `sentidos.txt`. Section 5 ("Ruídos": 1,718 adjectives/participles, 251 verbs/pronouns, 78 typos) is ignored by the build. 553 rows (2026-11-23) were classified by Claude, following the user's own choices for similar words, and say `sugestão Claude` in *Observação* — nouns the user's first pass had skipped. Add new rows by inserting lines, never by rewriting the file, so the user's own lines stay byte-identical |
-| `dic/sentidos.txt` | Generated: one line per category, `<code>\t<word> <word> …` (codes `pes lug obj ser aca con doe tem fic ins rel`); 11,406 words, 109 KB |
+| `dic/substantivos-sentidos.csv` | **The user's own semantic classification** of the nouns (`Palavra, Seção, Categoria, Observação`; 24,710 rows: 13,562 of the user's + 11,148 `sugestão Gemini`). Source of truth for the meaning filter — edit this, not `sentidos.txt`. Section 5 ("Ruídos": 1,718 adjectives/participles, 251 verbs/pronouns, 78 typos) is ignored by the build. 553 rows (2026-11-23) were classified by Claude, following the user's own choices for similar words, and say `sugestão Claude` in *Observação* — nouns the user's first pass had skipped. 11,148 rows (2026-12-16) say `sugestão Gemini`: the nouns among the words added to the base (`dic/acrescimos.txt`), one row per category Gemini gave, inserted in alphabetical position (accent-folded, hyphen ignored — the file's own order); the 10 words the user had already classified kept the user's rows. Add new rows by inserting lines, never by rewriting the file, so the user's own lines stay byte-identical |
+| `dic/sentidos.txt` | Generated: one line per category, `<code>\t<word> <word> …` (codes `pes lug obj ser aca con doe tem fic ins rel`); 21,035 words, 207 KB |
 | `dic/palavras.txt` | Full dictionary: 145,744 Portuguese words, one per line (1.5 MB). **Not the app's default base any more** — `exp/` uses it only with `?dic=completo`; `som/` still uses it |
 | `dic/corpus-schemes.json` | 474 songs × deduplicated stanzas in compact `{a,t,g,s[]}` format (139 KB) |
 | `upload/letras_final.json` | 478 song lyrics with full text (`{artista, titulo, letra, genero, fonte}`) — lazy-loaded in-browser on first card click |
 | `som/` | **Som** — mobile-first "navegue semelhanças": one engine, four zoom levels (palavra `degustar`, fim `-bula` / início `ge-`, sílaba `ge`, som `t`). `engine.js` (G2P + weighted distances, dual-mode, testable in Node), `worker.js` (indexes `dic/palavras.txt` off the UI thread), `index.html` (UI). Loads `../phonetic-engine.js` |
-| `substantivos/index.html` | **Read-only browser of `dic/substantivos-sentidos.csv`** (2026-11-28): sections → categories with counts, each category's words by initial letter, search by início/contém/fim (accent- and cedilla-insensitive), filters *Sugestões Claude* (rows whose Observação says so), *Em 2+ categorias* and **Número de sílabas** (= ≤ ≥ and − value +, like `exp/`; 2026-11-28), word sheet with the syllable split, every category + note and a link to `../exp/index.html#molde=`. Syllables come from **`../som/engine.js`** loaded as a script (`window.Som.silabificar`, hyphenated words counted part by part) — it reuses that copy of the engine instead of adding a sixth, so an engine fix in `som/engine.js` reaches this page too; if the script fails, the syllable row hides and the rest works. The page's own script is wrapped in `{ }` so engine.js's globals can't clash with it. Reads the CSV itself — no build step, so it always shows the current classification. Hash = the open category, plain (`#pessoas`, `#doencas`), so links can be sent and back works. Also runs standalone (published as a claude.ai page with the CSV, and now `engine.js`, beside it): it tries `./substantivos-sentidos.csv` first, then `../dic/`, and "Buscar rimas" points to the GitHub Pages app when it is not inside the repo. Follows the viewer's `data-theme` as well as the system theme. Self-contained, same colours as `exp/` |
+| `substantivos/index.html` | **Read-only browser of `dic/substantivos-sentidos.csv`** (2026-11-28): sections → categories with counts, each category's words by initial letter, search by início/contém/fim (accent- and cedilla-insensitive), filters *Sugestões Claude* and *Sugestões Gemini* (rows whose Observação says so), *Em 2+ categorias* and **Número de sílabas** (= ≤ ≥ and − value +, like `exp/`; 2026-11-28), word sheet with the syllable split, every category + note and a link to `../exp/index.html#molde=`. Syllables come from **`../som/engine.js`** loaded as a script (`window.Som.silabificar`, hyphenated words counted part by part) — it reuses that copy of the engine instead of adding a sixth, so an engine fix in `som/engine.js` reaches this page too; if the script fails, the syllable row hides and the rest works. The page's own script is wrapped in `{ }` so engine.js's globals can't clash with it. Reads the CSV itself — no build step, so it always shows the current classification. Hash = the open category, plain (`#pessoas`, `#doencas`), so links can be sent and back works. Also runs standalone (published as a claude.ai page with the CSV, and now `engine.js`, beside it): it tries `./substantivos-sentidos.csv` first, then `../dic/`, and "Buscar rimas" points to the GitHub Pages app when it is not inside the repo. Follows the viewer's `data-theme` as well as the system theme. Self-contained, same colours as `exp/` |
 | `song-analysis.html` | Standalone page "Eco Sonoro" — phonetic analysis of a full lyric. **Carries its own inlined copy of the phonetic engine** |
 | `exp/v02.html` | Older standalone prototype ("Vocalis"), own inlined engine — historical, not wired to anything |
 | `exp/index.backup.html` | Pre-refactor snapshot of `exp/index.html` — historical |
 | `backup/` | Timestamped snapshots of `exp/` taken before risky engine changes |
-| `dic/k-palavras.txt` | Common-word list (~52k lines: inflected forms, but also punctuation, names, acronyms). **The app's default dictionary** (`DIC_BASE = 'comum'`): `_listaBaseComum` keeps only lowercase, letters-only entries of 2+ chars, minus clipping debris → **31,074 words**. Also `PALAVRAS_COMUNS`. See *Dictionary base* |
+| `dic/k-palavras.txt` | Common-word list (~52k lines: inflected forms, but also punctuation, names, acronyms). **The app's default dictionary** (`DIC_BASE = 'comum'`): `_listaBaseComum` keeps only lowercase, letters-only entries of 2+ chars, minus clipping debris → **31,074 words**, plus `dic/acrescimos.txt` → **45,501**. Also `PALAVRAS_COMUNS`. See *Dictionary base* |
+| `dic/acrescimos.txt` | **Words added to the default base** (2026-12-16): 14,427 words of `palavras.txt` that weren't in it, triaged by usage (subtitle frequencies, `wordfreq`, the lyrics corpus — piles *ouro*/*prata*) and classified by Gemini with the project's codes; `err` and `?` left out. One word per line, `#` lines ignored. Loaded by `exp/` in the default base and by `build-classes.js`. See *Dictionary base* |
+| `dic/so-no-completo.txt` | The 133,072 words of `palavras.txt` missing from the default base before the additions — the triage's starting point |
+| `dic/triagem/gemini.tsv`, `dic/triagem/fora.tsv` | Record of the triage: Gemini's code(s) for every word classified so far (`palavra\tcódigo[ código]`, alphabetical, the codes in the header), and the 60 words left out (`err` = typo/fragment, `?` = unknown). The frequency ranking itself stays out of the repo (CC BY-SA sources) |
 | `dic/lexico.txt`, `letras/001.txt`, `upload/001` | **Not used by anything.** `lexico.txt` is a byte-identical copy of `palavras.txt`; the other two are 1-byte placeholder files |
 
 ---
@@ -265,6 +268,18 @@ words stay (`beija-flor`, `e-mail`, `levou-o`). `build-classes.js` applies the s
 Result: 31,074 words, ~18.5k of them inflected forms missing from `palavras.txt`
 (`vamos`, `alunos`, `espero`). Load ~1.1 s / ~50 MB heap vs ~2.6 s / ~160 MB.
 
+**Additions** (2026-12-16): `dic/acrescimos.txt` (14,427 words) is appended to `k-palavras`
+in the default base → **45,501 words** (`careta`, `caneca`, `corneta`, `jabuticaba` now in).
+They come from `dic/so-no-completo.txt`, triaged by usage into piles (*ouro*: 6,025, *prata*:
+11,282, *bronze*, *dicionário*, *lixo*) and classified by Gemini one line per word with the
+project's codes (11 sentidos + `adj`, `vrb`, `err`, `?`); every output was checked by script
+against its list (coverage, order, no invented words). In so far: *ouro* and *prata* files 1–3
+(of 4); *bronze* not started. `err`/`?` stay out (`dic/triagem/fora.tsv`). The additions count as
+`comum` in `PALAVRAS_COMUNS`, like the rest of the base. Known noise that got in: fragments
+Gemini gave a meaning to anyway (`aire`, `lipa`, `iru`), European spellings (`optimista`,
+`baptismo`), raw English (`cute`, `fuel`). To add more: append to `acrescimos.txt`, then
+`node build-classes.js <PortiLexicon clone>`, insert the noun rows into the CSV and `node build-sentidos.js`.
+
 - Switch back for one visit: `exp/index.html?dic=completo`; for good: change `DIC_BASE`.
 - It is a news-text vocabulary: some typos (`desenvovimento`), Spanish/English words
   (`del`, `cheated`) and brands come along.
@@ -292,7 +307,7 @@ Real classes come from **PortiLexicon-UD** (USP/C4AI, MIT), preprocessed by
 - Build-time adjustments: ADV readings tagged `Abbr=Yes` (an adjective standing
   for an `-mente` adverb, `abananada`) are dropped when the word has another
   class; contractions (`do`, `pelo`, `num`…), which UD splits, get `o`.
-- Coverage: 89.2% of the default base; 41.5% of the rest of `palavras.txt`.
+- Coverage: 87.6% of the default base (89.2% before the additions); 36.3% of the rest of `palavras.txt`.
   The old guess classified only 25% of the default base, with errors such as
   `mulher`/`lugar` → verb, `história` → adj, `semente` → adv.
 - Only words of the two lists are in the files: an anchor typed from outside them
@@ -340,24 +355,25 @@ the same order; each section is a self-contained `<div class="sb-section">` /
 
 Filter section **Sentido (substantivos)**, in the sidebar and the phone sheet, second from
 the top — right after *Classe gramatical* (see *Filter order*). Data: the user's classification in `dic/substantivos-sentidos.csv`,
-compiled by `build-sentidos.js` into `dic/sentidos.txt`, loaded into `SENTIDOS_LEX`.
+compiled by `build-sentidos.js` into `dic/sentidos.txt`, loaded into `SENTIDOS_LEX`. Since 2026-12-16
+it also holds Gemini's suggestions for the added words (see the CSV in the file map).
 
 - 11 categories in 3 rows (`SENTIDOS`): **Concretos** (Pessoas, Lugares, Objetos e
   substâncias, Corpo e seres vivos), **Abstratos** (Ações e eventos, Conceitos e
   qualidades, Doenças, Tempo/ciências/artes), **Outros** (Ficcionais, Instituições,
   Relações e normas). The CSV's sections 3 and 4 share the "Outros" row.
-- Every profile has `sentidos` (array of codes; empty for non-nouns). 128 words are
-  in more than one category (`igreja`: lugar + instituição; `casa`: lugar + objeto).
+- Every profile has `sentidos` (array of codes; empty for non-nouns). 1,643 words are
+  in more than one category (128 before the Gemini rows) (`igreja`: lugar + instituição; `casa`: lugar + objeto).
 - **Multi-select, OR**: `FILTRO_SENTIDOS` (Set). A group chip toggles all of its
   categories; "Qualquer" clears.
 - Applied **at the end of `processarBusca`, after scoring**, so `CONTAGEM_SENTIDOS`
   can give every chip the number of *current results* in it (groups count each
   word once). Ranking is unchanged — the filter only removes.
 - Counts as an active filter (`temCriterio`, FAB badge): with no anchor word, picking
-  only "Doenças" lists all 130 disease nouns.
+  only "Doenças" lists all 384 disease nouns (130 before the additions).
 - Not stored in the URL hash (like the other typed/multi-select filters).
 - If `sentidos.txt` fails to load, chips show 0 and the app works normally.
-- Coverage: 11,395 of the 31,074 default-base words; nothing for `?dic=completo`
+- Coverage: 21,034 of the 45,501 default-base words; nothing for `?dic=completo`
   words outside it.
 
 ---

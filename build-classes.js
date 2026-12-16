@@ -7,7 +7,7 @@
  *
  * Saídas (só palavras que o PortiLexicon-UD conhece; as demais ficam com a
  * classe adivinhada pela terminação, calcClasse, no app):
- *   dic/classes-comum.txt     palavras da base padrão (k-palavras.txt limpo)
+ *   dic/classes-comum.txt     palavras da base padrão (k-palavras.txt limpo + dic/acrescimos.txt)
  *   dic/classes-completo.txt  palavras de palavras.txt que NÃO estão na base padrão
  *                              (carregado só com exp/index.html?dic=completo)
  *
@@ -72,7 +72,10 @@ const ENTRADA_OK = /^[a-zà-öø-ÿ'\-]+$/;
 const LIXO_BASE = /^['-]|['-]$|--|^[a-zà-öø-ÿ]-(?:[oa]s?|l[oa]s?|n[oa]s?|vos|me|te|se|lhes?)$/;
 function baseComum() {
     const vistas = new Set(), lista = [];
-    for (const bruto of fs.readFileSync('dic/k-palavras.txt', 'utf8').split(/\r?\n/)) {
+    // k-palavras.txt + os acréscimos triados (dic/acrescimos.txt), como no app
+    const texto = fs.readFileSync('dic/k-palavras.txt', 'utf8') + '\n' +
+        (fs.existsSync('dic/acrescimos.txt') ? fs.readFileSync('dic/acrescimos.txt', 'utf8') : '');
+    for (const bruto of texto.split(/\r?\n/)) {
         const w = bruto.trim();
         if (w.length < 2 || w !== w.toLowerCase() || !ENTRADA_OK.test(w)
             || !/[a-zà-öø-ÿ]/.test(w) || LIXO_BASE.test(w) || vistas.has(w)) continue;
@@ -103,5 +106,5 @@ function escreve(arquivo, lista, rotulo) {
     console.log(`${arquivo}: ${n} de ${lista.length} palavras (${(100 * n / lista.length).toFixed(1)}%), ` +
                 `${grupos.size} combinações, ${Math.round(fs.statSync(arquivo).size / 1024)} KB`);
 }
-escreve('dic/classes-comum.txt', comum, 'Base padrão (k-palavras.txt)');
+escreve('dic/classes-comum.txt', comum, 'Base padrão (k-palavras.txt + acrescimos.txt)');
 escreve('dic/classes-completo.txt', completo, 'palavras.txt fora da base padrão');

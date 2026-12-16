@@ -177,6 +177,7 @@ mark { background:var(--mark); color:inherit; border-radius:2px; }
         <button data-modo="ini">Início</button><button data-modo="tem" class="sel">Contém</button><button data-modo="fim">Fim</button>
       </div>
       <button class="chip" id="f-claude">Sugestões Claude <span class="n"></span></button>
+      <button class="chip" id="f-gemini">Sugestões Gemini <span class="n"></span></button>
       <button class="chip" id="f-multi">Em 2+ categorias <span class="n"></span></button>
     </div>
     <div class="linha-sil" id="linha-sil" hidden>
@@ -287,7 +288,7 @@ function carregar(texto) {
       C = { nome: catNome, slug: sl, secao: S, linhas: [] };
       S.mapa.set(catNome, C); S.cats.push(C); CATS.set(sl, C);
     }
-    const L = { w, f: dobrar(w), cat: C, obs, claude: /sugest[aã]o claude/i.test(obs), ...silabasDe(w) };
+    const L = { w, f: dobrar(w), cat: C, obs, claude: /sugest[aã]o claude/i.test(obs), gemini: /sugest[aã]o gemini/i.test(obs), ...silabasDe(w) };
     C.linhas.push(L);
     const k = w.toLowerCase();
     if (!PORPALAVRA.has(k)) PORPALAVRA.set(k, []);
@@ -302,7 +303,7 @@ const cor = S => `var(--c${Math.min(5, Math.max(1, S.num))})`;
 const ehRuido = S => S.num >= 5;
 
 /* ── Estado ── */
-const est = { q: '', modo: 'tem', claude: false, multi: false, p: '',   // p = palavra da ficha aberta
+const est = { q: '', modo: 'tem', claude: false, gemini: false, multi: false, p: '',   // p = palavra da ficha aberta
               silN: 0, silModo: 'eq' };                                     // silN 0 = qualquer
 function rota() { return { c: location.hash.slice(1), p: est.p }; }
 function ir(c, p) {
@@ -318,6 +319,7 @@ function voltar() {                                     // fecha a ficha; senão
 
 function passa(L) {
   if (est.claude && !L.claude) return false;
+  if (est.gemini && !L.gemini) return false;
   if (est.multi && !ehMulti(L)) return false;
   if (est.silN && L.ns != null) {
     if (est.silModo === 'eq'  && L.ns !== est.silN) return false;
@@ -355,7 +357,7 @@ function telaInicio() {
     if (ls.some(L => !ehRuido(L.cat.secao))) unicas.add(k);
     if (ls.length > 1) multi++;
   }
-  const filtrando = est.claude || est.multi || est.silN > 0;
+  const filtrando = est.claude || est.gemini || est.multi || est.silN > 0;
   let h = `<p class="resumo">${fmt(TOTAL_LINHAS)} linhas na sua classificação · ${fmt(unicas.size)} palavras com sentido
     (seções 1–4) · ${fmt(multi)} em mais de uma categoria.${filtrando ? ' <b>Filtro ativo:</b> contagens só das palavras que passam.' : ''}</p>`;
   for (const S of SECOES) {
@@ -440,6 +442,7 @@ function render() {
   // contagens dos chips de filtro, no escopo atual (categoria aberta ou tudo)
   const escopo = C ? C.linhas : [...CATS.values()].flatMap(x => x.linhas);
   $('f-claude').querySelector('.n').textContent = fmt(escopo.filter(L => L.claude).length);
+  $('f-gemini').querySelector('.n').textContent = fmt(escopo.filter(L => L.gemini).length);
   $('f-multi').querySelector('.n').textContent = fmt(new Set(escopo.filter(ehMulti).map(L => L.w.toLowerCase())).size);
   $('main').innerHTML = C ? telaCategoria(C) : telaInicio();
   if (tela !== ultimaTela) { window.scrollTo(0, 0); ultimaTela = tela; }
@@ -479,7 +482,7 @@ document.querySelectorAll('[data-silmodo]').forEach(b => b.addEventListener('cli
   document.querySelectorAll('[data-silmodo]').forEach(x => x.classList.toggle('sel', x === b));
   mostrarSil(); render();
 }));
-for (const [id, k] of [['f-claude', 'claude'], ['f-multi', 'multi']])
+for (const [id, k] of [['f-claude', 'claude'], ['f-gemini', 'gemini'], ['f-multi', 'multi']])
   $(id).addEventListener('click', () => { est[k] = !est[k]; $(id).classList.toggle('sel', est[k]); render(); });
 
 document.body.addEventListener('click', async e => {

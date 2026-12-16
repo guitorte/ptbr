@@ -2590,7 +2590,9 @@ const CAMPOS_MOLDE = ['rimaPerfeita','vogaisRima','espinhaVocal','onsetTonico','
 /* Base do dicionário (provisório): por padrão, a lista de palavras comuns
    dic/k-palavras.txt, só as entradas em minúsculas e só com letras (~31 mil:
    saem pontuação, números e nomes próprios/siglas, que só aparecem com
-   maiúscula). O dicionário completo dic/palavras.txt (145.744) continua no
+   maiúscula), mais dic/acrescimos.txt (palavras do dicionário completo triadas
+   por uso e classificadas, 14.427; sem ele a base fica só com k-palavras).
+   O dicionário completo dic/palavras.txt (145.744) continua no
    repositório: abra a página com ?dic=completo, ou troque DIC_BASE abaixo. */
 const DIC_BASE = new URLSearchParams(location.search).get('dic') === 'completo' ? 'completo' : 'comum';
 /* Restos de recorte do texto de notícias: hífen/apóstrofo na ponta ou dobrado
@@ -2622,19 +2624,23 @@ async function indexarDicionario() {
             DIC_BASE === 'completo' ? pegaTexto('../dic/classes-completo.txt') : '',
         ]);
         const sentidos = pegaTexto('../dic/sentidos.txt');   // sem ele, o filtro de sentido fica vazio
+        const acrescimos = DIC_BASE === 'comum' ? pegaTexto('../dic/acrescimos.txt') : '';
         const resp = DIC_BASE === 'completo' ? await fetch('../dic/palavras.txt') : null;
         if (resp && !resp.ok) throw new Error(`HTTP ${resp.status}`);
         for (const texto of await classes) _carregarClasses(texto);
         _carregarSentidos(await sentidos);
         const textoComuns = await comuns;
         if (DIC_BASE === 'comum' && !textoComuns) throw new Error('k-palavras.txt indisponível');
-        PALAVRAS_COMUNS = new Set(textoComuns.split(/\r?\n/)
+        // Na base padrão, os acréscimos contam como comuns, como o resto da base
+        const textoAcrescimos = DIC_BASE === 'comum'
+            ? (await acrescimos).split(/\r?\n/).filter(l => !l.startsWith('#')).join('\n') : '';
+        PALAVRAS_COMUNS = new Set((textoComuns + '\n' + textoAcrescimos).split(/\r?\n/)
             .map(w => w.trim().toLowerCase()).filter(Boolean));
         const lista = DIC_BASE === 'completo'
             ? (await resp.text()).split(/\r?\n/)
                 .map(p => p.trim())
                 .filter(p => p.length > 1 && /[a-záàâãéêíóôõúü]/i.test(p))
-            : _listaBaseComum(textoComuns);
+            : _listaBaseComum(textoComuns + '\n' + textoAcrescimos);
         st.textContent = `Indexando ${lista.length.toLocaleString('pt-BR')} palavras…`;
         setTimeout(() => {
             dicionario = lista.map(p => perfilFonetico(p)).filter(Boolean);
