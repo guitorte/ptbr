@@ -454,9 +454,39 @@ function groupByTier(sym) {
 // 9. EXPORTS (for use in HTML via <script> or module)
 // ─────────────────────────────────────────────────────────────
 
+// ─────────────────────────────────────────────────────────────
+// RÉGUAS ALTERNATIVAS (2026-12-17) — em teste, só com ?regua= / exp2/
+// ─────────────────────────────────────────────────────────────
+// 'compositores': pesos estimados de 4.886 letras (MPB, pagode, trap, arrocha,
+//   sertanejo; cada gênero pesando igual), contando que consoantes os compositores
+//   trocam nas rimas imperfeitas contra o acaso (método de Kaplan & Woodmansee).
+//   Lugar quase de graça (p~t, k~t, m~n perto); nasalidade e vozeamento caros.
+//   Só mede consoantes DEPOIS da tônica: antes dela é extrapolação.
+// 'meio': média entre a original e a dos compositores.
+// O custo médio entre as consoantes do português é o mesmo nas três (0,281).
+// usarRegua troca FEATURE_WEIGHTS no lugar: chame antes de qualquer cálculo
+// (exp/ guarda custos em cache).
+const REGUAS = {
+  original: { ...FEATURE_WEIGHTS },
+  compositores: { voiced: 0.518, labial: 0, coronal: 0.02, dorsal: 0.087, glottal: 0.3,
+    anterior: 0.183, distributed: 0, sonorant: 0.354, continuant: 0.417, nasal: 0.816,
+    lateral: 0.035, trill: 0.3, tap: 0.253, approximant: 0.035, affricate: 0.3 },
+  meio: { voiced: 0.334, labial: 0.15, coronal: 0.11, dorsal: 0.194, glottal: 0.3,
+    anterior: 0.167, distributed: 0.075, sonorant: 0.377, continuant: 0.384, nasal: 0.533,
+    lateral: 0.143, trill: 0.3, tap: 0.252, approximant: 0.193, affricate: 0.3 },
+};
+function usarRegua(nome) {
+  const r = REGUAS[nome];
+  if (!r) return false;
+  for (const f of Object.keys(FEATURE_WEIGHTS)) FEATURE_WEIGHTS[f] = r[f];
+  return true;
+}
+
 const PhoneticEngine = {
   CONSONANTS,
   FEATURE_WEIGHTS,
+  REGUAS,
+  usarRegua,
   phoneticDistance,
   costLabel,
   buildFullMatrix,

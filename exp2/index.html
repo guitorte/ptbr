@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>exp2 · régua dos compositores</title>
+<script>
+// exp2 = o mesmo exp/, com a régua de consoantes dos compositores (em teste).
+// Não há cópia do app: esta página só abre ../exp/ com ?regua=. Para a régua
+// meio a meio: exp2/?regua=meio. O hash (#molde=…) é mantido.
+const q = new URLSearchParams(location.search);
+if (!q.has('regua')) q.set('regua', 'compositores');
+location.replace('../exp/index.html?' + q.toString() + location.hash);
+</script>
+</head>
+<body>
+<p>Abrindo o exp com a régua dos compositores… Se não abrir,
+<a href="../exp/index.html?regua=compositores">clique aqui</a>.</p>
+</body>
+</html>

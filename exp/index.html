@@ -1378,6 +1378,17 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
 <script src="../vogais.js"></script>
 <script>
 'use strict';
+// Régua de consoantes em teste (?regua=compositores | meio), aberta por exp2/.
+// Sem o parâmetro nada muda. Os pesos ficam em REGUAS, em phonetic-engine.js.
+const REGUA = new URLSearchParams(location.search).get('regua');
+if (REGUA && PhoneticEngine.usarRegua && PhoneticEngine.usarRegua(REGUA) && REGUA !== 'original') {
+  const tag = document.createElement('div');
+  tag.id = 'regua-tag';
+  tag.textContent = 'Régua de consoantes em teste: ' + (REGUA === 'meio' ? 'meio a meio' : REGUA);
+  tag.style.cssText = 'margin-top:6px;font-size:11px;font-weight:700;color:var(--lock-color);';
+  const seg = document.getElementById('modo-seg');
+  if (seg) seg.after(tag);
+}
 
 /* ── Ponte ortografia PT → IPA (single-char, para espinha consonantal) ── */
 const PT_IPA = {
@@ -3757,7 +3768,7 @@ function _updateHash() {
         if (negs.length)  parts.push('neg='   + negs.join(','));
     } else {
         let hasFilter = Object.values(FILTROS).some(v => v !== null);
-        if (!hasFilter) { history.replaceState(null,'',location.pathname); return; }
+        if (!hasFilter) { history.replaceState(null,'',location.pathname + location.search); return; }
         parts.push('c');
         for (let [k,v] of Object.entries(FILTROS)) {
             if (v !== null) parts.push(k + '=' + encodeURIComponent(v));

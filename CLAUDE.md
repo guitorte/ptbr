@@ -14,6 +14,7 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 |------|------|
 | `exp/index.html` | Entire app — phonetic engine, scoring, UI, corpus, lyrics panel (~4,160 lines, self-contained) |
 | `phonetic-engine.js` | IPA consonant distance table (Chomsky & Halle features). Dual-mode: `window.PhoneticEngine` in the browser, `module.exports` in Node. Loaded by `exp/index.html` and `som/` (page + worker) via `../phonetic-engine.js` — the Node CLIs do *not* require it |
+| `exp2/` | **Consonant ruler under test** (2026-12-17): `exp2/index.html` is only a redirect to `../exp/index.html?regua=compositores` (hash kept; `exp2/?regua=meio` for the half-way ruler). No copy of the app. See *Consonant ruler under test* |
 | `vogais.js` | **Shared vowel skeleton and distances** (2026-12-06): `calcEsqVogal`, `vogSub` (vowel substitution cost), `distEsq`, `simEsq`. Moved out of `exp/index.html` (VOG mode) so `frase/` uses the same code. Dual-mode: `window.Vogais` / `module.exports`. Loaded by `exp/index.html` (which keeps thin `distEsq`/`simEsq` wrappers defaulting to its consonant cost `_esqSub`) and by `frase/`. One copy — don't paste it back into a page |
 | `frase/` | **Phrase search by vowels** (2026-12-06): `caminho certo` → amigo verbo, palito reto, pai no templo. `motor.js` (dual-mode `Frase`, testable in Node) + `index.html`. Three modes since 2026-12-12 (Na ordem / Embalo livre / Paleta). **`frase/README.md` is the full record** — usage, algorithms, decisions, caveats, how to resume. See *Phrase search* |
 | `gancho/` | **Hook ledger for flow** (2026-12-12): write a verse, see which sounds *catch* an earlier hook (green) and which *open* one (orange), chips per sound (caught / in the air / dropped), strong echoes between lines. `motor.js` (dual-mode `Gancho`, testable in Node, reads by sound with `som/engine.js`), `index.html`, `calibrar.js` (real-vs-fake calibration on the lyrics corpus). 💡 suggestions (2026-12-15) reuse `frase/motor.js`. **`gancho/README.md` is the full record.** See *Hook ledger* |
@@ -177,6 +178,26 @@ Phase 3 (links with `frase/`, `exp/`) is planned, not built.
 - Saved text/config: `localStorage['gancho-texto']`, `['gancho-cfg']`. No hash.
 
 ---
+
+## Consonant ruler under test (`?regua=`, `exp2/`)
+
+`phonetic-engine.js` has `REGUAS` (`original`, `compositores`, `meio`) and `usarRegua(nome)`, which
+overwrites `FEATURE_WEIGHTS` in place. `exp/index.html` calls it at startup when the URL has
+`?regua=` and shows a small orange line under the mode selector; without the parameter nothing
+changes, and `som/` (same engine) always uses `original`. Only the Consoantes mode and the
+consonant-filter tolerances feel it (Rima and Vogais don't use these costs).
+
+- **`compositores`** (2026-12-17): weights fitted to 4,886 songs of the user's `lyrics_corpus.json`
+  (MPB, Pagode, Trap, Arrocha, Sertanejo; kept outside the repo), method of Kaplan & Woodmansee:
+  consonants that differ inside imperfect rhymes (same vowels from the stress on, same number of
+  consonants, lines 1–2 apart, repeated blocks and duplicate songs removed) against random
+  pairs with the same ending; non-negative Poisson fit, each genre weighted equally. Rank
+  correlation with the rhymes: −0.38 (original) → −0.71. Place nearly free (p~t 0.056,
+  k~p 0.024, m~n 0.056), nasality and voicing dear (n~ɾ 0.295, d~t 0.143). It only sees
+  consonants **after** the stress, so `caneta`→`careta` (pre-stress n~ɾ) drops: extrapolation.
+- **`meio`**: average of the two. Mean cost over Portuguese consonant pairs is 0.281 in all three.
+- Backup of `exp/` + `phonetic-engine.js` before this: `backup/exp-20261217-030848/`.
+- Undo: delete `exp2/`, `REGUAS`/`usarRegua` and the `REGUA` block at the top of exp's main script.
 
 ## ⚠️ The phonetic engine is duplicated in 5 places
 
