@@ -926,10 +926,10 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
     <div class="sb-section">
       <span class="sb-label">Com estas letras ou sílabas</span>
       <input id="incluir-input" class="sb-input" type="text"
-             placeholder="lh, m tr…"
+             placeholder="lh, m tr, x/ch…"
              autocorrect="off" autocapitalize="none" spellcheck="false"
-             aria-label="Só palavras que tenham todas estas letras ou sílabas">
-      <p class="sb-hint">Só palavras que tenham todas elas, em qualquer posição. Vírgula ou espaço separam; acentos não importam; * = uma letra qualquer. Ex: "lh" → filho, mulher; "m, tr" → metro, mestre</p>
+             aria-label="Só palavras que tenham todas estas letras ou sílabas; barra entre duas = uma ou outra">
+      <p class="sb-hint">Só palavras que tenham todas elas, em qualquer posição. Vírgula ou espaço separam; barra = OU ("x/ch/sh" → tem uma delas); acentos não importam; * = uma letra qualquer. Ex: "lh" → filho, mulher; "m, tr" → metro, mestre; "m, x/ch" → mexer, machado</p>
     </div>
     <div class="sb-section">
       <span class="sb-label">Sem estas letras ou sílabas</span>
@@ -937,7 +937,7 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
              placeholder="l, lhe, i…"
              autocorrect="off" autocapitalize="none" spellcheck="false"
              aria-label="Excluir palavras que tenham estas letras ou sílabas">
-      <p class="sb-hint">Tira toda palavra que tenha qualquer uma delas. Vírgula ou espaço separam; acentos não importam ("i" tira saída); * = uma letra qualquer</p>
+      <p class="sb-hint">Tira toda palavra que tenha qualquer uma delas. Vírgula, espaço ou barra separam; acentos não importam ("i" tira saída); * = uma letra qualquer</p>
     </div>
     <div class="filtros-divisor">Outros filtros</div>
     <div class="sb-section">
@@ -1234,10 +1234,10 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
     <div class="sh-section">
       <span class="sh-label">Com estas letras ou sílabas</span>
       <input id="incluir-input-sh" class="sb-input" type="text"
-             placeholder="lh, m tr…"
+             placeholder="lh, m tr, x/ch…"
              autocorrect="off" autocapitalize="none" spellcheck="false"
-             aria-label="Só palavras que tenham todas estas letras ou sílabas">
-      <p class="sb-hint">Só palavras que tenham todas elas, em qualquer posição. Vírgula ou espaço separam; acentos não importam; * = uma letra qualquer. Ex: "lh" → filho, mulher; "m, tr" → metro, mestre</p>
+             aria-label="Só palavras que tenham todas estas letras ou sílabas; barra entre duas = uma ou outra">
+      <p class="sb-hint">Só palavras que tenham todas elas, em qualquer posição. Vírgula ou espaço separam; barra = OU ("x/ch/sh" → tem uma delas); acentos não importam; * = uma letra qualquer. Ex: "lh" → filho, mulher; "m, tr" → metro, mestre; "m, x/ch" → mexer, machado</p>
     </div>
     <div class="sh-section">
       <span class="sh-label">Sem estas letras ou sílabas</span>
@@ -1245,7 +1245,7 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
              placeholder="l, lhe, i…"
              autocorrect="off" autocapitalize="none" spellcheck="false"
              aria-label="Excluir palavras que tenham estas letras ou sílabas">
-      <p class="sb-hint">Tira toda palavra que tenha qualquer uma delas. Vírgula ou espaço separam; acentos não importam ("i" tira saída); * = uma letra qualquer</p>
+      <p class="sb-hint">Tira toda palavra que tenha qualquer uma delas. Vírgula, espaço ou barra separam; acentos não importam ("i" tira saída); * = uma letra qualquer</p>
     </div>
     <div class="filtros-divisor">Outros filtros</div>
     <div class="sh-section">
@@ -2693,14 +2693,17 @@ function processarBusca() {
     const _lista = v => { let l = v ? v.split(',').map(t => t.trim()).filter(Boolean) : []; return l.length ? l : null; };
     let inicioList = _lista(FILTROS_CONTEM.inicio && FILTROS_CONTEM.inicio.toLowerCase());
     const inicioRe = _regexGrafia(inicioList, '^');
-    // Sem estas letras/sílabas: vírgula ou espaço separam; acentos não importam; * = uma letra
-    // Com estas letras/sílabas: cada item é obrigatório (E); mesmas regras do campo de exclusão
+    // Sem estas letras/sílabas: vírgula, espaço ou barra separam (qualquer item tira a palavra);
+    // acentos não importam; * = uma letra
+    // Com estas letras/sílabas: cada item é obrigatório (E); barra = OU dentro do item
+    // ("x/ch/sh" → tem x, ch ou sh; "m, x/ch" → tem m e também x ou ch). Espaços em volta da barra não contam.
     const incluirRes = FILTROS_CONTEM.incluir
-        ? FILTROS_CONTEM.incluir.toLowerCase().split(/[\s,]+/).filter(Boolean)
-            .map(x => _regexGrafia([x], '', _normParaContem))
+        ? FILTROS_CONTEM.incluir.toLowerCase().replace(/\s*\/\s*/g, '/').split(/[\s,]+/)
+            .map(x => x.split('/').filter(Boolean)).filter(alts => alts.length)
+            .map(alts => _regexGrafia(alts, '', _normParaContem))
         : null;
     const excluirRe = FILTROS_CONTEM.excluir
-        ? _regexGrafia(FILTROS_CONTEM.excluir.toLowerCase().split(/[\s,]+/).filter(Boolean), '', _normParaContem)
+        ? _regexGrafia(FILTROS_CONTEM.excluir.toLowerCase().split(/[\s,\/]+/).filter(Boolean), '', _normParaContem)
         : null;
     // Vogais em qualquer ordem: "o a", "o, a", "oa" ou uma palavra (usa as vogais dela)
     const vogQ = FILTROS_CONTEM.vogLivre ? _vogaisDe(FILTROS_CONTEM.vogLivre.replace(/[^a-zà-ÿç]/gi, '')) : '';
