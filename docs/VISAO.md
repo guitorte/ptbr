@@ -169,9 +169,8 @@ That raises two problems:
    acaba de escrever." What remains is accepting, or deciding how, that the spontaneous flow worked
    but "só pode ser aquilo que você fez".
 
-And that **reopens moment 1**, deeper: what do I want to say? Does this have a message? "Como é
-que
-eu faço nonsense, literalmente, a não ter sentido, mas parecer que ele tem sentido?"
+And that **reopens moment 1**, deeper: what do I want to say? Does this have a message?
+"Como é que eu faço nonsense, literalmente, a não ter sentido, mas parecer que ele tem sentido?"
 
 #### The bottom line (user, 2026-12-19)
 
