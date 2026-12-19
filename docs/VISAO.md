@@ -200,7 +200,7 @@ Observations, no plan attached:
   *same sounds*, which is why the search hands back what was already written. That level of
   description is what `gancho/` gropes toward ("embrionária").
 
-#### The main situations of being stuck (user, 2026-12-19 — the user is still weighing whether these cover it)
+#### The main situations of being stuck (user, 2026-12-19 — the user is still weighing whether these cover it; a 4th came right after)
 
 1. **Not knowing where to start.**
 2. **Adapting a lyric or a flow that already exists** (the spontaneous scaffold above).
@@ -210,7 +210,25 @@ Observations, no plan attached:
    Como é que eu vario isso? Esse é um terceiro problema, mas ele ainda é estar travado, mas me
    parece que ele está diluído nos outros dois."
 
-Observation: the three read as **start**, **transform** and **develop**. The third is what musicians
+4. **Living up to a powerful line** (added by the user right after) — the line is the destination:
+
+   > "Às vezes você tem uma linha, você tem uma ideia, você tem um gancho, uma expressão que ela
+   > poderia muito bem ser o título de uma música, que por si só […] é uma linha poderosa […]. A
+   > questão é, como é que eu chego nisso? […] Como é que eu faço isso de forma que seja à altura
+   > dessa linha e eu não cague isso? Porque quando você tem uma expressão boa, o trabalho da letra
+   > não é você achar uma letra boa, é você não cagar. E conseguir chegar naquela expressão de uma
+   > maneira que você não tenha cagado ela no meio do caminho."
+
+   The inverse of the scaffold: there the line is good in sound but can't stay; here it is so good
+   it *must* stay, and everything has to rise to it. The direction is known — **backward** — and it
+   is still hard: knowing the direction doesn't settle being stuck; the missing question is *what
+   leads to this line*. Analogy: the **punchline** — the setup must lead to it, not give it away,
+   and not compete with it; the danger is in the middle of the road (a verse that spends the line
+   early, a weaker image that cheapens it, a showier line that steals its moment). Known practice:
+   Nashville's **"title first"**; Pat Pattison's **"boxes"** (*Writing Better Lyrics*) — each verse
+   moves the story so the hook comes back meaning something new.
+
+Observation: the first three read as **start**, **transform** and **develop**. The third is what musicians
 know as having a riff but no song — a motif that needs repetition, variation and contrast to become
 a structure. All three come back to the missing question of §3: what to say, and where it goes.
 
