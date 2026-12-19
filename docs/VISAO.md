@@ -77,7 +77,9 @@ something was missing). Status per moment.
 
 > **Revised 2026-12-19:** these are not stages in a line but **states one cycles through**, in a
 > loop over months and across several lyrics at once — see "The loop, as the user lives it" in
-> moment 2. Read the list below as states, not as a sequence.
+> moment 2. Read the list below as states, not as a sequence. The loop itself is **not the problem
+> to solve** (it is the weather everyone who writes lives in); the problem is **not finding things
+> interesting** — see "The loop is the weather, not the illness".
 
 ### Moment 1 — Before: no target · **confirmed by the user (2026-12-19)**
 
@@ -330,12 +332,49 @@ What it shows (reading discussed with the user):
   opinion isn't trusted either way.
 - **Never one lyric at a time** — lyrics cross-pollinate, on a scale of months.
 
-**Consequence — §3 revised (2026-12-19):** the moments are not stages in a line (before → during →
+**Consequence — §3 revised (2026-12-19; the user then added that the loop is not the problem, see
+below):** the moments are not stages in a line (before → during →
 after) but **states one cycles through**, in a loop with no exit condition: "good" is known only
 afterwards, so "done" is never defined (the line usually attributed to Paul Valéry: a poem is never
 finished, only abandoned). A spiral — the same shape the user gave flow in `gancho/`. And this is
 the strongest argument for **mirror, not judge** (§1): the writer already carries a harsh, unstable
 judge inside; a tool that judged would add one more voice to it.
+
+#### The loop is the weather, not the illness (user, 2026-12-19)
+
+> "Esse looping é uma bosta, mas é que ele não tem que ser resolvido. Eu não conheço um único ser
+> humano que escreva letras que não passe por esse mesmo processo e que no fundo seja justamente
+> por causa desse processo que eu consigo escrever as coisas. Ou seja, esse processo é uma bosta,
+> mas eu não sei se ele pode ser melhorado ou se ele deve ser melhorado, porque o conflito, a
+> tensão, a incerteza, várias questões assim fazem parte da coisa. Então isso é meio que o dia a
+> dia. Ele é a sensação geral do problema, mas ele não é exatamente o problema. O problema é você
+> não conseguir achar as coisas interessantes. O problema é você não ter a ideia. O problema é você
+> nunca chegar a: isso aqui parece ser interessante, sabe? […] O processo ser bosta é simplesmente o
+> fato de o processo ser bosta."
+
+This **corrects** the reading above: the loop is not the thing to fix. It is the climate everyone
+who writes lives in, and partly *why* things get written (a sailor doesn't fix the sea). **The
+problem is not finding things interesting** — not having the idea, never reaching "this looks
+interesting".
+
+**Good vs interesting** (reading discussed with the user):
+
+| | good | interesting |
+|---|---|---|
+| when | *after* — a verdict on the finished lyric | *during* — a spark along the way |
+| what it does | judges | pulls: you want to follow it |
+| kind | evaluative | generative |
+
+The evaluative intention can't be converted (the user's answer above) — and "interesting" may be
+the generative signal it lacks: a different word because it is a different thing. The problem is
+not a missing criterion but a missing **encounter** with the interesting.
+
+Observations, no plan attached:
+
+- **The loop is not to be optimised** — no "more efficient process", progress bars, streaks,
+  productivity goals. The tool shouldn't try to cure the weather.
+- **Where the tool could act is the encounter with the interesting** — back to moment 1, drift,
+  `pescar/`.
 
 Observation: the first three read as **start**, **transform** and **develop**. The third is what musicians
 know as having a riff but no song — a motif that needs repetition, variation and contrast to become
