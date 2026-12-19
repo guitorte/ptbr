@@ -228,6 +228,19 @@ Observations, no plan attached:
    Nashville's **"title first"**; Pat Pattison's **"boxes"** (*Writing Better Lyrics*) — each verse
    moves the story so the hook comes back meaning something new.
 
+   **The user's sharpening** (2026-12-19): the punchline analogy assumes a setup exists.
+
+   > "O problema aqui é que você tem a punchline, mas você não tem o resto. Você tem a surpresa,
+   > você tem o twist, mas você não tem o plot."
+
+   A twist is only a twist *relative to* an expectation the plot built; alone, the line's force is
+   potential, waiting for a context to overturn. So the question behind "what leads to this line"
+   may be: **what does this line overturn, answer or reveal?** — inventing the plot backward, from
+   the twist. Anchor: Edgar Allan Poe, *The Philosophy of Composition* (1846), says he wrote
+   *The Raven* from the end — the effect and the refrain "Nevermore" first, then the poem built
+   backward so the word lands with full weight; mystery writers likewise start from the solution
+   and plant the clues.
+
 Observation: the first three read as **start**, **transform** and **develop**. The third is what musicians
 know as having a riff but no song — a motif that needs repetition, variation and contrast to become
 a structure. All three come back to the missing question of §3: what to say, and where it goes.
