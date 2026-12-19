@@ -144,10 +144,16 @@ rewriting three lines earlier (the "referred pain" of the analogies above).
 #### Situation: the spontaneous scaffold (the first recurring one; loops back to moment 1)
 
 Writing a flow spontaneously is easy — but spontaneity brings up first what the conscious mind
-usually censors: sex, taboo, violence. (The user's examples were blunt lines about sex and about
-shooting someone; paraphrased here because the repo may be public.) The user's reference: Keith
-Johnstone's *Impro* (to confirm — the voice transcription read "Whimper"), on the thoughts the
-inner censor holds back.
+usually censors: sex, taboo, violence. In the user's words (kept as said, at the user's request):
+
+> "É muito fácil você fazer um flow de uma música, por exemplo, escrevendo coisas do tipo, pega no
+> meu pau, comeu a vizinha, comeu todo mundo. […] É muito fácil a pessoa estar tentando expressar
+> qualquer coisa e a primeira coisa que vem ser dar um tiro em alguém, sabe? Tipo, pega no meu pau,
+> tipo, vou comer teu cu."
+
+The user's reference: Keith Johnstone's ***Impro*** (*Impro: Improvisation and the Theatre*), on the
+thoughts the inner censor holds back — Johnstone argues that the censor blocks precisely the obscene
+and the violent, and that trying to be *original* kills spontaneity (problem 1 below).
 
 > "Pra conseguir estabelecer um flow e a estrutura de palavras e mais ou menos pra onde a coisa
 > vai, funciona muito bem. O problema, de fato, agora, então, é que eu posso fazer um flow dessa
@@ -194,8 +200,19 @@ Observations, no plan attached:
   *same sounds*, which is why the search hands back what was already written. That level of
   description is what `gancho/` gropes toward ("embrionária").
 
-*Still open in this part:* the other recurring ways of being stuck; the user is moving from the
-philosophy of the problem toward real situations, a little at a time.
+#### The main situations of being stuck (user, 2026-12-19 — the user is still weighing whether these cover it)
+
+1. **Not knowing where to start.**
+2. **Adapting a lyric or a flow that already exists** (the spontaneous scaffold above).
+3. **What flow is possible here? What is a good flow?** — "Eu tenho essa frase aqui que tem um flow
+   legal, mas beleza, o que eu faço com isso? Porque aí o problema não está só na próxima linha,
+   está nas próximas. Então, beleza, eu posso resolver uma segunda linha, mas pra onde ela vai? […]
+   Como é que eu vario isso? Esse é um terceiro problema, mas ele ainda é estar travado, mas me
+   parece que ele está diluído nos outros dois."
+
+Observation: the three read as **start**, **transform** and **develop**. The third is what musicians
+know as having a riff but no song — a motif that needs repetition, variation and contrast to become
+a structure. All three come back to the missing question of §3: what to say, and where it goes.
 
 ### Moment 3 — During: flowing · *hypothesis*
 
