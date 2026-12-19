@@ -131,7 +131,72 @@ chorus idea, or the melody), **mixing** ("it's muddy": mute/solo to isolate, a r
 compare). Observation, no plan attached: the project's tools all start at "once named"; `gancho/`
 comes closest to *locating* (it solos the sound layer of a verse); nothing plays the rubber duck yet.
 
-*Still open in this part:* the other recurring ways of being stuck that the user remembers.
+#### Forward or backward
+
+> "O problema tem que ser resolvido para frente ou para trás. […] A letra pode ser resolvida para
+> frente com o flow ou para trás para chegar melhor naquele ponto. Isso é uma decisão, não é
+> necessariamente um problema. Às vezes o problema é decidir entre os dois […]. Às vezes é possível
+> identificar […]. Mas normalmente não é claro."
+
+Part of the diagnosis is *which direction* the fix goes — the line that won't come may need
+rewriting three lines earlier (the "referred pain" of the analogies above).
+
+#### Situation: the spontaneous scaffold (the first recurring one; loops back to moment 1)
+
+Writing a flow spontaneously is easy — but spontaneity brings up first what the conscious mind
+usually censors: sex, taboo, violence. (The user's examples were blunt lines about sex and about
+shooting someone; paraphrased here because the repo may be public.) The user's reference: Keith
+Johnstone's *Impro* (to confirm — the voice transcription read "Whimper"), on the thoughts the
+inner censor holds back.
+
+> "Pra conseguir estabelecer um flow e a estrutura de palavras e mais ou menos pra onde a coisa
+> vai, funciona muito bem. O problema, de fato, agora, então, é que eu posso fazer um flow dessa
+> forma, só que como é que eu transformo ele num flow que não vai me dar cadeia, por exemplo?"
+
+That raises two problems:
+
+1. **Starting differently kills the spontaneity.** "Você perde a espontaneidade tentando adivinhar
+   qual é a melhor próxima linha possível. O que te deixa sem saber se o problema está na sua
+   linha, na linha anterior ou em você não achar uma próxima linha" — back to diagnosis.
+2. **Attachment to the scaffold.** The user's example line: *passo noites em claro / duro de pó*.
+   The slash marks a change of sonic character, not a line break: the first block more fluid,
+   liquid; the second harder, explosive (D, P), "espavitado"; and the R of *duro* links back to
+   *claro*. ("Mais ou menos tudo isso teria uma explicação que está embrionária, ou é o que estou
+   tateando, naquela parte do flow que você identificou no projeto.") Replacing it — the line
+   can't open a song — means finding "uma outra palavra igual a claro que não seja claro, uma outra
+   expressão igual a duro de pó que não seja duro de pó […] Ou seja, você está diante de um
+   problema impossível. Porque a coisa que você está procurando é justamente a coisa que você
+   acaba de escrever." What remains is accepting, or deciding how, that the spontaneous flow worked
+   but "só pode ser aquilo que você fez".
+
+And that **reopens moment 1**, deeper: what do I want to say? Does this have a message? "Como é
+que
+eu faço nonsense, literalmente, a não ter sentido, mas parecer que ele tem sentido?"
+
+#### The bottom line (user, 2026-12-19)
+
+> "Se você sabe mais ou menos o que você quer fazer na música, para que a música é, para quem a
+> música é, ou se você já tem a ideia bem amarrada na cabeça, dá pra escrever uma letra em, sei lá,
+> 15 minutos. E aí, mais tarde, ir aperfeiçoando […]. O problema é que a maior parte do tempo não se
+> tem nada. Não há nada a ser dito, não há nada que você queira dizer, não há nenhuma mensagem, nada
+> parece ser interessante, e mesmo que você saiba quais são todas as estruturas disponíveis no
+> gênero […], isso, embora pareça ajudar, não ajuda porra nenhuma."
+
+These problems "parecem ridículos, mas são basicamente 100% dos problemas que tem na hora de
+escrever".
+
+Observations, no plan attached:
+
+- The scaffold is a classic songwriting practice, and so is its cost: McCartney wrote the melody of
+  *Yesterday* singing "scrambled eggs" as a placeholder; the final lyric kept the **shape** (three
+  syllables, stress on the first), not the sounds.
+- The user described the line at a level **above the sounds** — a fluid block, then an explosive
+  one, an R stitching them — its *character*, not its letters. The search tools only look for the
+  *same sounds*, which is why the search hands back what was already written. That level of
+  description is what `gancho/` gropes toward ("embrionária").
+
+*Still open in this part:* the other recurring ways of being stuck; the user is moving from the
+philosophy of the problem toward real situations, a little at a time.
 
 ### Moment 3 — During: flowing · *hypothesis*
 
