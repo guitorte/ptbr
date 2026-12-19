@@ -4,6 +4,11 @@
 
 A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranked rhymes, near-rhymes, and assonances — or, in the stress-free **Consoantes** and **Vogais** modes, words with similar consonant or vowel skeletons. A secondary **ESQ mode** searches a corpus of 474 real song lyrics for stanzas sharing the same rhyme profile, and clicking a result opens the full song with the matching stanza highlighted.
 
+> **What the project is aiming at lives in `docs/VISAO.md`** (started 2026-12-19, written in parts with
+> the user): the aim, the ladder of scales, the moments when the tool is needed and what is needed then.
+> It informs changes without binding them. Read it before proposing a new feature or a big change, and
+> add to it when the user settles another part.
+
 > **ESQ mode has no entry point in the UI.** Its button (`btn-corpus`) was removed in commit `550fc85` (2026-06-28) to declutter the top bar; the code and its listeners are still there, null-guarded. Restoring it means adding the button back — don't assume users can reach it today.
 
 ---
@@ -12,6 +17,7 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 
 | File | Role |
 |------|------|
+| `docs/VISAO.md` | **The project's foundations** (2026-12-19): aim, ladder of scales, moments of need, open questions, folder proposal on hold. A compass, not a rulebook |
 | `exp/index.html` | Entire app — phonetic engine, scoring, UI, corpus, lyrics panel (~4,160 lines, self-contained) |
 | `phonetic-engine.js` | IPA consonant distance table (Chomsky & Halle features). Dual-mode: `window.PhoneticEngine` in the browser, `module.exports` in Node. Loaded by `exp/index.html` and `som/` (page + worker) via `../phonetic-engine.js` — the Node CLIs do *not* require it |
 | `vogais.js` | **Shared vowel skeleton and distances** (2026-12-06): `calcEsqVogal`, `vogSub` (vowel substitution cost), `distEsq`, `simEsq`. Moved out of `exp/index.html` (VOG mode) so `frase/` uses the same code. Dual-mode: `window.Vogais` / `module.exports`. Loaded by `exp/index.html` (which keeps thin `distEsq`/`simEsq` wrappers defaulting to its consonant cost `_esqSub`) and by `frase/`. One copy — don't paste it back into a page |
