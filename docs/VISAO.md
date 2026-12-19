@@ -75,6 +75,10 @@ Gaps the ladder shows (2026-12-19):
 Hypotheses read from the features the user asked for (each feature is the fossil of a moment when
 something was missing). Status per moment.
 
+> **Revised 2026-12-19:** these are not stages in a line but **states one cycles through**, in a
+> loop over months and across several lyrics at once — see "The loop, as the user lives it" in
+> moment 2. Read the list below as states, not as a sequence.
+
 ### Moment 1 — Before: no target · **confirmed by the user (2026-12-19)**
 
 Not knowing yet what you are looking for: wanting raw material, words to rub together, an image
@@ -271,6 +275,67 @@ The contrast is the user's own: knowing *what the song is for, for whom, what th
 lyric written in 15 minutes. Those are **generative** intentions (about subject, function,
 audience: they point somewhere). "Make it good" is **evaluative** (about quality: it points
 nowhere). The problem is not lacking an intention but having one of the wrong kind.
+
+**Can an evaluative intention become a generative one? The user's answer: no.**
+
+> "Eu diria que não. Pela minha experiência, pela experiência da maioria das pessoas que eu
+> conheço, é você ter critérios de análise, você saber mais ou menos o que funciona e o que não
+> funciona, o que faz uma letra ser boa ou não, é completamente relevante e você só vai saber isso
+> depois que você fez a letra. Seja pelo fato de você ter gostado dela, mais alguém ter gostado, ela
+> ter funcionado. […] Mas, quando você está escrevendo a letra, na maior parte do tempo você não tem
+> a mínima ideia, tanto que você está todo o tempo mexendo naquela letra, sempre insatisfeito."
+
+#### The loop, as the user lives it (verbatim, 2026-12-19)
+
+> Vou trocar essa coisinha aqui. Não, agora eu vou trocar aquela coisinha ali. Vou adicionar esse
+> negócio, porque tem uma ideia. Eu quero adicionar uma ideia nova. Ah, mas para adicionar essa
+> ideia nova, agora a letra não faz tanto sentido, mas agora eu estou apegado nessa ideia nova.
+> Então eu vou ter que trocar uma coisinha lá no início. Mas se eu trocar o início, eu gostei
+> daquele início. Então eu tô no problema, porque eu quero a ideia nova e eu quero o mesmo início.
+> Só que os dois não fazem sentido. Vou adicionar mais uma coisinha, vou tirar uma coisinha agora.
+> Não gostei dessa letra. Essa letra é horrível, sou um fracasso, sou uma piada, sou péssimo. Vou
+> deixar isso aqui pra fazer depois. Vou fazer uma outra letra agora. Já sei, vou mudar
+> completamente o sentido daquela letra. 4 meses depois você volta a essa mesma letra. E aí você
+> se lembra por que você travou. Vou mudar mais uma coisinha. Vou cortar essa linha. Ah, eu tava
+> apegado nisso aqui. Agora que eu me lembrei que eu estava apegado nisso aqui, eu estou apegado
+> de novo. Mas vou adicionar mais uma coisinha para comunicar. Vou adicionar uma coisinha. Vou
+> mudar o título da letra agora. O refrão tá uma merda, mas se eu mexer no refrão, eu vou ter que
+> escrever o refrão de novo. Eu vou ter que escrever, aí vou ter que pensar, aí vou ter que
+> trabalhar. Isso é horrível. Eu estou há 6 meses preso nessa letra, mas pensando e travado o
+> tempo todo. Mas a ideia de pensar, trabalhar e ter que fazer é horrível. Vou editar o refrão.
+> Como é que eu sei que o refrão ficou bom? Porque eu gostava do outro. Só que o outro era ruim,
+> mas eu gostava dele. Mas ele era ruim. Esse outro novo agora pode funcionar melhor, parece
+> funcionar melhor. Mas eu ainda estou apegado no anterior. E se eu fizesse um concurso público?
+> Se eu fizesse uma faculdade de medicina, será que dá tempo ainda? Será que as pessoas me levam a
+> sério como letrista? Eu não sei se eu me levo a sério como letrista ou não me levo a sério como
+> letrista. Vou tirar mais uma coisinha dessa letra. Vou deletar todas as letras que eu já
+> publiquei e vou tirar todas as minhas músicas online. Olha, uma deu certo, eu sou um gênio. Vou
+> editar uma coisinha aqui. Não, essa letra está ruim. Aquela letra está ruim também. As pessoas
+> gostaram daquela, deu certo, mas as pessoas gostam das coisas erradas. Opa, me lembrei de uma
+> coisinha que eu vou adicionar naquela outra letra.
+
+What it shows (reading discussed with the user):
+
+- **The unit of work is the "little thing"** — swap, add, cut a *coisinha*; the big job ("vou ter
+  que pensar, vou ter que trabalhar. Isso é horrível") keeps being postponed *by* the little ones.
+  Tinkering feels like work and works as a way to avoid the real one.
+- **Attachments that clash** — the new idea *and* the old opening, which don't make sense together.
+  Stuck not for lack of material but because two loved things won't fit side by side.
+- **Time doesn't dissolve attachment, it reactivates it** — back after four months, you remember
+  why you got stuck, and get attached again.
+- **The inner judge is biased** — "Como é que eu sei que o refrão ficou bom? Porque eu gostava do
+  outro. Só que o outro era ruim, mas eu gostava dele": judgement mixed with habit.
+- **The verdict on the lyric slides into a verdict on oneself, and swings** — "sou um fracasso" →
+  concurso público, medicina → "eu sou um gênio" → "as pessoas gostam das coisas erradas". Outside
+  opinion isn't trusted either way.
+- **Never one lyric at a time** — lyrics cross-pollinate, on a scale of months.
+
+**Consequence — §3 revised (2026-12-19):** the moments are not stages in a line (before → during →
+after) but **states one cycles through**, in a loop with no exit condition: "good" is known only
+afterwards, so "done" is never defined (the line usually attributed to Paul Valéry: a poem is never
+finished, only abandoned). A spiral — the same shape the user gave flow in `gancho/`. And this is
+the strongest argument for **mirror, not judge** (§1): the writer already carries a harsh, unstable
+judge inside; a tool that judged would add one more voice to it.
 
 Observation: the first three read as **start**, **transform** and **develop**. The third is what musicians
 know as having a riff but no song — a motif that needs repetition, variation and contrast to become
