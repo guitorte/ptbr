@@ -33,6 +33,7 @@ ptbr/
 ├── vogais.js                   # Shared vowel skeleton and distances (exp/ and frase/)
 ├── song-analysis.html          # "Eco Sonoro": phonetic analysis of a full lyric
 ├── phonetic-engine.js          # IPA consonant distance engine (Chomsky & Halle features)
+├── pescar/                     # "Pescar palavras": graze word lists, 🎲 lands on a random spot (node pescar/build.js)
 ├── build-corpus.js             # CLI: processes letras_final.json → dic/corpus-schemes.json
 ├── rhyme-extract.js            # CLI: extracts rhyme schemes from individual songs
 ├── build-classes.js            # CLI: PortiLexicon-UD → dic/classes-*.txt (word classes)
@@ -68,6 +69,7 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 | **substantivos/** | Noun classification browser | Sections and categories with counts, each category's words by letter, search by beginning/middle/end, filters for Claude's suggestions, words in 2+ categories and number of syllables (counted by `som/engine.js`), and a link from every word to its rhymes. Reads `dic/substantivos-sentidos.csv` directly, read-only. |
 | **frase/** | Phrase search by vowels | Type a line (`caminho certo`) and get lines with the same vowel run (`amigo verbo`, `pai no templo`), consonants free. Three modes: vowels in order, run-up in any order, or all vowels in any order. 🎲 draws whole lines. Full docs in `frase/README.md`. |
 | **gancho/** | Hook ledger for flow | Write a verse and see its sound weave: each line coloured by which sounds catch an earlier hook and which open a new one; chips show what is caught, still in the air or dropped; strong echoes link lines that bring back a bundle of sounds; 💡 suggests words and whole lines that catch the open hooks while rhyming with the last line. Calibrated against the lyrics corpus. Full docs in `gancho/README.md`. |
+| **pescar/** | Pescar palavras | Browse word lists (verbs in the infinitive, nouns with a meaning) in dense alphabetical paragraphs; 🎲 lands on a random spot, each project remembers what you've already seen, tap a word to catch it. Rebuild with `node pescar/build.js` when a list changes. |
 | **song-analysis.html** | Eco Sonoro | Paste a lyric and get its phonetic analysis (rhymes, alliteration). Carries its own copy of the phonetic engine. |
 | **phonetic-engine.js** | Phonetic distance library | IPA consonant feature table (Chomsky & Halle 1968). Loaded in the browser by `exp/` and `som/`; the Node CLIs do **not** use it. |
 | **build-corpus.js** | Corpus builder CLI | Reads `upload/letras_final.json`, extracts rhyme schemes, deduplicates stanzas, outputs compact index to `dic/corpus-schemes.json` |
