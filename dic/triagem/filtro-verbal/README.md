@@ -19,6 +19,8 @@ loaded by the app.** It all refers to the default base of `exp/` (`k-palavras.tx
 | `filtro-adjetivos.txt` / `.tsv` | 2nd step: the `nao` pile's adjective-only words, split by ending (below) | 3,997 |
 | `conjuga.py` | The conjugator | |
 | `filtro_verbal.py` | Rebuilds every file above except the two revision files and the adjective step | |
+| `camadas-verbais.md` | How much each layer of the conjugation weighs (vós, tu, each tense, participles) and the options for what to include — a note for a decision not yet taken | |
+| `camadas.py` | Rebuilds the counts of `camadas-verbais.md` | |
 | `filtro_adjetivos.py` | Rebuilds the adjective step from `filtro-verbal.tsv` (run after `filtro_verbal.py`) | |
 
 Rebuild (from the repo root):
@@ -94,6 +96,8 @@ second codes for words already in the CSV (`vinha lug`, `pus obj`, `surdina obj`
 `prós con`, `contras con`), and the filter piles (`filtro-verbal`, `filtro-adjetivos`).
 
 ## Not done yet
+
+- Deciding which verb forms belong in the dictionary at all — see `camadas-verbais.md`.
 
 - Writing any of this into the CSV (section 5 rows for the `vrb`/`part` piles) — waiting for the
   user's decision on participles → `adj`.
