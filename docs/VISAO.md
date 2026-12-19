@@ -97,11 +97,41 @@ the phrase already typed; the 💡 in `gancho/` asks for at least one written li
 from a word. **Only `pescar/` (PR #55) needs no input at all**: it opens at a random place in a
 list. It is the one tool born for moment 1.
 
-### Moment 2 — During: stuck · *hypothesis*
+### Moment 2 — During: stuck · *being written with the user (2026-12-19)*
 
-The line is almost done but has a **hole with a precise shape**: the word must end in a certain
-sound, fit a number of syllables, mean something from a field, slot in as a noun or a verb.
-Clues: most commits are filters, and filters that combine (syllables + ending + sense + class).
+First hypothesis (from the features): the line is almost done but has a **hole with a precise
+shape** — the word must end in a certain sound, fit a number of syllables, mean something from a
+field, slot in as a noun or a verb. Clues: most commits are filters, and filters that combine
+(syllables + ending + sense + class).
+
+**The user's correction — this is the main point of moment 2:** there are countless ways of being
+stuck, a few of them recurring, and in most of them **the missing thing is the question itself**.
+
+> "Estar travado é algo que parece ter uma questão, mas não tem. […] Nenhum desses momentos de
+> estar travado de fato tem uma questão linguística. Todos os momentos de trava são justamente a
+> falta da questão. Em qualquer momento, não só na etapa 1. […] Por que eu estou travado? Onde eu
+> estou travado? […] Se eu consigo nomear o problema, se eu consigo definir com precisão qual é o
+> problema, eu consigo achar uma solução para ele. Agora, a questão de estar travado muitas vezes é
+> não saber nem qual é o problema, nem se há um problema."
+
+- The first recurring way of being stuck **loops back to moment 1**: not even knowing *what*.
+- Not 100% of cases, but probably most.
+- The user's own analogy: knowing five or six ways to put a website online, trying all of them, and
+  it still won't go up — the question becomes *where is the error, what should I even look for?*
+
+In short: **getting unstuck is diagnosis, not search.** The "hole with a precise shape" exists only
+*after* the diagnosis; the search tools start there.
+
+Analogies discussed (same structure: a vague feeling that something is wrong → it shows up far
+from where it lives → the tools *locate*, they don't answer → once named, it is solved):
+**debugging** (error at line 200, cause at line 12; the *rubber duck*: explaining aloud makes you
+find it — a mirror, not a judge), **medicine** (symptom vs cause; *referred pain*: the knee hurts,
+the hip is the problem — in songwriting, line 7 won't come because line 2 is wrong, or the
+chorus idea, or the melody), **mixing** ("it's muddy": mute/solo to isolate, a reference track to
+compare). Observation, no plan attached: the project's tools all start at "once named"; `gancho/`
+comes closest to *locating* (it solos the sound layer of a verse); nothing plays the rubber duck yet.
+
+*Still open in this part:* the other recurring ways of being stuck that the user remembers.
 
 ### Moment 3 — During: flowing · *hypothesis*
 
