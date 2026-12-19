@@ -17,6 +17,7 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 | `vogais.js` | **Shared vowel skeleton and distances** (2026-12-06): `calcEsqVogal`, `vogSub` (vowel substitution cost), `distEsq`, `simEsq`. Moved out of `exp/index.html` (VOG mode) so `frase/` uses the same code. Dual-mode: `window.Vogais` / `module.exports`. Loaded by `exp/index.html` (which keeps thin `distEsq`/`simEsq` wrappers defaulting to its consonant cost `_esqSub`) and by `frase/`. One copy — don't paste it back into a page |
 | `frase/` | **Phrase search by vowels** (2026-12-06): `caminho certo` → amigo verbo, palito reto, pai no templo. `motor.js` (dual-mode `Frase`, testable in Node) + `index.html`. Three modes since 2026-12-12 (Na ordem / Embalo livre / Paleta). **`frase/README.md` is the full record** — usage, algorithms, decisions, caveats, how to resume. See *Phrase search* |
 | `gancho/` | **Hook ledger for flow** (2026-12-12): write a verse, see which sounds *catch* an earlier hook (green) and which *open* one (orange), chips per sound (caught / in the air / dropped), strong echoes between lines. `motor.js` (dual-mode `Gancho`, testable in Node, reads by sound with `som/engine.js`), `index.html`, `calibrar.js` (real-vs-fake calibration on the lyrics corpus). 💡 suggestions (2026-12-15) reuse `frase/motor.js`. **`gancho/README.md` is the full record.** See *Hook ledger* |
+| `pescar/` | **Pescar palavras** (2026-12-19): a page for grazing word lists with no goal — dense alphabetical paragraphs, a 🎲 button that lands on a random spot (weighted by words, order never shuffled), per-project memory of what was already seen, tap a word to catch it. `modelo.html` (the page) + `build.js` → `index.html` (generated, lists embedded). See *Pescar palavras* |
 | `build-corpus.js` | CLI: `upload/letras_final.json` → `dic/corpus-schemes.json` |
 | `rhyme-extract.js` | CLI: extract rhyme schemes from individual songs, with `--genre/--artist/--song/--index` flags |
 | `build-classes.js` | CLI: `node build-classes.js <PortiLexicon-UD clone>` → `dic/classes-comum.txt` + `dic/classes-completo.txt`. Re-run after changing either word list |
@@ -176,6 +177,30 @@ Phase 3 (links with `frase/`, `exp/`) is planned, not built.
   The page puts those forward and says it is a mirror, not a judge.
 - If `som/engine.js` changes, rerun `calibrar.js` and compare its frequency table with `FREQ`.
 - Saved text/config: `localStorage['gancho-texto']`, `['gancho-cfg']`. No hash.
+
+---
+
+## Pescar palavras (`pescar/`)
+
+The user reads word lists without a goal ("pescando" ideas): dense paragraphs, small type, alphabetical,
+a header per letter. A text file always opens at A, so A got all the attention. The page fixes the
+**entry point**, not the order.
+
+- **🎲 Ao acaso** (top left, left thumb) jumps to a random spot, weighted by number of words (like
+  flipping a dictionary open), with one full line of context above it; the page also opens on a random
+  spot (`abrirAoAcaso`, toggle in the list menu). Alphabetical order is never shuffled.
+- The list is cut into stretches of 120 words (`TAM`); a stretch counts as **seen** after 1.5 s at ≥60%
+  on screen. The draw weighs unseen stretches 1 and seen ones 0.12 (`PESO_VISTO`): it prefers what is
+  left but never forbids the rest, so with almost everything seen it drifts back to a free draw.
+- **Projects**: each keeps its own "seen" per list and its own caught words. "+ Novo" (2 taps) starts
+  a fresh one; "Zerar o visto" (2 taps, with Desfazer); switch, rename, delete (with Desfazer).
+- Tap a word to **catch** it (green); the project menu lists them with Copiar. A−/A+ text size.
+- State in `localStorage['pescar-palavras:v1']`; if storage is blocked (some browsers on `file://`),
+  it still works for the visit and says so. On GitHub Pages: `/ptbr/pescar/`.
+- Lists: **Verbos no infinitivo** (2,932, `dic/triagem/filtro-verbal/verbos-infinitivo.txt`) and
+  **Substantivos com sentido** (23,040: words of `dic/sentidos.txt` in the default base — plurals and the
+  CSV's typos included). **Rebuild with `node pescar/build.js` after any of them changes**; edit
+  `modelo.html`, never `index.html`. To add a list, add an item to `LISTAS` in `build.js`.
 
 ---
 

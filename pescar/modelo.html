@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pescar palavras</title>
+<style>
+  :root {
+    --fundo: #efefef; --texto: #1d1d1f; --suave: #6b6b70; --linha: #d4d4d8;
+    --barra: #f7f7f8; --destaque: #2f7d4f; --destaque-t: #ffffff;
+    --pousou: #fff2b3; --pescada: #2f7d4f; --pescada-fundo: #dcefe3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #18181b; --texto: #e7e7ea; --suave: #9a9aa2; --linha: #34343a;
+      --barra: #202024; --destaque: #4fae73; --destaque-t: #0d1a12;
+      --pousou: #4a4320; --pescada: #7fd39d; --pescada-fundo: #1f3a2a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fundo); color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button { font: inherit; color: inherit; }
+
+  /* Topo fixo: o que a mão esquerda alcança fica à esquerda */
+  #topo { position: sticky; top: 0; z-index: 5; background: var(--barra);
+    border-bottom: 1px solid var(--linha); }
+  .linha1 { display: flex; align-items: center; gap: 6px; padding: 8px 10px 6px; }
+  #sorte { background: var(--destaque); color: var(--destaque-t); border: 0;
+    border-radius: 10px; padding: 9px 14px; font-weight: 600; font-size: 15px; flex: none; }
+  #sorte:active { transform: scale(.97); }
+  .chip { flex: 0 1 auto; min-width: 0; background: transparent; border: 1px solid var(--linha); border-radius: 999px;
+    padding: 6px 10px; font-size: 13px; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; max-width: 34vw; }
+  .chip[aria-expanded="true"] { border-color: var(--destaque); color: var(--destaque); }
+  #onde { margin-left: auto; font-size: 13px; color: var(--suave); white-space: nowrap; }
+  #onde b { color: var(--texto); font-size: 15px; }
+
+  #letras { display: flex; justify-content: space-between; padding: 0 6px 6px; }
+  #letras button { background: none; border: 0; padding: 2px 0; width: 3.6%;
+    font-size: 12px; color: var(--suave); }
+  #letras button.atual { color: var(--destaque); font-weight: 700; }
+  #letras button:disabled { opacity: .25; }
+
+  /* Painel que desce do topo */
+  #painel { position: sticky; z-index: 4; background: var(--barra);
+    border-bottom: 1px solid var(--linha); padding: 10px 12px 14px; font-size: 14px;
+    max-height: 70vh; overflow: auto; }
+  #painel h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--suave); margin: 10px 0 6px; font-weight: 600; }
+  #painel h3:first-child { margin-top: 0; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opcao { border: 1px solid var(--linha); background: transparent; border-radius: 10px;
+    padding: 7px 11px; font-size: 14px; }
+  .opcao.on { border-color: var(--destaque); background: var(--pescada-fundo); color: var(--pescada); }
+  .opcao small { color: var(--suave); margin-left: 4px; }
+  .acao { border: 1px solid var(--linha); background: transparent; border-radius: 10px;
+    padding: 7px 11px; font-size: 14px; }
+  .acao.forte { border-color: var(--destaque); color: var(--destaque); font-weight: 600; }
+  .fila { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  #nomeProj { flex: 1; min-width: 140px; font: inherit; font-size: 14px; padding: 7px 9px;
+    border-radius: 8px; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto); }
+  .nota { color: var(--suave); font-size: 13px; margin: 6px 0 0; line-height: 1.45; }
+  #pescadasLista { font-size: 14px; line-height: 1.6; margin: 4px 0 8px; }
+  label.marca { display: flex; gap: 8px; align-items: center; margin-top: 10px; color: var(--suave); font-size: 13px; }
+
+  /* O texto: parágrafos corridos, letra pequena */
+  main { padding: 6px 14px 50vh; max-width: 900px; margin: 0 auto; }
+  section h2 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; color: var(--suave); }
+  section p { margin: 0; font-size: var(--tam, 15px); line-height: 1.62; overflow-wrap: anywhere; }
+  .ch { transition: background-color 1.6s ease; border-radius: 3px; }
+  .ch.pousou { background: var(--pousou); transition: none; }
+  .w { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .w.p { color: var(--pescada); background: var(--pescada-fundo); border-radius: 3px;
+    font-weight: 600; padding: 0 2px; }
+
+  #aviso[hidden] { display: none; }
+  #aviso { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    background: var(--texto); color: var(--fundo); padding: 9px 14px; border-radius: 10px;
+    font-size: 14px; display: flex; gap: 12px; align-items: center; z-index: 9;
+    width: max-content; max-width: 92vw; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  #aviso button { background: none; border: 0; color: var(--destaque); font-weight: 700; padding: 0; }
+  @media (prefers-color-scheme: dark) { #aviso button { color: #1f6b3e; } }
+</style>
+</head>
+<body>
+<header id="topo">
+  <div class="linha1">
+    <button id="sorte" title="Abrir a lista num lugar ao acaso">🎲 Ao acaso</button>
+    <button id="btnLista" class="chip" aria-expanded="false"></button>
+    <button id="btnProj" class="chip" aria-expanded="false"></button>
+    <span id="onde"></span>
+  </div>
+  <nav id="letras" aria-label="Ir para a letra"></nav>
+</header>
+<div id="painel" hidden></div>
+<main id="texto"></main>
+<div id="aviso" hidden></div>
+
+<script id="dados" type="application/json">__DADOS__</script>
+<script>
+(() => {
+  'use strict';
+  const D = JSON.parse(document.getElementById('dados').textContent);
+  const TAM = 120;            // palavras por trecho (mais ou menos uma tela)
+  const PESO_VISTO = 0.12;    // trecho já visto ainda pode sair, só que bem menos
+  const CHAVE = 'pescar-palavras:v1';
+  const $ = s => document.querySelector(s);
+  const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  // ── Memória (no navegador; se não der para salvar, vale só nesta visita) ──
+  let podeSalvar = true;
+  function ler() { try { return JSON.parse(localStorage.getItem(CHAVE)); } catch (e) { podeSalvar = false; return null; } }
+  let E = ler() || {};
+  E.lista = E.lista || D.listas[0].id;
+  E.projetos = E.projetos || { p1: { nome: 'Projeto 1', visto: {}, pescadas: {} } };
+  E.ordem = E.ordem || ['p1'];
+  E.proj = E.projetos[E.proj] ? E.proj : E.ordem[0];
+  if (E.abrirAoAcaso === undefined) E.abrirAoAcaso = true;
+  let timerSalvar = null;
+  function salvar() {
+    clearTimeout(timerSalvar);
+    timerSalvar = setTimeout(() => {
+      try { localStorage.setItem(CHAVE, JSON.stringify(E)); } catch (e) { podeSalvar = false; }
+    }, 300);
+  }
+  const proj = () => E.projetos[E.proj];
+  const listaAtual = () => D.listas.find(l => l.id === E.lista) || D.listas[0];
+
+  // ── Montagem da lista em trechos ──
+  let trechos = [], elTrechos = [], secoes = [];
+  function vistoArr() {
+    const s = proj().visto[E.lista] || '';
+    return Array.from({ length: trechos.length }, (_, i) => s[i] === '1');
+  }
+  function marcarVisto(i) {
+    const v = vistoArr();
+    if (v[i]) return;
+    v[i] = true;
+    proj().visto[E.lista] = v.map(x => (x ? '1' : '0')).join('');
+    salvar(); atualizarOnde();
+  }
+
+  function montar() {
+    const L = listaAtual();
+    const pesc = new Set(proj().pescadas[E.lista] || []);
+    const porLetra = new Map();
+    for (const w of L.palavras) {
+      const l = semAcento(w[0]).toLowerCase();
+      if (!porLetra.has(l)) porLetra.set(l, []);
+      porLetra.get(l).push(w);
+    }
+    trechos = []; secoes = [];
+    const frag = document.createDocumentFragment();
+    for (const [letra, ws] of porLetra) {
+      const sec = document.createElement('section');
+      sec.id = 'L-' + letra; sec.dataset.letra = letra;
+      const h = document.createElement('h2'); h.textContent = letra;
+      const p = document.createElement('p');
+      for (let k = 0; k < ws.length; k += TAM) {
+        const parte = ws.slice(k, k + TAM);
+        const ch = document.createElement('span');
+        ch.className = 'ch'; ch.dataset.c = trechos.length;
+        trechos.push({ letra, n: parte.length });
+        let html = '';
+        parte.forEach((w, j) => {
+          const fim = (k + j === ws.length - 1) ? '' : ', ';
+          html += '<span class="w' + (pesc.has(w) ? ' p' : '') + '">' + w + '</span>' + fim;
+        });
+        ch.innerHTML = html;
+        p.appendChild(ch);
+      }
+      sec.append(h, p); frag.appendChild(sec); secoes.push(sec);
+    }
+    const main = $('#texto'); main.textContent = ''; main.appendChild(frag);
+    elTrechos = Array.from(main.querySelectorAll('.ch'));
+    observar();
+    montarLetras(new Set(porLetra.keys()));
+    $('#btnLista').textContent = L.curto + ' ▾';
+    $('#btnProj').textContent = proj().nome + ' ▾';
+    atualizarOnde();
+  }
+
+  // ── O que conta como "visto": o trecho fica na tela por 1,5 s ──
+  let obs = null; const timers = new Map();
+  function observar() {
+    if (obs) obs.disconnect();
+    timers.forEach(t => clearTimeout(t)); timers.clear();
+    if (!('IntersectionObserver' in window)) return;
+    obs = new IntersectionObserver(ents => {
+      for (const e of ents) {
+        const i = +e.target.dataset.c;
+        if (e.intersectionRatio >= 0.6) {
+          if (!timers.has(i)) timers.set(i, setTimeout(() => { timers.delete(i); marcarVisto(i); }, 1500));
+        } else if (timers.has(i)) { clearTimeout(timers.get(i)); timers.delete(i); }
+      }
+    }, { threshold: [0, 0.6, 1] });
+    elTrechos.forEach(el => obs.observe(el));
+  }
+
+  // ── Sorteio: um lugar, pesado pelo número de palavras; o não visto pesa mais ──
+  function alturaTopo() { return $('#topo').offsetHeight + ($('#painel').hidden ? 0 : $('#painel').offsetHeight); }
+  function visiveis() {
+    const t = alturaTopo(), b = innerHeight, s = new Set();
+    elTrechos.forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.bottom > t && r.top < b) s.add(i); });
+    return s;
+  }
+  function sortear() {
+    if (!trechos.length) return;
+    const v = vistoArr(), agora = visiveis();
+    const pesos = trechos.map((t, i) => (agora.has(i) && trechos.length > 3 ? 0 : t.n * (v[i] ? PESO_VISTO : 1)));
+    let tot = pesos.reduce((a, b) => a + b, 0), r = Math.random() * tot, i = 0;
+    for (; i < pesos.length - 1; i++) { r -= pesos[i]; if (r <= 0) break; }
+    pousar(i);
+  }
+  function pousar(i) {
+    fecharPainel();
+    const el = elTrechos[i];
+    const linha = parseFloat(getComputedStyle(el.parentNode).lineHeight) || 24;
+    const y = el.getBoundingClientRect().top + scrollY - $('#topo').offsetHeight - linha - 8;  // uma linha inteira de contexto acima
+    scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+    el.classList.add('pousou');
+    requestAnimationFrame(() => setTimeout(() => el.classList.remove('pousou'), 60));
+  }
+
+  // ── Barra de letras e "onde estou" ──
+  function montarLetras(tem) {
+    const nav = $('#letras'); nav.textContent = '';
+    'abcdefghijklmnopqrstuvwxyz'.split('').forEach(l => {
+      const b = document.createElement('button');
+      b.textContent = l; b.dataset.l = l; b.disabled = !tem.has(l);
+      b.onclick = () => {
+        fecharPainel();
+        const s = document.getElementById('L-' + l);
+        scrollTo({ top: s.getBoundingClientRect().top + scrollY - $('#topo').offsetHeight - 4, behavior: 'auto' });
+      };
+      nav.appendChild(b);
+    });
+  }
+  let letraAtual = '';
+  function atualizarOnde() {
+    const t = alturaTopo() + 30;
+    let atual = secoes[0];
+    for (const s of secoes) { if (s.getBoundingClientRect().top <= t) atual = s; else break; }
+    letraAtual = atual ? atual.dataset.letra : '';
+    document.querySelectorAll('#letras button').forEach(b => b.classList.toggle('atual', b.dataset.l === letraAtual));
+    const v = vistoArr(), totalW = trechos.reduce((a, t) => a + t.n, 0);
+    const vistoW = trechos.reduce((a, t, i) => a + (v[i] ? t.n : 0), 0);
+    const pct = totalW ? Math.round(100 * vistoW / totalW) : 0;
+    $('#onde').innerHTML = '<b>' + letraAtual + '</b> · ' + pct + '%';
+    $('#onde').title = pct + '% desta lista já visto neste projeto';
+  }
+  let rafOnde = 0;
+  addEventListener('scroll', () => { if (!rafOnde) rafOnde = requestAnimationFrame(() => { rafOnde = 0; atualizarOnde(); }); }, { passive: true });
+
+  // ── Pescar uma palavra: toque marca, toque de novo desmarca ──
+  $('#texto').addEventListener('click', e => {
+    const w = e.target.closest('.w'); if (!w) return;
+    const arr = proj().pescadas[E.lista] || (proj().pescadas[E.lista] = []);
+    const txt = w.textContent, k = arr.indexOf(txt);
+    if (k >= 0) { arr.splice(k, 1); w.classList.remove('p'); }
+    else { arr.push(txt); w.classList.add('p'); }
+    salvar();
+    if (!$('#painel').hidden && painelModo === 'proj') desenharPainel();
+  });
+
+  // ── Aviso com "Desfazer" ──
+  let timerAviso = null;
+  function avisar(msg, desfazer) {
+    const a = $('#aviso'); a.textContent = '';
+    const s = document.createElement('span'); s.textContent = msg; a.appendChild(s);
+    if (desfazer) {
+      const b = document.createElement('button'); b.textContent = 'Desfazer';
+      b.onclick = () => { desfazer(); a.hidden = true; };
+      a.appendChild(b);
+    }
+    a.hidden = false; clearTimeout(timerAviso);
+    timerAviso = setTimeout(() => { a.hidden = true; }, 6000);
+  }
+
+  // ── Painel: lista ou projeto ──
+  let painelModo = '';
+  function abrirPainel(modo) {
+    if (!$('#painel').hidden && painelModo === modo) return fecharPainel();
+    painelModo = modo; desenharPainel();
+    $('#painel').hidden = false;
+    $('#painel').style.top = $('#topo').offsetHeight + 'px';
+    $('#btnLista').setAttribute('aria-expanded', modo === 'lista');
+    $('#btnProj').setAttribute('aria-expanded', modo === 'proj');
+  }
+  function fecharPainel() {
+    $('#painel').hidden = true;
+    $('#btnLista').setAttribute('aria-expanded', 'false');
+    $('#btnProj').setAttribute('aria-expanded', 'false');
+  }
+  const fmt = n => n.toLocaleString('pt-BR');
+  function el(tag, props, ...filhos) {
+    const e = document.createElement(tag);
+    Object.assign(e, props || {});
+    filhos.forEach(f => e.append(f));
+    return e;
+  }
+  function desenharPainel() {
+    const P = $('#painel'); P.textContent = '';
+    if (painelModo === 'lista') {
+      P.append(el('h3', { textContent: 'Lista' }));
+      const op = el('div', { className: 'opcoes' });
+      D.listas.forEach(L => {
+        const b = el('button', { className: 'opcao' + (L.id === E.lista ? ' on' : '') }, L.nome, el('small', { textContent: fmt(L.palavras.length) }));
+        b.onclick = () => { E.lista = L.id; salvar(); fecharPainel(); montar(); sortear(); };
+        op.append(b);
+      });
+      P.append(op);
+      const cb = el('input', { type: 'checkbox', checked: !!E.abrirAoAcaso });
+      cb.onchange = () => { E.abrirAoAcaso = cb.checked; salvar(); };
+      P.append(el('label', { className: 'marca' }, cb, 'Ao abrir o arquivo, já cair num lugar ao acaso'));
+      P.append(el('h3', { textContent: 'Tamanho da letra' }));
+      const menos = el('button', { className: 'acao', textContent: 'A−' }), mais = el('button', { className: 'acao', textContent: 'A+' });
+      const mudar = d => { E.tam = Math.min(22, Math.max(11, (E.tam || 15) + d)); aplicarTam(); salvar(); };
+      menos.onclick = () => mudar(-1); mais.onclick = () => mudar(1);
+      P.append(el('div', { className: 'fila' }, menos, mais));
+      if (!podeSalvar) P.append(el('p', { className: 'nota', textContent: 'Aqui o navegador não deixa guardar nada: o que você vê e pesca vale só até fechar a página.' }));
+      return;
+    }
+    // Projeto
+    const pr = proj();
+    P.append(el('h3', { textContent: 'Projeto' }));
+    const nome = el('input', { id: 'nomeProj', value: pr.nome, maxLength: 40, ariaLabel: 'Nome do projeto' });
+    nome.oninput = () => { pr.nome = nome.value.trim() || 'Sem nome'; $('#btnProj').textContent = pr.nome + ' ▾'; salvar(); };
+    const novo = el('button', { className: 'acao forte', textContent: '+ Novo' });
+    novo.onclick = () => {
+      let n = E.ordem.length + 1, id;
+      do { id = 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e3); } while (E.projetos[id]);
+      while (E.ordem.some(k => E.projetos[k].nome === 'Projeto ' + n)) n++;
+      E.projetos[id] = { nome: 'Projeto ' + n, visto: {}, pescadas: {} };
+      E.ordem.unshift(id); E.proj = id; salvar(); montar(); sortear();
+      avisar('Projeto novo: tudo conta como não visto.');
+    };
+    P.append(el('div', { className: 'fila' }, nome, novo));
+
+    if (E.ordem.length > 1) {
+      P.append(el('h3', { textContent: 'Trocar de projeto' }));
+      const op = el('div', { className: 'opcoes' });
+      E.ordem.forEach(k => {
+        const b = el('button', { className: 'opcao' + (k === E.proj ? ' on' : ''), textContent: E.projetos[k].nome });
+        b.onclick = () => { E.proj = k; salvar(); montar(); desenharPainel(); };
+        op.append(b);
+      });
+      P.append(op);
+    }
+
+    P.append(el('h3', { textContent: 'O que você já viu' }));
+    const zerar = el('button', { className: 'acao', textContent: 'Zerar o visto' });
+    zerar.onclick = () => {
+      const antes = pr.visto[E.lista];
+      delete pr.visto[E.lista]; salvar(); atualizarOnde(); desenharPainel();
+      avisar('O visto desta lista foi zerado.', () => { if (antes) pr.visto[E.lista] = antes; salvar(); atualizarOnde(); if (!$('#painel').hidden) desenharPainel(); });
+    };
+    P.append(el('div', { className: 'fila' }, zerar, el('span', { className: 'nota', textContent: (($('#onde').textContent.split('·')[1] || '').trim()) + ' desta lista já visto' })));
+    P.append(el('p', { className: 'nota', textContent: 'Cada projeto lembra sozinho o que você já viu. O sorteio prefere o que falta, mas o que você já viu ainda pode sair de vez em quando.' }));
+
+    const pesc = pr.pescadas[E.lista] || [];
+    P.append(el('h3', { textContent: 'Pescadas (' + pesc.length + ')' }));
+    if (!pesc.length) {
+      P.append(el('p', { className: 'nota', textContent: 'Toque numa palavra para pescá-la; toque de novo para soltar.' }));
+    } else {
+      P.append(el('div', { id: 'pescadasLista', textContent: pesc.join(', ') }));
+      const copiar = el('button', { className: 'acao forte', textContent: 'Copiar' });
+      copiar.onclick = () => {
+        const t = pesc.join(', ');
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
+          .then(() => avisar('Copiado.'))
+          .catch(() => { const r = document.createRange(); r.selectNodeContents($('#pescadasLista')); getSelection().removeAllRanges(); getSelection().addRange(r); avisar('Selecionado: copie pelo menu.'); });
+      };
+      const soltar = el('button', { className: 'acao', textContent: 'Soltar todas' });
+      soltar.onclick = () => {
+        const antes = pesc.slice();
+        pr.pescadas[E.lista] = []; salvar();
+        document.querySelectorAll('.w.p').forEach(w => w.classList.remove('p'));
+        desenharPainel();
+        avisar('Pescadas soltas.', () => { pr.pescadas[E.lista] = antes; salvar(); montar(); abrirPainel('proj'); });
+      };
+      P.append(el('div', { className: 'fila' }, copiar, soltar));
+    }
+
+    if (E.ordem.length > 1) {
+      const apagar = el('button', { className: 'acao', textContent: 'Apagar este projeto', style: 'margin-top:14px' });
+      apagar.onclick = () => {
+        const id = E.proj, guardado = E.projetos[id], pos = E.ordem.indexOf(id);
+        delete E.projetos[id]; E.ordem.splice(pos, 1); E.proj = E.ordem[0]; salvar(); montar(); desenharPainel();
+        avisar('Projeto apagado.', () => { E.projetos[id] = guardado; E.ordem.splice(pos, 0, id); E.proj = id; salvar(); montar(); });
+      };
+      P.append(apagar);
+    }
+  }
+
+  function aplicarTam() { document.documentElement.style.setProperty('--tam', (E.tam || 15) + 'px'); }
+  aplicarTam();
+  $('#sorte').onclick = sortear;
+  $('#btnLista').onclick = () => abrirPainel('lista');
+  $('#btnProj').onclick = () => abrirPainel('proj');
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); sortear(); }
+    if (e.key === 'Escape') fecharPainel();
+  });
+
+  montar();
+  if (E.abrirAoAcaso) requestAnimationFrame(sortear);
+})();
+</script>
+</body>
+</html>
