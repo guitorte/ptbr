@@ -38,7 +38,8 @@ ptbr/
 ├── build-classes.js            # CLI: PortiLexicon-UD → dic/classes-*.txt (word classes)
 ├── build-sentidos.js           # CLI: dic/substantivos-sentidos.csv → dic/sentidos.txt (meanings)
 ├── dic/
-│   ├── k-palavras.txt          # Common-word list — the app's default dictionary (31,074 words after cleaning)
+│   ├── k-palavras.txt          # Common-word list — base of the app's default dictionary (31,074 words after cleaning)
+│   ├── acrescimos.txt          # 17,224 words added to it (2026-12-16) → default dictionary of 48,298 words
 │   ├── palavras.txt            # Full dictionary, 145,744 words (exp/index.html?dic=completo, and som/)
 │   ├── classes-comum.txt       # Word classes for the default dictionary (from PortiLexicon-UD)
 │   ├── classes-completo.txt    # Word classes for the rest of palavras.txt (loaded only with ?dic=completo)
@@ -71,7 +72,8 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 | **phonetic-engine.js** | Phonetic distance library | IPA consonant feature table (Chomsky & Halle 1968). Loaded in the browser by `exp/` and `som/`; the Node CLIs do **not** use it. |
 | **build-corpus.js** | Corpus builder CLI | Reads `upload/letras_final.json`, extracts rhyme schemes, deduplicates stanzas, outputs compact index to `dic/corpus-schemes.json` |
 | **rhyme-extract.js** | Song analyzer CLI | Extracts rhyme schemes from individual songs. Flags: `--genre`, `--artist`, `--song`, `--index`, `--output` |
-| **dic/k-palavras.txt** | Default dictionary | Common-word list. The app keeps only lowercase, letters-only entries (31,074 words), dropping punctuation, names and acronyms. |
+| **dic/k-palavras.txt** | Default dictionary (part 1) | Common-word list. The app keeps only lowercase, letters-only entries (31,074 words), dropping punctuation, names and acronyms. |
+| **dic/acrescimos.txt** | Default dictionary (part 2) | 17,224 words from `palavras.txt` added on 2026-12-16 after a usage triage. Together with `k-palavras.txt`: 48,298 words. |
 | **dic/palavras.txt** | Full dictionary | 145,744 Portuguese words. Used by `exp/` only with `?dic=completo`, and by `som/`. |
 | **dic/corpus-schemes.json** | Corpus index | 3,254 deduplicated stanzas from 474 songs in compact format: `{a: artist, t: title, g: genre, s: [...]}` |
 | **upload/letras_final.json** | Song lyrics database | 478 songs with full text. Lazy-loaded in-browser on first card click. |
@@ -109,7 +111,7 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 |----------|------|-------------|
 | `alvoAtual` | Object or `null` | Phonetic profile of the currently searched word; `null` in filter-only mode |
 | `alvoB` | Object or `null` | Second word profile for intersection searches |
-| `dicionario` | Array | All phonetic profiles, loaded once at startup from `dic/k-palavras.txt` (or `palavras.txt` with `?dic=completo`) |
+| `dicionario` | Array | All phonetic profiles, loaded once at startup from `dic/k-palavras.txt` + `dic/acrescimos.txt` (or `palavras.txt` alone with `?dic=completo`) |
 | `resultadosFiltrados` | Array | Current filtered/scored result set |
 | `FILTROS` | Object | Locked filter values (exact match)—keys `numSilabas`, `acentuacao`, `vogalTonica`, `onsetTonico`, `familiaCluster`, `rimaPerfeita`, `vogaisRima`, `espinhaVocal`, `coda`, `classe`, `freq` |
 | `FILTROS_NEG` | Object | Same keys as `FILTROS`; `true` negates that filter |
@@ -128,7 +130,7 @@ All application logic runs client-side. The dictionary is fetched over HTTP and 
 The selector under the search box switches between three ways of ranking the dictionary. All filters work in every mode.
 
 ### Rima (rhyme)
-Type a word → ranked list of rhymes, near-rhymes, assonances, and rhythmic matches from the 31,074-word common-word dictionary (add `?dic=completo` to the address for the full 145,744 words), all built around the stressed syllable.
+Type a word → ranked list of rhymes, near-rhymes, assonances, and rhythmic matches from the 48,298-word default dictionary (add `?dic=completo` to the address to switch to the full 145,744-word list — it replaces the default one, so some everyday inflected forms such as *vamos* drop out), all built around the stressed syllable.
 
 ### Consoantes (consonants, stress ignored)
 Compares only the word's consonant sounds: `metade` (m·t·d) → `método`, `metido`, `medida`. Similar sounds count as close (t/d, p/b). Typing only consonants searches that skeleton directly: `dt` → `dote`, `dito`. A second row of chips groups words with **exactly the same consonants in any order** (`mesmas m·t·d`) or with **one of them missing** (`sem m` → `tudo`, `dote`).
@@ -140,7 +142,7 @@ Compares only the vowel sounds: `metade` (e·a·e) → `debate`, `beldade`, then
 - **∩** — intersection: words that match two anchor words at once
 - **⏱** — search history
 - **SÍL** — show/hide syllable separation on the cards
-- **+** — add a word missing from the dictionary (saved in the browser)
+- **+** — add a word missing from the dictionary (saved in this browser only; it doesn't change the files)
 - **★** — saved words
 
 ### ESQ Mode — Corpus Catalog (currently hidden)
@@ -316,9 +318,10 @@ Example: if you change `rimaPerfeita` weights, run a search for a common word an
 ## Known Limitations
 
 - Syllabification is rule-based and may fail on loanwords, proper nouns, or unusual clusters. Special cases it does handle: accented diphthongs (tro·féu, he·rói), hiatus after pro-/co- (pro·i·bir), final -uim (ru·im) and *ao/aos* as one syllable — see `CLAUDE.md`.
-- Word classes come from PortiLexicon-UD for 89% of the default dictionary (41% of the rest of `palavras.txt`); words it doesn't know — verbs with attached pronouns (`aventuram-se`), names, typos, rare technical words — fall back to a guess from the word ending.
+- Word classes come from PortiLexicon-UD for 87% of the default dictionary (35% of the rest of `palavras.txt`); words it doesn't know — verbs with attached pronouns (`aventuram-se`), names, typos, rare technical words — fall back to a guess from the word ending.
 - Neither word list carries frequency counts. With the default base every word counts as common; with `?dic=completo`, words on the common-word list are "comum" and the rest are estimated from length and suffixes.
 - The default base comes from news text: it includes some typos and a few foreign words and brands.
+- Only words in the active list can appear as results. A word typed in the search box works as the search word even if it isn't in the list, but it won't show up among the results of other searches. Classifying a word (meaning, class) doesn't add it to the list — see *Which words the app can show* in `CLAUDE.md`.
 - The spelling filters (exact beginning/ending, include/exclude) ignore accents but treat `ç` and `c` as different letters: `cao` doesn't find *ação*; type `ção`.
 - Corpus stanza matching uses rimaPerfeita string equality — stanzas with identical rhyme arrays are deduplicated per song.
 - No support for European Portuguese phonology.
@@ -327,7 +330,7 @@ Example: if you change `rimaPerfeita` weights, run a search for a common word an
 
 ## Performance Notes
 
-- **Dictionary load:** 31,074 words (about 1 s, ~50 MB), each fully analysed in memory on every page load; the full 145,744-word dictionary takes about 2.6 s and ~160 MB.
+- **Dictionary load:** 48,298 words, each fully analysed in memory on every page load (measured before the 2026-12-16 additions, at 31,074 words: about 1 s, ~50 MB); the full 145,744-word dictionary takes about 2.6 s and ~160 MB.
 - **Corpus index:** 139 KB, loaded on first use of corpus mode.
 - **Lyrics lazy-loading:** full song text is fetched only when a corpus card is opened.
 - **Scoring:** every dictionary word is scored in memory per search, on the main thread — roughly 0.1–0.3 s per search in Consoantes/Vogais mode. (`som/` does its indexing in a Web Worker.)
