@@ -16,8 +16,10 @@ loaded by the app.** It all refers to the default base of `exp/` (`k-palavras.tx
 | `revisao-mudancas.txt` | Every change of that revision, `palavra: antes → depois (motivo)` | 223 |
 | `filtro-verbal.txt` | The 23,404 uncategorized words split by **grammatical deduction** (below), readable, A–Z per section, infinitive in parentheses | 23,404 |
 | `filtro-verbal.tsv` | The same, `palavra<TAB>balde<TAB>infinitivo(s)` | 23,404 |
+| `filtro-adjetivos.txt` / `.tsv` | 2nd step: the `nao` pile's adjective-only words, split by ending (below) | 3,997 |
 | `conjuga.py` | The conjugator | |
-| `filtro_verbal.py` | Rebuilds every file above except the two revision files | |
+| `filtro_verbal.py` | Rebuilds every file above except the two revision files and the adjective step | |
+| `filtro_adjetivos.py` | Rebuilds the adjective step from `filtro-verbal.tsv` (run after `filtro_verbal.py`) | |
 
 Rebuild (from the repo root):
 
@@ -62,6 +64,23 @@ over-generates as verbs (`vasto`, `maduro`, `apto`) and participles of verbs wit
 Known noise: a few typos read as rare verbs (`abandou` ← `abandar`). The `nao` pile is mostly
 adjectives (~4,000), adverbs (~1,600, half in `-mente`) and words no lexicon knows (2,870: typos,
 foreign words, demonyms like `londrinenses`).
+
+## 2nd step: adjectives by PortiLexicon class (2026-12-19)
+
+`filtro_adjetivos.py` takes the `nao` pile (9,341) and keeps the words PortiLexicon gives as
+**adjective and nothing else** (code `a`): 3,997. They are split by ending, because the CSV shows
+that PortiLexicon's "adjective only" misses many noun readings — of the 347 `a`-only words already
+in the CSV, 345 were classified as nouns (`abusador`, `acreano`, `anabolizante`, `ansiolítico`):
+
+| Pile (`pilha`) | Rule | Count | Suggestion |
+|---|---|---|---|
+| `adj` | no noun-prone ending | 2,403 | `adj` |
+| `adj_conf` | `-ante/-ente`, `-ico`, `-ário/-eiro`, `-ado/-ido`: almost always adjectives, sometimes nouns (`siderúrgica`, `refratário`) | 1,314 | check |
+| `pes_conf` | `-dor/-tor/-triz`, `-ista`, demonyms (`-ense`, `-ano`, `-ês`…): the CSV usually puts these in Pessoas, but some are plain adjectives (`desanimador`, `otimista`) | 280 | check |
+
+Left out on purpose: code `av` (616; PortiLexicon also says verb, the conjugator didn't confirm
+it). In the CSV those are nearly all action nouns (`cavalgada`, `chicotada`, `baforada`).
+Known misses in `adj`: a few nouns with no telling ending (`cômoda`, `vestal`).
 
 ## Not done yet
 
