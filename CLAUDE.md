@@ -342,10 +342,10 @@ Real classes come from **PortiLexicon-UD** (USP/C4AI, MIT), preprocessed by
 ## Filter order
 
 Both panels (sidebar and phone sheet) list the filters in the user's order of use
-(2026-11-23): **Classe gramatical, Sentido, Número de sílabas, Início exato, Terminação
-exata, Consoantes em qualquer ordem, Vogais em qualquer ordem, Consoantes ao redor da
-tônica, Vogais ao redor da tônica, Com estas letras ou sílabas, Sem estas letras ou
-sílabas** — then an
+(2026-11-23; *Com estas letras* moved up on 2026-12-19): **Classe gramatical, Sentido,
+Número de sílabas, Início exato, Terminação exata, Com estas letras ou sílabas, Consoantes
+em qualquer ordem, Vogais em qualquer ordem, Consoantes ao redor da tônica, Vogais ao redor
+da tônica, Sem estas letras ou sílabas** — then an
 **Outros filtros** divider (`.filtros-divisor`) and everything else. Keep the two panels in
 the same order; each section is a self-contained `<div class="sb-section">` /
 `<div class="sh-section">` block, so reordering means moving whole blocks.
