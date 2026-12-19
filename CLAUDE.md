@@ -358,8 +358,10 @@ the same order; each section is a self-contained `<div class="sb-section">` /
 - **Com estas letras ou sílabas** (`FILTROS_CONTEM.incluir`) — the mirror of the exclusion
   field: every item is required (AND), anywhere in the word (`lh` → filho, mulher;
   `m, tr` → metro, mestre). Same parsing, accent folding and `*` as below; one regex per item.
+  **Slash = OR inside an item** (2026-12-19): `x/ch/sh` → has x, ch or sh (2,479 words);
+  `m, x/ch` → has m and also x or ch. Spaces around the slash don't count (`x / ch` = `x/ch`).
 - **Sem estas letras ou sílabas** (`FILTROS_CONTEM.excluir`) — comma or space separated;
-  drops a word containing any item. Accent-insensitive through `_normParaContem` (`i`
+  drops a word containing any item; a slash separates items too (`x/ch` = `x, ch`). Accent-insensitive through `_normParaContem` (`i`
   drops `saída`; `ç` stays distinct), and `*` works here too.
 - **Vogais em qualquer ordem** (`FILTROS_CONTEM.vogLivre`) — `o a`, `oa` or a whole word.
   Vowels come from `espinhaVocal` (silent `u` of que/gui dropped, accents and tilde folded
