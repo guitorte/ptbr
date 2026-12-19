@@ -282,10 +282,13 @@ nowhere). The problem is not lacking an intention but having one of the wrong ki
 
 > "Eu diria que não. Pela minha experiência, pela experiência da maioria das pessoas que eu
 > conheço, é você ter critérios de análise, você saber mais ou menos o que funciona e o que não
-> funciona, o que faz uma letra ser boa ou não, é completamente relevante e você só vai saber isso
+> funciona, o que faz uma letra ser boa ou não, é completamente irrelevante e você só vai saber isso
 > depois que você fez a letra. Seja pelo fato de você ter gostado dela, mais alguém ter gostado, ela
 > ter funcionado. […] Mas, quando você está escrevendo a letra, na maior parte do tempo você não tem
 > a mínima ideia, tanto que você está todo o tempo mexendo naquela letra, sempre insatisfeito."
+
+*(Corrected 2026-12-19: the voice transcription had "relevante"; the user meant **irrelevante** —
+having criteria is irrelevant while writing; they only show up after the lyric exists.)*
 
 #### The loop, as the user lives it (verbatim, 2026-12-19)
 
