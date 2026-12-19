@@ -288,6 +288,28 @@ Gemini gave a meaning to anyway (`aire`, `lipa`, `iru`), European spellings (`op
   common-first step of `_ordemResultado` have no effect (they still do with `?dic=completo`).
 - The song corpus and `build-corpus.js` don't use the dictionary; nothing to rebuild.
 
+### Which words the app can show (2026-12-19)
+
+**One rule: a word shows up in results only if it is in the active list.** By default that list is
+`k-palavras.txt` after `_listaBaseComum` + `acrescimos.txt` = 48,298 words. Everything else in the
+repo is reachable only in the ways below, or not at all.
+
+- **`?dic=completo` swaps the list, it doesn't add to it**: the list becomes `palavras.txt` alone
+  (145,744). `acrescimos.txt` isn't loaded (its words are in `palavras.txt` anyway), but the 18,402
+  forms that exist only in `k-palavras` (`vamos`, `alunos`, `espero`) disappear.
+- **Dropped by the cleanup** — of `k-palavras.txt`'s 51,865 lines, 31,074 survive: 12,096 only ever
+  capitalised (names, places, acronyms), 5,486 capitalised copies of a lowercase word (kept through
+  the lowercase form), 3,016 numbers/punctuation, 152 single letters, 39 clipping debris (`LIXO_BASE`).
+- **Never added**: the 115,848 words of `palavras.txt` outside the default list — the triage piles
+  *bronze* (not started), *dicionário* and *lixo*, and the 83 `err`/`?` of `dic/triagem/fora.tsv`.
+- **Classifying a word doesn't add it**: the CSV, `sentidos.txt`, the class files and the
+  `dic/triagem/` lists only describe words. 7 CSV words are outside the default list and never show.
+- **Exceptions**: a word typed in the search box (or a `#molde=` link) is analysed on the fly even if
+  it isn't in the list — it works as the anchor but can't appear as a result. Words added with the
+  **+** button go into `localStorage['ptbr-extras']` and are appended to the list on that browser only.
+- **To add a word for everyone**: append it to `acrescimos.txt`, run `node build-classes.js
+  <PortiLexicon clone>`, insert its CSV rows, run `node build-sentidos.js`.
+
 ---
 
 ## Word classes (`classe` / `classes`)
