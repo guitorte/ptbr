@@ -241,6 +241,37 @@ Observations, no plan attached:
    backward so the word lands with full weight; mystery writers likewise start from the solution
    and plant the clues.
 
+#### The bad intention: "I want to write a good lyric" (user, 2026-12-19)
+
+Back to intention: sometimes there is none at all (just exploring); sometimes there is one, and it
+is the worst kind.
+
+> "Tem momentos que você tem uma intenção que ela é completamente merda, porque a sua intenção é:
+> eu quero fazer uma letra boa. É só isso […]. O que significa fazer uma letra boa? Bom, esse é o
+> problema […], você não tem a mínima ideia do que é uma letra boa. Mas você sabe que uma letra boa,
+> para ser boa, ela tem que ser uma letra que ninguém mais fez. Ou seja, boa sorte. Você está
+> tentando definir um critério de que é uma letra boa, mas esse critério tem que gerar uma coisa
+> que é novidade."
+
+The problem, as discussed (to be confirmed by the user): **a judgement disguised as an intention.**
+
+1. **A criterion, not a direction** — "good" says how to judge a lyric once it exists, not how to
+   make one (setting off for "a nice place").
+2. **A negative criterion** — "nobody has done it" only eliminates; the infinite minus the known is
+   still infinite: no gradient, no warmer/colder.
+3. **The new can't be specified in advance** — Meno's paradox (Plato): how do you search for what
+   you don't know? It collides with the project's nature: a search engine needs a query, and "the
+   new" is a self-contradictory query.
+4. **Aiming at it directly sabotages it** — originality behaves like what Jon Elster calls "states
+   that are essentially by-products" (sleep, spontaneity): the harder you try, the further it gets.
+   Johnstone again: trying to be original kills spontaneity. The intention seats the judge before
+   the writer — the inner censor dressed as a goal.
+
+The contrast is the user's own: knowing *what the song is for, for whom, what the idea is* gets a
+lyric written in 15 minutes. Those are **generative** intentions (about subject, function,
+audience: they point somewhere). "Make it good" is **evaluative** (about quality: it points
+nowhere). The problem is not lacking an intention but having one of the wrong kind.
+
 Observation: the first three read as **start**, **transform** and **develop**. The third is what musicians
 know as having a riff but no song — a motif that needs repetition, variation and contrast to become
 a structure. All three come back to the missing question of §3: what to say, and where it goes.
