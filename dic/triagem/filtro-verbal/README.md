@@ -82,6 +82,17 @@ Left out on purpose: code `av` (616; PortiLexicon also says verb, the conjugator
 it). In the CSV those are nearly all action nouns (`cavalgada`, `chicotada`, `baforada`).
 Known misses in `adj`: a few nouns with no telling ending (`cômoda`, `vestal`).
 
+## Written into the CSV (2026-12-19)
+
+The 872 words of `substantivos-revisados.tsv` that had no CSV row — every noun of the base without
+a category — were inserted into `dic/substantivos-sentidos.csv` (876 rows, `sugestão Claude`,
+alphabetical position, existing lines untouched) and `sentidos.txt` was rebuilt: **166 words gained
+a meaning** (125 Pessoas, 11 Conceitos, 8 Objetos, 7 Tempo/artes, 4 Corpo/seres, 4 Ações, 3
+Instituições, 2 Relações, 1 Lugar, 1 Doença) and **706 went to section 5** (636 adj, 62 vrb, 8 err).
+`substantivos-sem-categoria.txt` (872) is now a historical list. Not written: the 6 suggested
+second codes for words already in the CSV (`vinha lug`, `pus obj`, `surdina obj`, `xingo aca`,
+`prós con`, `contras con`), and the filter piles (`filtro-verbal`, `filtro-adjetivos`).
+
 ## Not done yet
 
 - Writing any of this into the CSV (section 5 rows for the `vrb`/`part` piles) — waiting for the
