@@ -9,7 +9,7 @@ rap and pagode, where consonants are free and the vowels carry the echo.
 - **Locally:** `python -m http.server 8000` in the repo root, then <http://localhost:8000/frase/>
 - **Files:** `frase/index.html` (page), `frase/motor.js` (engine, runs in the browser and in Node),
   `../vogais.js` (vowel skeleton and costs, shared with `exp/`), `../som/engine.js`
-  (syllables and stress, shared with `som/` and `substantivos/`).
+  (syllables and stress, shared with `som/` and `listas/`).
 
 This file is the full record of the experiment: how to use the page, how it works, how it was
 built and why it is the way it is. `CLAUDE.md` has a short summary that points here.

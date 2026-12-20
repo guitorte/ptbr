@@ -206,14 +206,14 @@ mark { background:var(--mark); color:inherit; border-radius:2px; }
  * de verdade do filtro "Sentido" do app — sem alterar nada. Só leitura.
  *
  * Funciona em dois lugares sem mudar nada:
- *   · no repositório (substantivos/index.html): lê ../dic/…csv, "Rimas" abre ../exp/
+ *   · no repositório (listas/index.html): lê ../dic/…csv, "Rimas" abre ../exp/
  *   · publicada sozinha (com o CSV ao lado): lê ./substantivos-sentidos.csv, "Rimas" abre
  *     o app no GitHub Pages
  * A categoria aberta fica no hash, simples (#pessoas, #doencas): o voltar do navegador
  * funciona e o link pode ser enviado. Ficha, busca, modo e filtros ficam só na página.
  */
 const CSV_URLS = ['substantivos-sentidos.csv', '../dic/substantivos-sentidos.csv'];
-const NO_REPO = /\/substantivos\/(index\.html)?$/.test(location.pathname);
+const NO_REPO = /\/listas\/(index\.html)?$/.test(location.pathname);
 const RIMAS = NO_REPO ? '../exp/index.html' : 'https://guitorte.github.io/ptbr/exp/index.html';
 // Sílabas: o mesmo motor do app (som/engine.js, cópia fiel de silabificar), sem criar outra cópia.
 // Publicada sozinha, a página leva engine.js ao lado. Se não carregar, o filtro some e o resto funciona.
@@ -538,7 +538,7 @@ function carregarScript(src) {
   throw erro;
 })().catch(err => {
     $('main').innerHTML = `<p class="vazio">Não consegui ler <code>dic/substantivos-sentidos.csv</code> (${esc(String(err.message || err))}).<br>
-      Abra pelo servidor local, como o resto do projeto: <code>python -m http.server 8000</code> → <code>/substantivos/</code></p>`;
+      Abra pelo servidor local, como o resto do projeto: <code>python -m http.server 8000</code> → <code>/listas/</code></p>`;
   });
 }
 </script>
