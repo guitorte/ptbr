@@ -57,7 +57,7 @@ Each page is one rung of zoom:
 | flow (block / song) | which sounds are in the air, and what catches them? | `gancho/` |
 | whole lyric | how does this lyric sound? | `song-analysis.html` (Eco Sonoro) |
 | repertoire | how do real songwriters do it? | corpus / ESQ (no button in the app), songwriters' ruler (unmerged branch) |
-| drift | words found by chance | `pescar/` (PR #55), 🎲, `listas/` |
+| drift | words found by chance | `pescar/` (PR #55), 🎲, `subs/` |
 
 Gaps the ladder shows (2026-12-19):
 
@@ -84,7 +84,7 @@ something was missing). Status per moment.
 ### Moment 1 — Before: no target · **confirmed by the user (2026-12-19)**
 
 Not knowing yet what you are looking for: wanting raw material, words to rub together, an image
-to start from. Clues: 🎲, `pescar/`, browsing `listas/`, favourites as a word bank.
+to start from. Clues: 🎲, `pescar/`, browsing `subs/`, favourites as a word bank.
 
 **The user's note on this moment** (a peculiarity to keep in mind — *not* a request to change
 anything now):
@@ -445,7 +445,7 @@ Asked 2026-12-19, not yet answered:
 
 Discussed 2026-12-19, **paused** until the questions above are clearer. Principle: *the rooms keep
 their addresses; the back of the house gets organised* — pages stay where links already point
-(`exp/`, `frase/`, `gancho/`, `som/`, `listas/`; the last one is the one exception so far: the user
+(`exp/`, `frase/`, `gancho/`, `som/`, `subs/`; the last one is the one exception so far: the user
 renamed it from `substantivos/` on 2026-12-20); what changes is the support material
 around them: a front door `index.html` showing the ladder, `scripts/` for the builds, `docs/`
 for this file, later `corpus/` (after the lyrics decision, branches `claude/letras-privadas` and
