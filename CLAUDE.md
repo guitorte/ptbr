@@ -328,8 +328,18 @@ Real classes come from **PortiLexicon-UD** (USP/C4AI, MIT), preprocessed by
   main one, used by the lock pill). `calcClasses(pL)` reads `CLASSES_LEX`
   (filled by `_carregarClasses` before the dictionary is indexed); a word the
   lexicon doesn't know gets `calcClasse`'s ending-based guess for both.
+- **Tap / long-press** (2026-12-25): each class is neutral, included or excluded. Tap includes a
+  neutral one and clears a marked one; long-press excludes (again = clears). Included classes add up
+  (OR), exclusions always win: Subst. + ≠Verbo = 17,998 words (22,786 nouns minus the 4,788 that
+  can also be verbs); ≠Verbo alone = everything that can't be a verb. The `≠` button is gone from this
+  section (Acentuação and Frequência keep theirs). The pills in the bar follow the same gestures, one
+  per class (`_pilulasClasse`).
+  State is one string, `FILTROS.classe` = `'sub,adj,-vrb'` (− = excluded), read with `_lerClasses()`
+  and written with `_gravarClasses()`; `FILTROS_NEG` has no `classe`. Hash: `classe=sub,-vrb`, with or
+  without an anchor (old `locks=classe`/`neg=classe` links still open). As before, choosing a new
+  anchor word clears it; now the buttons show that (`renderLegoBar` calls `_syncClassesUI`).
 - **The filter matches any of the word's classes**: `canto` (noun + verb form)
-  shows up under Subst. and under Verbo; "≠ Verbo" removes every word that *can*
+  shows up under Subst. and under Verbo; excluding Verbo removes every word that *can*
   be a verb. These multi-class words are real homographs (`cerco`, `banca`,
   `aparelho` are also verb forms), not noise.
 - Main class: the ending-based guess if the lexicon confirms it, else the first
