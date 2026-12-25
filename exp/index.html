@@ -289,9 +289,9 @@ body {
 }
 .r-btn:active { transform: scale(0.91); }
 .r-btn.sel { background: var(--primary); border-color: var(--primary); color: #fff; }
-/* Classe gramatical tem toque longo: sem seleção de texto nem menu do sistema no botão */
-.r-btn[data-classe] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.r-btn[data-classe].sel-neg { text-decoration: line-through; }   /* riscado, e não um "≠" a mais: os botões não andam */
+/* Classe gramatical e sentido têm toque longo: sem seleção de texto nem menu do sistema no botão */
+.r-btn[data-classe], .sent-btn { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.r-btn[data-classe].sel-neg, .sent-btn.sel-neg { text-decoration: line-through; }   /* riscado, e não um "≠" a mais: os botões não andam */
 #filter-sheet .r-btn[data-classe] { min-height: 40px; font-size: 13px; }
 /* Sentido: uma linha por grupo; o chip do grupo vem primeiro, em negrito */
 .sent-grid { display: flex; flex-direction: column; gap: 14px; }
@@ -301,7 +301,8 @@ body {
 .sent-btn.sent-qualquer .sent-n { display: none; }
 .sent-btn.sent-grupo { font-weight: 800; color: var(--text); }
 .sent-btn.sent-grupo.sel { color: #fff; }
-.sent-btn.vazio:not(.sel):not(.sent-qualquer) { opacity: 0.45; }
+.sent-btn.sent-grupo.sel-neg { color: var(--neg-color); }
+.sent-btn.vazio:not(.sel):not(.sel-neg):not(.sent-qualquer) { opacity: 0.45; }
 #filter-sheet .sent-btn { min-height: 40px; font-size: 13px; }
 /* Vowel row */
 .vowel-row { display: flex; gap: 6px; }
@@ -838,7 +839,7 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
     <div class="sb-section">
       <span class="sb-label">Sentido (substantivos)</span>
       <div class="sent-grid" role="group" aria-label="Filtrar por sentido"></div>
-      <p class="sb-hint">Toque em várias para somar; o grupo marca todas as dele. O número é quantos dos resultados atuais têm aquele sentido. Só substantivos têm sentido.</p>
+      <p class="sb-hint">Mesmos gestos: toque inclui ou tira, toque longo exclui. O grupo age sobre todas as dele, menos as excluídas. O número é quantos dos resultados têm aquele sentido. Só substantivos têm sentido.</p>
     </div>
     <div class="sb-section">
       <span class="sb-label">Número de sílabas</span>
@@ -1144,7 +1145,7 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
     <div class="sh-section">
       <span class="sh-label">Sentido (substantivos)</span>
       <div class="sent-grid" role="group" aria-label="Filtrar por sentido"></div>
-      <p class="sb-hint">Toque em várias para somar; o grupo marca todas as dele. O número é quantos dos resultados atuais têm aquele sentido. Só substantivos têm sentido.</p>
+      <p class="sb-hint">Mesmos gestos: toque inclui ou tira, toque longo exclui. O grupo age sobre todas as dele, menos as excluídas. O número é quantos dos resultados têm aquele sentido. Só substantivos têm sentido.</p>
     </div>
     <div class="sh-section">
       <span class="sh-label">Número de sílabas</span>
@@ -1705,7 +1706,7 @@ function calcClasses(pL) {
    dic/substantivos-sentidos.csv → build-sentidos.js → dic/sentidos.txt).
    11 categorias em 4 grupos; uma palavra pode ter várias (igreja: lugar e
    instituição). Só substantivos têm sentido: adjetivos, verbos etc. ficam
-   sem, e somem quando o filtro de sentido está ligado. */
+   sem: somem quando alguma categoria está incluída, e ficam quando só há excluídas. */
 const SENTIDOS = [
     { grupo: 'Concretos', cats: [['pes','Pessoas'], ['lug','Lugares'], ['obj','Objetos e substâncias'], ['ser','Corpo e seres vivos']] },
     { grupo: 'Abstratos', cats: [['aca','Ações e eventos'], ['con','Conceitos e qualidades'], ['doe','Doenças'], ['tem','Tempo, ciências e artes']] },
@@ -2553,7 +2554,9 @@ function _renderFavGrid() {
 }
 
 let FILTRO_TRACOS  = new Set(); // traços fonéticos exigidos na coda
-let FILTRO_SENTIDOS = new Set(); // categorias de sentido escolhidas (vazio = qualquer); soma (OU)
+let FILTRO_SENTIDOS = new Set();     // categorias de sentido incluídas (vazio = qualquer); soma (OU)
+let FILTRO_SENTIDOS_NAO = new Set(); // categorias excluídas: tiram a palavra mesmo que ela tenha um sentido incluído
+const _temSentido = () => FILTRO_SENTIDOS.size + FILTRO_SENTIDOS_NAO.size > 0;
 let CONTAGEM_SENTIDOS = {};      // quantos dos resultados atuais caem em cada categoria
 // tolerancia: 0=exato, 1=tier≤1 (sonoridade), 2=tier≤2 (r/l, m/n)
 
@@ -2583,7 +2586,8 @@ let iObserver           = null;
 let buildSilabas        = 0;
 let buildSilMode        = 'eq'; // 'eq' | 'lte' | 'gte'
 
-const CAMPOS_MOLDE = ['rimaPerfeita','vogaisRima','espinhaVocal','onsetTonico','familiaCluster','coda','classe','freq'];
+// Travas soltas ao trocar de palavra-base. A classe fica de fora: é um filtro que continua valendo.
+const CAMPOS_MOLDE = ['rimaPerfeita','vogaisRima','espinhaVocal','onsetTonico','familiaCluster','coda','freq'];
 
 /* ═══════════════════════════════════════════════════════════════
    4. INDEXAÇÃO
@@ -2675,7 +2679,7 @@ function processarBusca() {
     let temCriterio = alvoAtual !== null
         || Object.values(FILTROS).some(v => v !== null)
         || Object.values(FILTROS_CONTEM).some(v => v !== null && v !== 0)
-        || FILTRO_SENTIDOS.size > 0;
+        || _temSentido();
     if (!temCriterio) {
         resultadosFiltrados = [];
         CONTAGEM_SENTIDOS = {}; _renderSentidos();
@@ -2851,6 +2855,8 @@ function processarBusca() {
     }
     if (FILTRO_SENTIDOS.size)
         resultadosFiltrados = resultadosFiltrados.filter(i => i.sentidos.some(c => FILTRO_SENTIDOS.has(c)));
+    if (FILTRO_SENTIDOS_NAO.size)   // só excluir mantém as palavras sem sentido (verbos, adjetivos…)
+        resultadosFiltrados = resultadosFiltrados.filter(i => !i.sentidos.some(c => FILTRO_SENTIDOS_NAO.has(c)));
     _renderSentidos();
     renderResultados();
     _updateHash();
@@ -3134,7 +3140,7 @@ function _rebuildGrid() {
         let isVirgin = !alvoAtual && entradaInvalida === null
             && !Object.values(FILTROS).some(v => v !== null)
             && !Object.values(FILTROS_CONTEM).some(v => v !== null && v !== 0)
-            && FILTRO_SENTIDOS.size === 0;
+            && !_temSentido();
         let msg = entradaInvalida !== null
             ? (/\s/.test(entradaInvalida) && entradaInvalida.split(/\s+/).every(palavraValida)
                 // Duas ou mais palavras: a busca por frase (../frase/) é que sabe lidar com isso
@@ -3490,7 +3496,7 @@ function resetFiltros() {
     });
     FILTRO_TRACOS.clear();
     document.querySelectorAll('[data-traco]').forEach(b => b.classList.remove('sel'));
-    FILTRO_SENTIDOS.clear();
+    FILTRO_SENTIDOS.clear(); FILTRO_SENTIDOS_NAO.clear();
     _syncSilModeUI();
     _syncFiltrosUI();
     processarBusca();
@@ -3547,41 +3553,66 @@ function _updateFabBadge() {
     let hasFiltros = Object.entries(FILTROS).some(([k,v]) => !CAMPOS_MOLDE.includes(k) && v !== null)
         || Object.values(FILTROS_CONTEM).some(v => v !== null && v !== 0)
         || FILTRO_TRACOS.size > 0
-        || FILTRO_SENTIDOS.size > 0;
+        || _temSentido();
     document.getElementById('filter-fab').classList.toggle('has-filters', hasFiltros);
 }
 
-// Chips de sentido: categoria liga/desliga; o chip do grupo liga/desliga o grupo todo
-function toggleSentido(chave) {
+/* Chips de sentido: os mesmos gestos da classe gramatical (toque inclui/tira, toque longo exclui).
+   O chip do grupo age sobre as categorias dele: o toque inclui as que não estão excluídas, então
+   "Concretos" + "Pessoas" excluída dá no mesmo em qualquer ordem. */
+const _catsDoSentido = chave => {
     const grupo = SENTIDOS.find(g => g.grupo === chave);
-    if (grupo) {
-        const cods = grupo.cats.map(c => c[0]);
-        const todos = cods.every(c => FILTRO_SENTIDOS.has(c));
-        cods.forEach(c => todos ? FILTRO_SENTIDOS.delete(c) : FILTRO_SENTIDOS.add(c));
-    } else if (chave === '') {
-        FILTRO_SENTIDOS.clear();
-    } else if (FILTRO_SENTIDOS.has(chave)) FILTRO_SENTIDOS.delete(chave);
-    else FILTRO_SENTIDOS.add(chave);
+    return grupo ? grupo.cats.map(c => c[0]) : [chave];
+};
+function toggleSentido(chave) {
+    const sim = FILTRO_SENTIDOS, nao = FILTRO_SENTIDOS_NAO;
+    if (chave === '') { sim.clear(); nao.clear(); }
+    else {
+        const cods = _catsDoSentido(chave);
+        const livres = cods.filter(c => !nao.has(c));
+        if (!livres.length) cods.forEach(c => nao.delete(c));                          // tudo excluído → neutro
+        else if (livres.every(c => sim.has(c))) livres.forEach(c => sim.delete(c));    // já incluído → neutro
+        else livres.forEach(c => sim.add(c));
+    }
     if (navigator.vibrate) navigator.vibrate(15);
     processarBusca(); _updateFabBadge();
 }
+function negarSentido(chave) {
+    const cods = _catsDoSentido(chave);
+    const negado = cods.every(c => FILTRO_SENTIDOS_NAO.has(c));
+    cods.forEach(c => {
+        FILTRO_SENTIDOS.delete(c);
+        if (negado) FILTRO_SENTIDOS_NAO.delete(c); else FILTRO_SENTIDOS_NAO.add(c);
+    });
+    if (navigator.vibrate) navigator.vibrate([10,30,70]);
+    processarBusca(); _updateFabBadge();
+}
+// Os botões são criados uma vez e só atualizados depois: trocar o botão no meio
+// de um toque longo faria o toque se perder.
 function _renderSentidos() {
-    const n = c => CONTAGEM_SENTIDOS[c] || 0;
-    const chip = (chave, rotulo, qtd, sel, cls) =>
-        `<button class="r-btn sent-btn${cls ? ' ' + cls : ''}${sel ? ' sel' : ''}${qtd ? '' : ' vazio'}"
-                 data-sentido="${chave}" aria-pressed="${sel}">${rotulo}<span class="sent-n">${qtd.toLocaleString('pt-BR')}</span></button>`;
-    const html =
-        `<div class="radio-row sent-linha">${chip('', 'Qualquer', 0, FILTRO_SENTIDOS.size === 0, 'sent-qualquer')}</div>` +
-        SENTIDOS.map(g => {
-            const cods = g.cats.map(c => c[0]);
-            const soma = n(g.grupo);
-            const todos = cods.every(c => FILTRO_SENTIDOS.has(c));
-            return `<div class="radio-row sent-linha">` +
-                   chip(g.grupo, g.grupo, soma, todos, 'sent-grupo') +
-                   g.cats.map(([c, r]) => chip(c, r, n(c), FILTRO_SENTIDOS.has(c))).join('') +
-                   `</div>`;
-        }).join('');
-    document.querySelectorAll('.sent-grid').forEach(el => { el.innerHTML = html; });
+    const sim = FILTRO_SENTIDOS, nao = FILTRO_SENTIDOS_NAO;
+    const chip = (chave, rotulo, cls = '') =>
+        `<button class="r-btn sent-btn ${cls}" data-sentido="${chave}" data-rotulo="${rotulo}">${rotulo}<span class="sent-n"></span></button>`;
+    document.querySelectorAll('.sent-grid').forEach(el => {
+        if (!el.firstElementChild) el.innerHTML =
+            `<div class="radio-row sent-linha">${chip('', 'Qualquer', 'sent-qualquer')}</div>` +
+            SENTIDOS.map(g => `<div class="radio-row sent-linha">` + chip(g.grupo, g.grupo, 'sent-grupo') +
+                g.cats.map(([c, r]) => chip(c, r)).join('') + `</div>`).join('');
+        el.querySelectorAll('[data-sentido]').forEach(b => {
+            const chave = b.dataset.sentido, cods = _catsDoSentido(chave);
+            const livres = cods.filter(c => !nao.has(c));
+            const neg = !livres.length;
+            const sel = chave ? !neg && livres.every(c => sim.has(c)) : !_temSentido();
+            const qtd = CONTAGEM_SENTIDOS[chave] || 0;
+            b.classList.toggle('sel', sel);
+            b.classList.toggle('sel-neg', neg);
+            b.classList.toggle('vazio', !qtd);
+            b.setAttribute('aria-pressed', sel);
+            b.setAttribute('aria-label', chave
+                ? `${b.dataset.rotulo}, ${qtd.toLocaleString('pt-BR')}${neg ? ', excluída' : ''}` : 'Qualquer');
+            b.querySelector('.sent-n').textContent = qtd.toLocaleString('pt-BR');
+        });
+    });
 }
 
 function toggleTrace(traco) {
@@ -3847,6 +3878,7 @@ function _restoreFromHash() {
             modoBusca = (params.modo === 'cons' || params.modo === 'vog') ? params.modo : 'rima';
             _syncModoUI();
             CAMPOS_MOLDE.forEach(k => { FILTROS[k] = null; FILTROS_NEG[k] = false; });
+            FILTROS.classe = null;   // o link diz a classe
             document.getElementById('input-a').value = params.molde;
             document.getElementById('btn-clear-a').classList.remove('hidden');
             if (params.locks) params.locks.split(',').forEach(k => {
@@ -3870,6 +3902,7 @@ function _restoreFromHash() {
             }
             renderLegoBar();
             processarBusca();
+            _updateFabBadge();
         } else if ('c' in params) {
             alvoAtual = null;
             for (let [k,v] of Object.entries(params)) {
@@ -3880,6 +3913,7 @@ function _restoreFromHash() {
             buildSilabas = FILTROS.numSilabas || 0;
             _syncFiltrosUI();
             processarBusca();
+            _updateFabBadge();
         }
     } finally { _hashPaused = false; }
 }
@@ -4125,9 +4159,14 @@ function toggleFiltrosFixos() {
 try { _aplicarFiltrosFixos(localStorage.getItem(FIXAR_KEY) === '1'); } catch { _aplicarFiltrosFixos(false); }
 
 // Chips de sentido (barra lateral e folha)
-document.addEventListener('click', e => {
-    const b = e.target.closest('.sent-grid [data-sentido]');
-    if (b) toggleSentido(b.dataset.sentido);
+_renderSentidos();
+document.querySelectorAll('.sent-grid [data-sentido]').forEach(b => {
+    const chave = b.dataset.sentido;
+    if (chave) _addLongPress(b, () => negarSentido(chave));
+    b.addEventListener('click', () => {
+        if (_lpSuppressClick) { _lpSuppressClick = false; return; }   // clique que sobra do toque longo
+        toggleSentido(chave);
+    });
 });
 
 // Category chips (modo CONS): click + teclado
