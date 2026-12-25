@@ -289,6 +289,10 @@ body {
 }
 .r-btn:active { transform: scale(0.91); }
 .r-btn.sel { background: var(--primary); border-color: var(--primary); color: #fff; }
+/* Classe gramatical tem toque longo: sem seleção de texto nem menu do sistema no botão */
+.r-btn[data-classe] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.r-btn[data-classe].sel-neg { text-decoration: line-through; }   /* riscado, e não um "≠" a mais: os botões não andam */
+#filter-sheet .r-btn[data-classe] { min-height: 40px; font-size: 13px; }
 /* Sentido: uma linha por grupo; o chip do grupo vem primeiro, em negrito */
 .sent-grid { display: flex; flex-direction: column; gap: 14px; }
 .sent-linha { gap: 6px; }
@@ -821,17 +825,15 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   <!-- Sidebar (desktop only) -->
   <aside id="sidebar" aria-label="Filtros">
     <div class="sb-section">
-      <div class="sb-label-row">
-        <span class="sb-label">Classe gramatical</span>
-        <button class="neg-toggle" data-negkey="classe" onclick="toggleNeg('classe')" title="Excluir valor selecionado">≠</button>
+      <span class="sb-label">Classe gramatical</span>
+      <div class="radio-row" role="group" aria-label="Filtrar por classe gramatical">
+        <button class="r-btn sel" data-classe="" aria-pressed="true">Qualquer</button>
+        <button class="r-btn" data-classe="sub" aria-pressed="false">Subst.</button>
+        <button class="r-btn" data-classe="adj" aria-pressed="false">Adj.</button>
+        <button class="r-btn" data-classe="vrb" aria-pressed="false">Verbo</button>
+        <button class="r-btn" data-classe="adv" aria-pressed="false">Adv.</button>
       </div>
-      <div class="radio-row">
-        <button class="r-btn sel" data-classe="" onclick="setClasse(null)">Qualquer</button>
-        <button class="r-btn" data-classe="sub" onclick="setClasse('sub')">Subst.</button>
-        <button class="r-btn" data-classe="adj" onclick="setClasse('adj')">Adj.</button>
-        <button class="r-btn" data-classe="vrb" onclick="setClasse('vrb')">Verbo</button>
-        <button class="r-btn" data-classe="adv" onclick="setClasse('adv')">Adv.</button>
-      </div>
+      <p class="sb-hint">Toque: inclui (várias somam). Toque de novo: tira. Toque longo: exclui a classe inteira, até as palavras que também são de outra.</p>
     </div>
     <div class="sb-section">
       <span class="sb-label">Sentido (substantivos)</span>
@@ -1129,17 +1131,15 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   </div>
   <div class="sheet-body">
     <div class="sh-section">
-      <div class="sh-label-row">
-        <span class="sh-label">Classe gramatical</span>
-        <button class="neg-toggle" data-negkey="classe" onclick="toggleNeg('classe')" title="Excluir valor selecionado">≠</button>
+      <span class="sh-label">Classe gramatical</span>
+      <div class="radio-row" role="group" aria-label="Filtrar por classe gramatical">
+        <button class="r-btn sel" data-classe="" aria-pressed="true">Qualquer</button>
+        <button class="r-btn" data-classe="sub" aria-pressed="false">Subst.</button>
+        <button class="r-btn" data-classe="adj" aria-pressed="false">Adj.</button>
+        <button class="r-btn" data-classe="vrb" aria-pressed="false">Verbo</button>
+        <button class="r-btn" data-classe="adv" aria-pressed="false">Adv.</button>
       </div>
-      <div class="radio-row">
-        <button class="r-btn sel" data-classe="" onclick="setClasse(null)">Qualquer</button>
-        <button class="r-btn" data-classe="sub" onclick="setClasse('sub')">Subst.</button>
-        <button class="r-btn" data-classe="adj" onclick="setClasse('adj')">Adj.</button>
-        <button class="r-btn" data-classe="vrb" onclick="setClasse('vrb')">Verbo</button>
-        <button class="r-btn" data-classe="adv" onclick="setClasse('adv')">Adv.</button>
-      </div>
+      <p class="sb-hint">Toque: inclui (várias somam). Toque de novo: tira. Toque longo: exclui a classe inteira, até as palavras que também são de outra.</p>
     </div>
     <div class="sh-section">
       <span class="sh-label">Sentido (substantivos)</span>
@@ -2063,13 +2063,14 @@ let FILTROS = {
     numSilabas: null, acentuacao: null, vogalTonica: null,
     onsetTonico: null, familiaCluster: null,
     rimaPerfeita: null, vogaisRima: null, espinhaVocal: null,
-    coda: null, classe: null, freq: null,
+    coda: null, freq: null,
+    classe: null,   // lista "sub,adj,-vrb": sem sinal = incluída, com − = excluída (ver _lerClasses)
 };
 let FILTROS_NEG = {
     numSilabas: false, acentuacao: false, vogalTonica: false,
     onsetTonico: false, familiaCluster: false,
     rimaPerfeita: false, vogaisRima: false, espinhaVocal: false,
-    coda: false, classe: false, freq: false,
+    coda: false, freq: false,   // a exclusão de classe fica no próprio FILTROS.classe
 };
 let FILTROS_CONTEM = {
     vogais: null, consoantes: null, tolerancia: 0,
@@ -2715,12 +2716,16 @@ function processarBusca() {
         : null;
     if (livreQ && !livreQ.s) livreQ = null;
     if (alvoB) base = base.filter(i => i.palavra !== alvoB.palavra);
+    const { sim: classesSim, nao: classesNao } = _lerClasses();
     let filtrados = base.filter(item => {
+        // classe: a palavra conta em todas as que PODE ter (canto → subst. e verbo).
+        // Incluídas somam (OU); uma excluída tira a palavra mesmo que ela também seja de uma incluída.
+        if (classesSim.size && !item.classes.some(c => classesSim.has(c))) return false;
+        if (classesNao.size &&  item.classes.some(c => classesNao.has(c))) return false;
         for (let [k, v] of Object.entries(FILTROS)) {
-            if (v === null) continue;
+            if (v === null || k === 'classe') continue;
             if (k === 'numSilabas') continue; // handled separately with range mode
-            // classe: a palavra entra se PODE ser daquela classe (canto → subst. e verbo)
-            let match = k === 'classe' ? item.classes.includes(v) : item[k] === v;
+            let match = item[k] === v;
             if (FILTROS_NEG[k]) { if (match) return false; }
             else                 { if (!match) return false; }
         }
@@ -2990,16 +2995,32 @@ const DEF_BLOCOS = [
     { id: 'vogalTonica',    label: v => `/${v.toUpperCase()}/`,            show: () => true },
     { id: 'onsetTonico',    label: v => `onset:${v}`,                     show: v => v !== '' },
     { id: 'coda',           label: v => `-${v}`,                          show: v => v !== '' },
-    { id: 'classe',         label: v => CLASSE_LABEL[v] || v,             show: v => v !== 'outro' },
+    { id: 'classe' },   // várias ao mesmo tempo: _pilulasClasse
     { id: 'freq',           label: v => FREQ_LABEL[v] || v,               show: () => true },
     { id: 'familiaCluster', label: v => FAM_LABEL[v] || v,                show: v => v!=='si'&&v!=='vz' },
     { id: 'espinhaVocal',   label: v => `spine:${v}`,                     show: v => v.length > 1 },
 ];
 
+// Uma pílula por classe no filtro (e a da palavra-base, para travar); toque e
+// toque longo fazem o mesmo que nos botões do painel.
+function _pilulasClasse() {
+    const { sim, nao } = _lerClasses();
+    const cods = CLASSES_FILTRO.filter(c => sim.has(c) || nao.has(c) || (alvoAtual && alvoAtual.classe === c));
+    return cods.map(c => {
+        const cls = nao.has(c) ? ' negated' : sim.has(c) ? ' locked' : '';
+        return `<button class="lego-pill${cls}" data-lego="classe:${c}"
+                    role="switch" aria-checked="${cls !== ''}"
+                    aria-label="${nao.has(c) ? 'Excluir: ' : sim.has(c) ? 'Ativo: ' : 'Travar: '}${CLASSE_LABEL[c]}"
+                >${nao.has(c) ? '≠ ' : sim.has(c) ? '🔒 ' : ''}${CLASSE_LABEL[c]}</button>`;
+    }).join('');
+}
+
 function renderLegoBar() {
+    _syncClassesUI();
     let bar = document.getElementById('lego-bar');
     if (!alvoAtual) {
         bar.innerHTML = DEF_BLOCOS.map(def => {
+            if (def.id === 'classe') return _pilulasClasse();
             let val = FILTROS[def.id];
             if (val === null || !def.show(val)) return '';
             let negated = FILTROS_NEG[def.id];
@@ -3013,6 +3034,7 @@ function renderLegoBar() {
         return;
     }
     bar.innerHTML = DEF_BLOCOS.map(def => {
+        if (def.id === 'classe') return _pilulasClasse();
         let val = alvoAtual[def.id];
         if (!def.show(val)) return '';
         let locked  = FILTROS[def.id] !== null;
@@ -3027,6 +3049,7 @@ function renderLegoBar() {
 }
 
 function toggleLego(id) {
+    if (id.startsWith('classe:')) { toggleClasse(id.slice(7)); return; }
     if (!alvoAtual) {
         FILTROS[id] = null; FILTROS_NEG[id] = false;
         if (id === 'numSilabas') {
@@ -3061,6 +3084,7 @@ function toggleLego(id) {
     processarBusca();
 }
 function negarLego(id) {
+    if (id.startsWith('classe:')) { negarClasse(id.slice(7)); return; }
     if (!alvoAtual) {
         if (FILTROS_NEG[id]) { FILTROS[id] = null; FILTROS_NEG[id] = false; }
         else { FILTROS_NEG[id] = true; }
@@ -3371,12 +3395,51 @@ function _onOnsetInput(e) {
     }, 300);
 }
 
-function setClasse(val) {
-    FILTROS.classe = val;
-    _syncFiltrosUI();
-    if (navigator.vibrate) navigator.vibrate(20);
-    processarBusca();
+/* Classe gramatical: cada classe está neutra, incluída ou excluída.
+   Toque: neutra → incluída; marcada (incluída ou excluída) → neutra.
+   Toque longo: → excluída; já excluída → neutra. */
+const CLASSES_FILTRO = ['sub', 'adj', 'vrb', 'adv'];
+function _lerClasses(v = FILTROS.classe) {
+    const itens = v ? v.split(',') : [];
+    return { sim: new Set(CLASSES_FILTRO.filter(c => itens.includes(c))),
+             nao: new Set(CLASSES_FILTRO.filter(c => itens.includes('-' + c))) };
+}
+function _gravarClasses({ sim, nao }) {
+    FILTROS.classe = CLASSES_FILTRO.filter(c => sim.has(c) || nao.has(c))
+        .map(c => nao.has(c) ? '-' + c : c).join(',') || null;
+}
+function _mudarClasses(estado, vibra) {
+    _gravarClasses(estado);
+    if (navigator.vibrate) navigator.vibrate(vibra);
+    processarBusca();      // redesenha também os botões e as pílulas (renderLegoBar)
     _updateFabBadge();
+}
+function toggleClasse(c) {
+    const e = _lerClasses();
+    const marcada = e.sim.has(c) || e.nao.has(c);
+    e.sim.delete(c); e.nao.delete(c);
+    if (!marcada) e.sim.add(c);
+    _mudarClasses(e, marcada ? 15 : 40);
+}
+function negarClasse(c) {
+    const e = _lerClasses();
+    const negada = e.nao.has(c);
+    e.sim.delete(c); e.nao.delete(c);
+    if (!negada) e.nao.add(c);
+    _mudarClasses(e, [10,30,70]);
+}
+function limparClasses() { _mudarClasses({ sim: new Set(), nao: new Set() }, 15); }
+function _syncClassesUI() {
+    const { sim, nao } = _lerClasses();
+    document.querySelectorAll('[data-classe]').forEach(b => {
+        const c = b.dataset.classe;
+        const sel = c ? sim.has(c) : !sim.size && !nao.size;
+        const neg = nao.has(c);
+        b.classList.toggle('sel', sel);
+        b.classList.toggle('sel-neg', neg);
+        b.setAttribute('aria-pressed', sel);
+        if (c) b.setAttribute('aria-label', CLASSE_LABEL[c] + (neg ? ', excluída' : ''));
+    });
 }
 
 function setFreq(val) {
@@ -3399,7 +3462,7 @@ function resetFiltros() {
     buildSilabas = 0;
     FILTROS.numSilabas = null; FILTROS.acentuacao = null; FILTROS.vogalTonica = null;
     FILTROS.onsetTonico = null; FILTROS.familiaCluster = null; FILTROS.classe = null; FILTROS.freq = null;
-    FILTROS_NEG.acentuacao = false; FILTROS_NEG.classe = false; FILTROS_NEG.freq = false;
+    FILTROS_NEG.acentuacao = false; FILTROS_NEG.freq = false;
     FILTROS_CONTEM.vogais = null; FILTROS_CONTEM.consoantes = null; FILTROS_CONTEM.tolerancia = 0;
     FILTROS_CONTEM.consAntes = null; FILTROS_CONTEM.vogAntes = null;
     FILTROS_CONTEM.consDepois = null; FILTROS_CONTEM.vogDepois = null;
@@ -3435,6 +3498,7 @@ function resetFiltros() {
 }
 
 function _syncFiltrosUI() {
+    _syncClassesUI();
     ['step-val','step-val-sh'].forEach(id => {
         let el = document.getElementById(id);
         if (el) el.textContent = buildSilabas === 0 ? 'Qualquer' : buildSilabas;
@@ -3442,7 +3506,6 @@ function _syncFiltrosUI() {
     // Map: CSS attribute prefix → FILTROS key
     const syncMap = [
         ['data-acento', 'acentuacao'],
-        ['data-classe', 'classe'],
         ['data-freq',   'freq'],
         ['data-fam',    'familiaCluster'],
     ];
@@ -3752,12 +3815,13 @@ function _updateHash() {
         if (modoBusca !== 'rima') parts.push('modo=' + modoBusca);
         let locks = [], negs = [];
         for (let k of Object.keys(FILTROS)) {
-            if (FILTROS[k] !== null) {
+            if (FILTROS[k] !== null && k !== 'classe') {
                 if (FILTROS_NEG[k]) negs.push(k); else locks.push(k);
             }
         }
         if (locks.length) parts.push('locks=' + locks.join(','));
         if (negs.length)  parts.push('neg='   + negs.join(','));
+        if (FILTROS.classe) parts.push('classe=' + FILTROS.classe);
     } else {
         let hasFilter = Object.values(FILTROS).some(v => v !== null);
         if (!hasFilter) { history.replaceState(null,'',location.pathname); return; }
@@ -3789,8 +3853,12 @@ function _restoreFromHash() {
                 if (k in FILTROS && alvoAtual[k] !== undefined) FILTROS[k] = alvoAtual[k];
             });
             if (params.neg) params.neg.split(',').forEach(k => {
-                if (k in FILTROS && alvoAtual[k] !== undefined) { FILTROS[k] = alvoAtual[k]; FILTROS_NEG[k] = true; }
+                if (k in FILTROS && alvoAtual[k] !== undefined) {
+                    if (k === 'classe') FILTROS.classe = '-' + alvoAtual.classe;   // links antigos
+                    else { FILTROS[k] = alvoAtual[k]; FILTROS_NEG[k] = true; }
+                }
             });
+            _gravarClasses(_lerClasses(params.classe || FILTROS.classe));   // só classes conhecidas
             if (params.alvoB) {
                 params.alvoB = palavraValida(params.alvoB);
                 let pb = params.alvoB && perfilFonetico(params.alvoB);
@@ -3808,6 +3876,7 @@ function _restoreFromHash() {
                 if (k === 'c') continue;
                 if (k in FILTROS) FILTROS[k] = (k === 'numSilabas') ? parseInt(v,10) : v;
             }
+            _gravarClasses(_lerClasses());
             buildSilabas = FILTROS.numSilabas || 0;
             _syncFiltrosUI();
             processarBusca();
@@ -4008,6 +4077,15 @@ document.getElementById('graf-depois-input-sh').addEventListener('input',e => _o
 
 // Lego pills — click + long press
 let _legoTimer = null, _legoLongFired = false;
+document.querySelectorAll('[data-classe]').forEach(b => {
+    const c = b.dataset.classe;
+    if (c) _addLongPress(b, () => negarClasse(c));
+    b.addEventListener('click', () => {
+        if (_lpSuppressClick) { _lpSuppressClick = false; return; }   // clique que sobra do toque longo
+        if (c) toggleClasse(c); else limparClasses();
+    });
+});
+
 const legoBar = document.getElementById('lego-bar');
 legoBar.addEventListener('pointerdown', e => {
     let pill = e.target.closest('[data-lego]');
