@@ -37,7 +37,7 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 | `subs/index.html` | **Read-only browser of `dic/substantivos-sentidos.csv`** (2026-11-28; folder renamed from `substantivos/` on 2026-12-20, so old `…/substantivos/` links no longer work): sections → categories with counts, each category's words by initial letter, search by início/contém/fim (accent- and cedilla-insensitive), filters *Sugestões Claude* and *Sugestões Gemini* (rows whose Observação says so), *Em 2+ categorias* and **Número de sílabas** (= ≤ ≥ and − value +, like `exp/`; 2026-11-28), word sheet with the syllable split, every category + note and a link to `../exp/index.html#molde=`. Syllables come from **`../som/engine.js`** loaded as a script (`window.Som.silabificar`, hyphenated words counted part by part) — it reuses that copy of the engine instead of adding a sixth, so an engine fix in `som/engine.js` reaches this page too; if the script fails, the syllable row hides and the rest works. The page's own script is wrapped in `{ }` so engine.js's globals can't clash with it. Reads the CSV itself — no build step, so it always shows the current classification. Hash = the open category, plain (`#pessoas`, `#doencas`), so links can be sent and back works. Also runs standalone (published as a claude.ai page with the CSV, and now `engine.js`, beside it): it tries `./substantivos-sentidos.csv` first, then `../dic/`, and "Buscar rimas" points to the GitHub Pages app when it is not inside the repo. Follows the viewer's `data-theme` as well as the system theme. Self-contained, same colours as `exp/` |
 | `notas.html` | **"Travado"** (2026-12-19): the user's spoken fragments on writing lyrics and being stuck (19 blocks, a bold title over each), cleaned only of verbal tics, made to send to a friend. Standalone, system font, not linked from the app. Live at `guitorte.github.io/ptbr/notas.html`. The same material, with the analysis, is in `docs/VISAO.md` |
 | `song-analysis.html` | Standalone page "Eco Sonoro" — phonetic analysis of a full lyric. **Carries its own inlined copy of the phonetic engine** |
-| `expv2/index.html` | **Trial copy of `exp/index.html`** (2026-12-25): same engine, search and filters, but the words are shown as **running text** (comma-separated paragraphs, one per band, or per initial letter when there is no anchor), after `pescar/` (branch `pescar-palavras`, PR #55). Only the drawing differs: `_palavraEl`, `_secaoDe`, `renderChunk`, `_setupObserver`, `_renderFavGrid`, one delegated long-press per list. Syllables start off (SÍL turns them on); no rhyme tag per word. Its own localStorage keys (`expv2-favs`, `-extras`, `-hist`, `-filtros-fixos`), seeded once from `exp/`'s, so nothing done there changes `exp/`. Not linked from the app. It is a full copy: a fix in `exp/` doesn't reach it — `diff exp/index.html expv2/index.html` shows what is really different |
+| `expv2/index.html` | Redirect only, for old links: → `exp/index.html?ver=lista` (see *Running-text view*). On the way it adds the words saved while it was a separate copy (`expv2-favs`, `expv2-extras`) to `exp/`'s, once |
 | `exp/v02.html` | Older standalone prototype ("Vocalis"), own inlined engine — historical, not wired to anything |
 | `exp/index.backup.html` | Pre-refactor snapshot of `exp/index.html` — historical |
 | `backup/` | Timestamped snapshots of `exp/` taken before risky engine changes |
@@ -187,7 +187,7 @@ Phase 3 (links with `frase/`, `exp/`) is planned, not built.
 
 ---
 
-## ⚠️ The phonetic engine is duplicated in 6 places
+## ⚠️ The phonetic engine is duplicated in 5 places
 
 `silabificar`, `identificarTonica`, `extrairRima` and the helpers around them are
 **copy-pasted**, not shared. A fix to one is a fix to none:
@@ -195,21 +195,20 @@ Phase 3 (links with `frase/`, `exp/`) is planned, not built.
 | Copy | Used by |
 |------|---------|
 | `exp/index.html` | the live app |
-| `expv2/index.html` | the running-text trial of `exp/` (whole-page copy) |
 | `build-corpus.js` | corpus index build |
 | `rhyme-extract.js` | per-song CLI |
 | `song-analysis.html` | Eco Sonoro page |
 | `som/engine.js` | Som (`silabificar`, `identificarTonica` + helpers, verbatim) — also loaded by `subs/` for syllable counts |
 
-Always patch all six, then rebuild the corpus. `exp/index.backup.html` and
+Always patch all five, then rebuild the corpus. `exp/index.backup.html` and
 `exp/v02.html` hold two more stale copies — leave those alone, they are archives.
 
 Two more live copies sit **outside** the repo, in the user's "Letras" project:
 `prosody-engine.js` (adds poetic scansion: sinérese, elisão, crase…) and the
-Eco Rítmico page (stress marking line by line). All seven (before `expv2/`) were aligned on 2026-11-28;
+Eco Rítmico page (stress marking line by line). All seven were aligned on 2026-11-28;
 a syllable or stress fix here should be offered there too.
 
-Verify: `grep -n "function identificarTonica" -A 10 exp/index.html expv2/index.html build-corpus.js rhyme-extract.js song-analysis.html som/engine.js`
+Verify: `grep -n "function identificarTonica" -A 10 exp/index.html build-corpus.js rhyme-extract.js song-analysis.html som/engine.js`
 
 `idxNucleo`/`semGlideQU` (the qu/gu fix for vowel fields) exist only in `exp/index.html` and
 `song-analysis.html`. The CLIs only compute rhymes, whose `extrairRima` already skips the
@@ -318,6 +317,24 @@ repo is reachable only in the ways below, or not at all.
   **+** button go into `localStorage['ptbr-extras']` and are appended to the list on that browser only.
 - **To add a word for everyone**: append it to `acrescimos.txt`, run `node build-classes.js
   <PortiLexicon clone>`, insert its CSV rows, run `node build-sentidos.js`.
+
+---
+
+## Running-text view (`?ver=lista`)
+
+`exp/index.html?ver=lista` shows the same results as **running text** instead of cards (2026-12-25):
+comma-separated paragraphs, one per band, or per initial letter when there is no anchor, after
+`pescar/` (branch `pescar-palavras`, PR #55). Same page, engine, filters, order and saved words;
+only the drawing differs. Combines with the full dictionary: `?dic=completo&ver=lista`. URL only, no
+button in the UI.
+
+- One switch: the constant `LISTA` + the class `lista` on `<html>`. All its CSS is under `.lista`;
+  its JS is `_renderChunkLista`, `_palavraEl`, `_secaoDe`, a branch in `_renderFavGrid`, and one
+  delegated long-press per list (`_addLongPress(…, seletor)`) instead of one per word.
+- Syllables start off (SÍL turns them on); no rhyme tag per word; lots of 240 words instead of 60.
+- `_updateHash` keeps `location.search`: emptying the box used to erase `?dic=`/`?ver=` from the address.
+- `_setupObserver` re-observes the sentinel after each lot, in both views: without it, a fast scroll to
+  the end could leave the list stuck, since IntersectionObserver only reports changes.
 
 ---
 

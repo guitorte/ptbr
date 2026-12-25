@@ -25,6 +25,8 @@
   --c-ass:      #E67E22;
   --c-prox:     #8E44AD;
   --c-ritmo:    #95A5A6;
+  --fav-texto:  #2f7d4f;
+  --fav-fundo:  #dcefe3;
   --safe-b:     env(safe-area-inset-bottom, 0px);
   --sidebar-w:  268px;
   --topbar-h:   56px;
@@ -49,6 +51,8 @@
     --c-ass:      #F39C12;
     --c-prox:     #9B59B6;
     --c-ritmo:    #7F8C8D;
+    --fav-texto:  #7fd39d;
+    --fav-fundo:  #1f3a2a;
   }
 }
 *,*::before,*::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -498,6 +502,22 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   font-size: 9px; color: var(--c-rima); line-height: 1;
 }
 .word-card { position: relative; }
+/* ═══ LISTA CORRIDA (?ver=lista) ═════════════════════════════
+   Parágrafos com as palavras separadas por vírgula, um por faixa (com
+   palavra-base) ou por letra inicial (só filtros), no modelo de pescar/. */
+.lista .grid { display: block; padding: 2px 14px 16px; max-width: 900px; margin: 0 auto; }
+.lista .grid h2 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; color: var(--muted); }
+.lista .grid p, .lista #fav-grid { display: block; margin: 0; font-size: 15px; line-height: 1.62; overflow-wrap: anywhere; }
+.lista .word-card {
+  display: inline; position: static; padding: 0; border: 0; border-radius: 3px; background: none;
+  font-size: inherit; font-weight: inherit; text-align: inherit;
+}
+.lista .word-card::before, .lista .word-card::after { content: none; }
+@media (hover: hover) { .lista .word-card:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.lista .word-card:active { background: var(--border); }
+.lista .word-card.favorito {
+  color: var(--fav-texto); background: var(--fav-fundo); font-weight: 600; padding: 0 2px; box-shadow: none;
+}
 #fav-panel {
   position: absolute; inset: 0; background: var(--bg);
   display: flex; flex-direction: column; z-index: 50;
@@ -2089,7 +2109,13 @@ let FILTROS_CONTEM = {
 ═══════════════════════════════════════════════════════════════ */
 let corpusEsquemas = null;
 let modoCorpus     = false;
-let mostrarSilabas = true;
+/* Outra forma de ver os resultados: ?ver=lista mostra as palavras em texto corrido, em vez de
+   caixas. Só o desenho muda; busca, filtros e palavras salvas são os mesmos. Combina com o
+   dicionário completo: ?dic=completo&ver=lista. */
+const LISTA = new URLSearchParams(location.search).get('ver') === 'lista';
+document.documentElement.classList.toggle('lista', LISTA);
+let mostrarSilabas = !LISTA;   // no texto corrido, começa com as palavras limpas (o botão SÍL liga)
+document.getElementById('btn-silabas').classList.toggle('active', mostrarSilabas);
 let favoritos      = new Set(JSON.parse(localStorage.getItem('ptbr-favs') || '[]'));
 let palavrasExtras = new Set(JSON.parse(localStorage.getItem('ptbr-extras') || '[]'));
 let dicSet         = new Set();   // todas as palavras indexadas (base + extras)
@@ -2521,7 +2547,11 @@ function _renderFavGrid() {
         return;
     }
     let frag = document.createDocumentFragment();
-    [...favoritos].forEach(palavra => {
+    if (LISTA) [...favoritos].forEach((palavra, i) => {
+        if (i) frag.append(', ');
+        frag.append(_palavraEl(palavra, perfilFonetico(palavra)));
+    });
+    else [...favoritos].forEach(palavra => {
         let perfil = perfilFonetico(palavra);
         let card = document.createElement('div');
         card.className = 'word-card favorito';
@@ -2581,7 +2611,7 @@ let resultadosVisiveis  = [];
 let FILTRO_BANDAS       = new Set();
 let FILTRO_CAT          = new Set();   // modo CONS: 'mesmas' e/ou consoantes faltantes ('m', 't'…)
 let itemsRenderizados   = 0;
-const CHUNK             = 60;
+const CHUNK             = LISTA ? 240 : 60;   // em texto corrido, uma tela leva umas 120 palavras
 let iObserver           = null;
 let buildSilabas        = 0;
 let buildSilMode        = 'eq'; // 'eq' | 'lte' | 'gte'
@@ -3161,16 +3191,62 @@ function _rebuildGrid() {
 }
 
 function _setupObserver() {
-    let sentinel = document.getElementById('sentinel');
-    iObserver = new IntersectionObserver(entries => {
-        if (entries[0].isIntersecting) renderChunk();
-    }, { root: document.getElementById('viewport'), rootMargin: '120px' });
+    const sentinel = document.getElementById('sentinel');
+    iObserver = new IntersectionObserver((entries, obs) => {
+        if (!entries[entries.length - 1].isIntersecting) return;
+        renderChunk();
+        // O observador só avisa quando a situação MUDA. Se o lote não encheu a tela (o
+        // texto corrido ocupa pouca altura) ou a rolagem já alcançou o fim de novo, ele se calaria e a
+        // lista pararia: observar outra vez força um novo aviso.
+        obs.unobserve(sentinel);
+        if (itemsRenderizados < resultadosVisiveis.length) obs.observe(sentinel);
+    }, { root: document.getElementById('viewport'), rootMargin: LISTA ? '600px' : '120px' });
     iObserver.observe(sentinel);
+}
+
+// Uma palavra do texto corrido. Com SÍL ligado, sílabas separadas e tônica em destaque.
+function _palavraEl(palavra, perfil) {
+    const el = document.createElement('span');
+    el.className = 'word-card' + (favoritos.has(palavra) ? ' favorito' : '');
+    el.dataset.palavra = palavra;
+    if (perfil && mostrarSilabas) {
+        const sils = perfil.silabas, sepFinal = ehFinalAmbiguo(sils) ? ':' : '·';
+        el.innerHTML = sils.map((s, i) =>
+            (i === perfil.tonicaIndex ? `<span class="tonica">${_escHtml(s)}</span>` : _escHtml(s))
+            + (i === sils.length - 1 ? '' : i === sils.length - 2 ? sepFinal : '·')).join('');
+    } else el.textContent = palavra;
+    return el;
+}
+
+// Título do parágrafo: a faixa (com palavra-base) ou a letra inicial (só filtros)
+function _secaoDe(item) {
+    if (alvoAtual && item.score > 0) {
+        const b = BANDAS.find(b => b.key === getBandaKey(item.score));
+        return { id: 'faixa-' + b.key, titulo: _bandLabel(b), cor: b.color };
+    }
+    const l = _normParaContem(item.palavra[0]).replace('ç', 'c');
+    return { id: 'letra-' + l, titulo: l, cor: '' };
+}
+
+function _renderChunkLista(chunk) {
+    const grid = document.getElementById('grid');
+    let p = grid.querySelector('section:last-of-type p');   // o lote continua o parágrafo aberto
+    chunk.forEach(item => {
+        const sec = _secaoDe(item);
+        if (!p || p.dataset.secao !== sec.id) {
+            const section = document.createElement('section'), h = document.createElement('h2');
+            h.textContent = sec.titulo; h.style.color = sec.cor;
+            p = document.createElement('p'); p.dataset.secao = sec.id;
+            section.append(h, p); grid.appendChild(section);
+        } else p.append(', ');
+        p.append(_palavraEl(item.palavra, item));
+    });
 }
 
 function renderChunk() {
     if (itemsRenderizados >= resultadosVisiveis.length) return;
     let chunk = resultadosVisiveis.slice(itemsRenderizados, itemsRenderizados + CHUNK);
+    if (LISTA) { _renderChunkLista(chunk); itemsRenderizados += chunk.length; return; }
     let frag  = document.createDocumentFragment();
     chunk.forEach(item => {
         let card = document.createElement('div');
@@ -3725,13 +3801,16 @@ function _closeIntersect() {
 // so the synthetic click that follows finger-lift doesn't start a new search.
 let _lpSuppressClick = false;
 
-function _addLongPress(el, cb, delay = 420) {
+// Com `seletor`, el é a lista e o toque longo vale para o filho tocado (cb recebe esse filho).
+function _addLongPress(el, cb, delay = 420, seletor = null) {
     let timer = null;
     let startX = 0, startY = 0;
     const MOVE_TOL = 12; // px of finger jitter tolerated before treating it as a scroll
     const cancel = () => { clearTimeout(timer); timer = null; };
     const start = e => {
         _lpSuppressClick = false;
+        const alvo = seletor ? e.target.closest(seletor) : el;
+        if (!alvo) { cancel(); return; }
         // Uma seleção de texto do sistema (iOS) que tenha ficado ativa "engole" os
         // toques longos seguintes: limpa antes de começar a contar.
         const sel = window.getSelection && window.getSelection();
@@ -3742,7 +3821,7 @@ function _addLongPress(el, cb, delay = 420) {
             timer = null;
             _lpSuppressClick = true;
             if (navigator.vibrate) navigator.vibrate(15);
-            cb();
+            cb(alvo);
         }, delay);
     };
     const move = e => {
@@ -3855,7 +3934,7 @@ function _updateHash() {
         if (FILTROS.classe) parts.push('classe=' + FILTROS.classe);
     } else {
         let hasFilter = Object.values(FILTROS).some(v => v !== null);
-        if (!hasFilter) { history.replaceState(null,'',location.pathname); return; }
+        if (!hasFilter) { history.replaceState(null,'',location.pathname + location.search); return; }
         parts.push('c');
         for (let [k,v] of Object.entries(FILTROS)) {
             if (v !== null) parts.push(k + '=' + encodeURIComponent(v));
@@ -3928,6 +4007,11 @@ document.getElementById('grid').addEventListener('click', e => {
     if (!card || !card.dataset.palavra) return;
     setAlvoPalavra(card.dataset.palavra);
 });
+
+if (LISTA) {   // um ouvinte por lista: em texto corrido são milhares de palavras na tela
+    _addLongPress(document.getElementById('grid'), c => toggleFavorito(c.dataset.palavra), 420, '.word-card');
+    _addLongPress(document.getElementById('fav-grid'), c => { toggleFavorito(c.dataset.palavra); _renderFavGrid(); }, 420, '.word-card');
+}
 
 // Favorites panel: click = set search
 document.getElementById('fav-grid').addEventListener('click', e => {
