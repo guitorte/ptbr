@@ -336,8 +336,10 @@ Real classes come from **PortiLexicon-UD** (USP/C4AI, MIT), preprocessed by
   per class (`_pilulasClasse`).
   State is one string, `FILTROS.classe` = `'sub,adj,-vrb'` (− = excluded), read with `_lerClasses()`
   and written with `_gravarClasses()`; `FILTROS_NEG` has no `classe`. Hash: `classe=sub,-vrb`, with or
-  without an anchor (old `locks=classe`/`neg=classe` links still open). As before, choosing a new
-  anchor word clears it; now the buttons show that (`renderLegoBar` calls `_syncClassesUI`).
+  without an anchor (old `locks=classe`/`neg=classe` links still open). It **stays on when the anchor
+  word changes or the box is emptied** (2026-12-25: `classe` left `CAMPOS_MOLDE`, so it also lights the
+  FAB badge); only a tap, "Limpar tudo" or opening a `#molde=` link without `classe=` turns it off.
+  `renderLegoBar` calls `_syncClassesUI`, so the buttons always match the filter.
 - **The filter matches any of the word's classes**: `canto` (noun + verb form)
   shows up under Subst. and under Verbo; excluding Verbo removes every word that *can*
   be a verb. These multi-class words are real homographs (`cerco`, `banca`,
@@ -406,8 +408,14 @@ it also holds Gemini's suggestions for the added words (see the CSV in the file 
   Relações e normas). The CSV's sections 3 and 4 share the "Outros" row.
 - Every profile has `sentidos` (array of codes; empty for non-nouns). 1,643 words are
   in more than one category (128 before the Gemini rows) (`igreja`: lugar + instituição; `casa`: lugar + objeto).
-- **Multi-select, OR**: `FILTRO_SENTIDOS` (Set). A group chip toggles all of its
-  categories; "Qualquer" clears.
+- **Include / exclude, same gestures as the classes** (2026-12-25): tap includes or clears, long-press
+  excludes. `FILTRO_SENTIDOS` (included, OR) and `FILTRO_SENTIDOS_NAO` (excluded, always wins; a word
+  that is both Objeto and Pessoa goes: 4,723 → 4,663). Only exclusions = every other word stays,
+  verbs and adjectives included (add Subst. to keep nouns only).
+- A group chip acts on all of its categories: tap includes the ones not excluded (Concretos + excluded
+  Pessoas works in either order), long-press excludes them all. "Qualquer" clears both sets.
+- `_renderSentidos` builds the chips once and then updates them in place: replacing a button in the
+  middle of a long-press would lose the gesture.
 - Applied **at the end of `processarBusca`, after scoring**, so `CONTAGEM_SENTIDOS`
   can give every chip the number of *current results* in it (groups count each
   word once). Ranking is unchanged — the filter only removes.
@@ -484,7 +492,7 @@ These bands and weights are Rima mode only; CONS and VOG map their own similarit
 | `MODO_LIVRE` | `{cons, vog}` — `'exatas'` \| `'repete'` \| `'contem'` for the two any-order filters |
 | `modoBusca` | `'rima'` \| `'cons'` \| `'vog'` — which engine ranks the results |
 | `FILTRO_CAT` | Selected category chips in CONS/VOG mode (`'mesmas'` and/or missing-sound symbols) |
-| `FILTRO_SENTIDOS` | Selected meaning categories (Set of `pes`, `lug`…; empty = any) |
+| `FILTRO_SENTIDOS`, `FILTRO_SENTIDOS_NAO` | Included / excluded meaning categories (Sets of `pes`, `lug`…; both empty = any) |
 | `CONTAGEM_SENTIDOS` | Results per meaning category and per group, for the chip counts |
 | `modoCorpus` | Boolean: ESQ mode active |
 | `corpusEsquemas` | Loaded corpus index (`null` until first ESQ use) |
