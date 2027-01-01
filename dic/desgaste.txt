@@ -1,0 +1,5275 @@
+@	387
+-a	10
+-á	70
+-ã	14
+-a-ha	1
+-á-lá	1
+-aa	1
+-aba	1
+-abe	3
+-abem	1
+-abes	1
+-ábios	3
+-abo	3
+-abtchevsky	1
+-aby	1
+-ac	1
+-aca	4
+-aça	7
+-açam	1
+-acan	1
+-acas	1
+-aças	3
+-ace	2
+-acho	3
+-ácias	1
+-ácil	2
+-ácio	2
+-ack	1
+-aco	9
+-aço	14
+-acos	1
+-aços	5
+-áctea	1
+-ada	80
+-adas	11
+-ade	51
+-aders	1
+-ades	2
+-ádio	2
+-ado	90
+-ados	15
+-ae	1
+-ãe	4
+-aem	2
+-ães	1
+-afa	1
+-afas	1
+-áfica	1
+-aga	2
+-agas	1
+-agem	9
+-agens	1
+-ago	2
+-agos	1
+-agra	2
+-agras	1
+-ágrima	2
+-ágrimas	4
+-água	2
+-ah	5
+-aham	1
+-ahan	1
+-ahn	1
+-ai	36
+-ái	1
+-aia	10
+-aiba	1
+-aile	1
+-aim	2
+-aio	1
+-airro	2
+-ais	72
+-aise	1
+-aiso	1
+-aissa	1
+-aith	1
+-aiva	3
+-aixo	1
+-ake	1
+-akesh	1
+-al	79
+-ala	13
+-alam	1
+-alça	1
+-álcool	1
+-alde	1
+-aldo	1
+-alha	8
+-alho	5
+-all	1
+-alma	8
+-almo	2
+-alo	4
+-alsa	2
+-alta	6
+-alto	6
+-alve	1
+-alves	1
+-am	3
+-ama	28
+-amba	6
+-ame	3
+-ames	1
+-amo	9
+-ampa	1
+-âmpago	1
+-ampo	1
+-ampop	1
+-amway	1
+-an	1
+-ana	15
+-anas	1
+-anca	2
+-ança	19
+-ancas	1
+-anças	1
+-ance	4
+-anche	1
+-ância	6
+-âncias	1
+-anco	1
+-anço	1
+-ancos	3
+-anda	4
+-ândalo	1
+-andas	1
+-ande	1
+-ando	52
+-andra	1
+-andro	2
+-ane	3
+-anga	1
+-ângela	2
+-anges	2
+-ango	1
+-angos	1
+-angue	3
+-anha	7
+-anhe	2
+-anho	3
+-ânia	1
+-ânico	1
+-anjo	3
+-ano	13
+-anos	10
+-ansa	1
+-anse	1
+-ânsia	1
+-anso	1
+-anta	6
+-antas	1
+-ante	17
+-antes	7
+-ântica	1
+-anto	16
+-antos	1
+-antra	1
+-ao	3
+-ão	183
+-ão-senhor	1
+-aos	1
+-ãos	10
+-ãozinho	1
+-ap	1
+-apa	2
+-ápápá	1
+-apas	1
+-ape	1
+-ápido	1
+-apo	1
+-ápula	1
+-aque	2
+-ar	240
+-ara	15
+-ára	1
+-aram	2
+-aras	1
+-arce	1
+-arco	1
+-arço	2
+-arde	11
+-área	2
+-arem	1
+-ares	6
+-arga	1
+-argas	1
+-argo	2
+-ária	1
+-ário	9
+-ários	3
+-arla	1
+-arley	2
+-armas	1
+-aro	6
+-arot	1
+-arra	4
+-arro	6
+-artas	2
+-arte	1
+-artes	1
+-arto	4
+-as	1
+-ás	19
+-asa	16
+-asça	1
+-áscara	1
+-asce	1
+-ase	3
+-asmas	1
+-aso	2
+-assa	8
+-asse	4
+-assem	1
+-asso	5
+-assos	1
+-asta	1
+-ástico	1
+-astro	1
+-ata	11
+-atam	2
+-atas	2
+-ate	2
+-ates	2
+-ático	2
+-átio	1
+-atit	2
+-ato	14
+-atos	5
+-atro	1
+-attan	1
+-au	8
+-aulo	8
+-auma	1
+-aura	1
+-auros	1
+-ausa	1
+-auso	1
+-auta	1
+-ava	18
+-avam	1
+-ave	1
+-ávea	1
+-áveis	2
+-ável	6
+-ávida	1
+-aviv	1
+-avo	1
+-avra	6
+-avras	7
+-axo	1
+-ay	3
+-aybes	1
+-aye	1
+-az	37
+-azes	1
+-azz	3
+-b	2
+-c	2
+-d	1
+-dj	1
+-dp	1
+-e	20
+-é	43
+-ê	150
+-ê-iê-iê	1
+-ê-la	2
+-e-mails	1
+-ê-tê	1
+-ê-têre-tê	1
+-eah	2
+-eans	1
+-ebas	1
+-ebe	1
+-eblon	2
+-ebo	1
+-ebre	1
+-ebron	1
+-eca	2
+-eça	18
+-ecas	2
+-ece	11
+-ecem	2
+-echa	1
+-eco	2
+-eço	11
+-ecta	1
+-éctar	1
+-ede	5
+-edem	1
+-édico	1
+-édio	3
+-édios	1
+-edo	12
+-edos	3
+-edra	1
+-edras	1
+-édula	1
+-ee	3
+-eem	2
+-eep	1
+-ega	6
+-êga	1
+-ege	1
+-égira	1
+-ego	14
+-egos	1
+-egra	2
+-egras	1
+-egros	3
+-egue	1
+-ehe	2
+-ei	60
+-eia	10
+-éia	1
+-éias	1
+-eija	1
+-eijam	1
+-eijo	5
+-eijos	3
+-eim	1
+-ein	6
+-eio	12
+-éio	1
+-eira	24
+-eiro	40
+-eiros	4
+-éis	3
+-eita	6
+-eite	1
+-eitling	1
+-eito	39
+-eitos	4
+-eixa	3
+-eja	6
+-ejam	1
+-ejo	15
+-ejos	1
+-el	25
+-ela	31
+-elas	3
+-ele	5
+-elf	1
+-elfish	1
+-elfort	1
+-elha	2
+-elho	4
+-elhos	1
+-ell	1
+-elo	11
+-êlo	1
+-elon	1
+-elos	3
+-em	64
+-ém	55
+-êm	2
+-ema	8
+-emas	3
+-embra	3
+-embre	1
+-embro	1
+-eme	1
+-emem	1
+-êmio	1
+-emos	3
+-emplo	1
+-empo	22
+-empre	11
+-en	2
+-ên	1
+-ena	13
+-eña	1
+-enas	1
+-ença	6
+-ence	1
+-enche	2
+-ência	9
+-ências	1
+-enda	4
+-ende	5
+-endjen	1
+-endo	28
+-ene	1
+-êneo	1
+-engo	6
+-enha	1
+-enho	2
+-ênis	1
+-ennon	1
+-eno	6
+-enos	4
+-ensa	4
+-enso	9
+-enstein	1
+-enta	7
+-ente	57
+-entem	1
+-entes	7
+-ento	26
+-entos	4
+-entro	7
+-enzo	1
+-eon	1
+-éon	1
+-eque	4
+-er	224
+-era	22
+-eras	1
+-erbo	2
+-ércia	1
+-erd	1
+-erde	1
+-erdo	1
+-erem	1
+-eres	2
+-ergo	1
+-éria	2
+-éries	1
+-ério	9
+-erme	1
+-erna	2
+-erno	9
+-ernos	1
+-ero	18
+-erra	3
+-erro	2
+-ersa	4
+-ersam	1
+-erso	5
+-erson	1
+-erta	7
+-ertas	1
+-erte	1
+-erto	21
+-erve	1
+-ervo	1
+-es	1
+-és	11
+-ês	13
+-esa	8
+-esça	1
+-esce	2
+-eses	2
+-esma	2
+-esmo	12
+-eso	3
+-esos	1
+-essa	16
+-essas	1
+-esse	1
+-esses	2
+-esso	4
+-esta	9
+-este	7
+-esto	1
+-estra	1
+-estyle	1
+-et	1
+-eta	17
+-etam	1
+-etas	2
+-etc	1
+-ete	5
+-etem	1
+-ética	2
+-éticas	1
+-eto	5
+-etos	5
+-étrica	1
+-ette	1
+-etto	1
+-eu	69
+-éu	27
+-eus	15
+-eutro	1
+-eva	4
+-eve	4
+-éveillon	1
+-ex	1
+-exe	2
+-exo	3
+-êxodos	1
+-exta	1
+-exy	1
+-ez	29
+-eza	13
+-ezes	3
+-hd	1
+-hk	1
+-i	80
+-í	22
+-i-vos	1
+-ia	59
+-ía	2
+-iam	1
+-íamos	1
+-ians	1
+-ias	13
+-ibe	1
+-ibo	1
+-ibre	1
+-íbrida	1
+-ica	7
+-iça	1
+-icap	1
+-icho	3
+-ícia	6
+-ícil	3
+-ício	9
+-ícito	1
+-ico	3
+-icos	1
+-iços	1
+-ículo	2
+-ida	43
+-ída	5
+-idas	5
+-ídas	2
+-ide	1
+-ídeo	1
+-ídio	1
+-ido	34
+-ído	2
+-idos	5
+-idro	1
+-íduos	1
+-iècle	1
+-ies	1
+-iety	1
+-ife	2
+-ífica	1
+-ífico	3
+-iga	11
+-igas	2
+-ígena	1
+-igest	1
+-ight	1
+-igma	1
+-igna	1
+-igno	1
+-igo	39
+-igos	5
+-ijo	1
+-ike	1
+-ikings	1
+-il	20
+-ila	1
+-ílabo	1
+-ilha	8
+-ilho	3
+-ilhos	1
+-ília	3
+-ílio	1
+-ilme	1
+-ilmes	1
+-ilo	6
+-ilva	1
+-im	125
+-ima	9
+-ímã	1
+-imas	1
+-imbaud	1
+-ime	2
+-ímel	1
+-imo	1
+-imon	1
+-ímpida	1
+-imples	1
+-impo	1
+-impos	1
+-ina	25
+-ína	1
+-inas	5
+-inda	8
+-índico	1
+-índigo	1
+-índio	1
+-indo	19
+-ine	1
+-íneo	1
+-ing	2
+-inge	2
+-ingo	2
+-íngua	2
+-ingue	2
+-inha	25
+-inhas	1
+-inho	49
+-inhos	10
+-íni	1
+-ínio	2
+-ink	1
+-ino	7
+-inos	1
+-ins	1
+-int	1
+-inta	1
+-inte	3
+-íntimo	3
+-into	5
+-intos	1
+-inzas	1
+-io	13
+-ío	1
+-ion	1
+-ios	3
+-ipa	1
+-ipe	1
+-ípedo	1
+-ipes	1
+-ípio	1
+-ípios	1
+-ipo	1
+-ique	2
+-íquido	1
+-ir	76
+-ira	10
+-iras	4
+-írico	1
+-írio	2
+-írito	2
+-iro	1
+-is	16
+-ís	3
+-isa	6
+-isam	1
+-isas	1
+-isco	2
+-ise	1
+-ish	1
+-ísico	1
+-ismo	2
+-iso	12
+-íso	3
+-isse	1
+-ísseis	1
+-íssima	1
+-isso	10
+-issos	1
+-ista	10
+-ísta	2
+-istas	3
+-iste	10
+-istes	1
+-ísticas	1
+-isto	3
+-it	2
+-ita	14
+-ítaca	1
+-itas	1
+-ite	3
+-ites	1
+-ítica	2
+-ítima	3
+-itmo	3
+-ito	16
+-itos	2
+-itröen	1
+-ítulo	1
+-ítulos	1
+-iu	21
+-ius	1
+-iva	1
+-ivant	1
+-ive	4
+-ível	6
+-ivo	12
+-ivos	2
+-ivre	3
+-ivro	1
+-ixo	4
+-iz	42
+-iza	3
+-ize	1
+-izem	1
+-izes	1
+-ízo	1
+-jb	1
+-lsd	1
+-mpg	1
+-o	6
+-ó	15
+-ô	22
+-ô-ariá-a-raiô	1
+-ô-ô-ô-ô	1
+-ô-ô-ô-ô-ô	1
+-oa	22
+-oas	4
+-ob	3
+-oba	1
+-obo	4
+-obre	3
+-obres	1
+-óbrio	1
+-obro	1
+-óbvio	1
+-oca	11
+-oça	3
+-ocas	1
+-oce	3
+-oche	1
+-ocho	1
+-ócio	3
+-ock	3
+-oco	11
+-oço	2
+-ócrita	2
+-oda	8
+-ode	2
+-ódico	1
+-ódio	2
+-odo	5
+-odos	1
+-odres	1
+-odsky	1
+-oe	1
+-õe	1
+-ões	13
+-ógico	3
+-ogo	10
+-ogtown	1
+-oh	10
+-óh	1
+-ohab	1
+-oi	12
+-ói	6
+-óia	1
+-oida	3
+-oir	1
+-ois	22
+-óis	3
+-oisa	3
+-oisas	3
+-oite	9
+-oites	1
+-oito	1
+-oje	2
+-ok	1
+-ók	1
+-oka	3
+-oke	1
+-ol	23
+-ola	11
+-old	1
+-ole	2
+-óleo	1
+-olha	3
+-olhas	1
+-olhe	1
+-olho	2
+-olhos	9
+-ólica	2
+-oll	4
+-ollin	1
+-olo	2
+-olpe	1
+-olso	2
+-olta	10
+-olto	1
+-olve	1
+-om	33
+-oma	2
+-omb	1
+-ômbia	1
+-ombo	1
+-ombra	2
+-ombro	1
+-ome	14
+-omem	9
+-ômen	1
+-omens	5
+-omes	1
+-ômica	1
+-omo	3
+-on	1
+-ón	3
+-ona	7
+-onça	2
+-onda	2
+-onde	3
+-ondo	1
+-ondres	1
+-one	8
+-onely	1
+-ones	1
+-onge	2
+-onha	3
+-onho	6
+-onhos	6
+-ônia	4
+-ônica	1
+-ônimo	1
+-ônio	1
+-ono	4
+-onson	1
+-onta	5
+-ontas	3
+-onte	1
+-ontem	2
+-ontes	1
+-onto	8
+-ontre	1
+-ontro	1
+-onwronw	1
+-oo	2
+-ôo	1
+-ôô	1
+-ooh	1
+-op	1
+-opa	1
+-ope	2
+-opo	1
+-ópolis	1
+-opos	1
+-opping	1
+-opra	1
+-óprio	1
+-óptero	1
+-oque	4
+-or	123
+-ôr	2
+-ora	63
+-oram	1
+-orça	2
+-orda	1
+-orde	1
+-ordem	2
+-órdido	1
+-ordo	1
+-ore	2
+-ores	6
+-ória	14
+-órias	3
+-ório	3
+-ork	1
+-orma	1
+-orme	1
+-ornos	1
+-oro	7
+-orpes	1
+-orpo	2
+-orpos	1
+-orque	3
+-orra	2
+-orre	2
+-orrem	1
+-orro	7
+-orta	9
+-ortam	1
+-ortas	1
+-orte	14
+-orto	2
+-ortos	2
+-ós	21
+-ôs	1
+-osa	5
+-osas	1
+-osca	1
+-oso	15
+-osos	1
+-ossa	5
+-osse	1
+-óssil	1
+-osso	3
+-osta	8
+-ostas	1
+-osto	10
+-oston	1
+-ota	3
+-otas	1
+-ote	5
+-ótico	2
+-ótimo	1
+-oto	3
+-otos	1
+-otro	1
+-ou	91
+-ôu	1
+-ouca	3
+-ouça	2
+-ouco	12
+-ouço	1
+-oucos	2
+-ôuô	1
+-oupa	4
+-ouro	10
+-outra	2
+-outrem	1
+-outro	9
+-outros	2
+-ouxe	1
+-ova	1
+-ove	4
+-óveis	1
+-ovo	12
+-ovos	1
+-ow	5
+-owly	1
+-own	3
+-óximo	1
+-oxo	2
+-oz	8
+-ozes	1
+-ozo	1
+-pt	1
+-t	1
+-tv	5
+-u	10
+-ua	17
+-uas	1
+-uba	3
+-úbitas	1
+-ubro	1
+-uca	1
+-uça	1
+-úcifer	1
+-uco	2
+-uda	2
+-ude	3
+-úde	1
+-údio	1
+-údios	1
+-úditos	1
+-udo	22
+-údo	1
+-udos	1
+-ue	1
+-ues	2
+-uga	2
+-ugas	1
+-ugem	1
+-ugo	1
+-uh	2
+-uh-uh	1
+-ui	2
+-uia	2
+-uida	1
+-uido	1
+-uis	4
+-uito	4
+-uitos	1
+-ujo	1
+-ul	12
+-ula	1
+-ulam	1
+-ulgo	1
+-ulho	3
+-úlio	1
+-ulo	1
+-ulpa	2
+-ulpas	2
+-ultas	1
+-últiplos	1
+-ulto	1
+-um	10
+-uma	3
+-umas	2
+-umba	2
+-umbo	1
+-umo	2
+-una	2
+-unas	1
+-unda	3
+-undo	26
+-undos	4
+-unga	1
+-unk	2
+-unks	1
+-uns	1
+-unta	3
+-unto	5
+-untos	2
+-uoh	1
+-upa	1
+-úprica	1
+-uque	3
+-ura	17
+-uram	1
+-urça	1
+-urcam	1
+-urdo	2
+-úria	1
+-urma	1
+-urmo	2
+-urna	1
+-urno	1
+-uro	16
+-uros	2
+-úrpura	1
+-urro	2
+-urros	1
+-urta	2
+-urte	1
+-urva	1
+-us	3
+-ús	1
+-usa	3
+-usas	1
+-úsculo	1
+-úsculos	1
+-usic	1
+-úsica	2
+-úsicas	1
+-úsico	1
+-uso	1
+-usos	1
+-uste	1
+-usto	2
+-ut	1
+-uta	7
+-utam	1
+-ute	1
+-útil	1
+-uto	3
+-utos	2
+-uuh	2
+-uva	2
+-úvidas	1
+-uz	10
+-x	2
+a	5	dá:1 lá:1
+aaa	1
+abaeté	1
+abala	2	mala:1
+abalar	1	desmoronar:1
+abandonar	2	desabar:1 magoar:1
+abandono	1
+abandonou	2	falou:1
+abatido	1	perdido:1
+abdômen	1
+abduzir	1	abrir:1
+aberta	2
+abertas	1
+aberto	5	esperto:2 perto:2 certo:1
+abismo	1
+abobadado	1
+abraça	1
+abraçaço	1
+abraçados	1	saciados:1
+abraçar	3	conquistar:1 parar:1
+abraços	2	passos:1
+abraçou	2	acordou:1
+abrigo	1	perigo:1
+abrir	4	abduzir:1 dormir:1
+absinto	1	indistinto:1
+absoluta	1	bruta:1
+absoluto	1
+absurdo	2
+abusa	2	acusa:1 blusa:1
+abusado	1
+abusos	1
+acaba	1
+acabar	9	clarear:1 desabrochar:1 devagar:1 estancar:1 evitar:1 olhar:1 provocar:1 terminar:1
+acabei	1
+acabou	6	falou:1
+acácias	1
+acaso	1
+aceita	1
+aceitar	3	perdoar:2 deixar:1
+aceite	1
+aceitou	1
+acelerado	1
+acenda	1
+acende	1
+acender	1	arder:1
+acepipes	1
+acerta	1	aperta:1
+acertou	1	tocou:1
+acesa	1
+aceso	1
+achar	3	lugar:1 relaxar:1
+achei	3	cansei:1 comprei:1
+acho	1
+achou	1	juntou:1
+aço	2	embaraço:1
+acolá	1	lá:1
+acolhida	1	vida:1
+acompanha	1
+acompanhado	1
+acompanhar	1	levar:1
+acompanhava	1
+acontecê	1	crescê:1
+acontecendo	3	percebendo:1 sabendo:1
+acontecer	16	fazer:2 crer:1 dizer:1 entender:1 esconder:1 permanecer:1 vencer:1 ver:1 viver:1
+aconteceu	5	eu:1 nasceu:1
+acordada	2	madrugada:1
+acordado	3	deitado:1 ditado:1 sossegado:1
+acordar	6	encontrar:1 lidar:1
+acorde	1
+acordei	1
+acordo	1
+acordou	2	abraçou:1
+acostumada	1
+acostumado	1	amado:1 apaixonado:1
+acostumar	3	amar:1 enganar:1 mudar:1 olhar:1 renovar:1
+acredita	2	fita:1
+acreditar	7	amar:1 conversar:1 engatilhar:1 imaginar:1 ligar:1
+acreditei	1	sonhei:1
+acredito	5	bonito:1 esquisito:1 solito:1
+acreditou	2	sonhou:1
+acudir	1
+acumulam	1
+acusa	1	abusa:1
+adentro	1
+adequação	1	prisão:1
+adeus	4	meus:1 seus:1
+adianta	2	garganta:1 santa:1
+adiante	1	distante:1
+adiposidade	1	maternidade:1
+adivinhar	2	alinhar:1 dar:1
+admiro	1	tiro:1
+adoção	1	democratização:1
+adoro	5	choro:1
+adquirida	1
+adultério	1	mistério:1 sério:1
+adversidade	1	verdade:1
+advinhando	1
+aê	1
+aeroporto	1
+afastado	1	errado:1
+afastando	1
+afastar	1
+afina	1	esquina:1 fina:1 menina:1
+afinal	1	final:1
+afinidade	1
+aflição	1	não:1 razão:1 verão:1
+aflita	1	bonita:1
+aflito	2	grito:1
+aflitos	1	gritos:1
+aflora	1	melhora:1
+afoito	1	oito:1
+afora	1
+africando	1
+afrontar	1
+afunda	1
+agarrar	4	suportar:2
+agir	1
+agita	1	fita:1
+agonia	3	vazia:1
+agora	27	embora:3 fora:3 hora:3 demora:1 melhora:1 mora:1 namora:1 piora:1 vambora:1
+agosto	1
+agradar	1	deitar:1
+agradece	1
+agreste	1	celeste:1
+água	2
+agudos	1
+aguenta	1	aumenta:1
+agüenta	1	aumenta:1 representa:1
+aguentar	2	armar:1 brincar:1 caguetar:1 pensar:1
+aguento	1	apartamento:1
+ah	5	lá:1 mudará:1 tataratatatatá:1
+aham	1
+ahn	1
+ai	9
+aí	19	aqui:1 di:1 esqueci:1 sadí:1 vi:1
+ainda	2
+aipim	1	mim:1
+ajudando	1
+ajudar	1	encontrar:1
+ajunta	1
+ala	1	sala:1
+alcança	1
+alcançar	3	andar:1 chegar:1 descartar:1 flutuar:1 mar:1
+álcool	1
+aldo	1
+alegoria	3	alegria:1 fantasia:1 fervia:1
+alegrar	1	encontrar:1 passar:1
+alegria	8	dia:2 alegoria:1 dormia:1 fantasia:1 fervia:1 melancolia:1 ouviria:1 sofia:1
+aleluia	2	cucuia:1
+além	6	bem:3 alguém:1 aquém:1 ninguém:1
+alentejo	1
+alfabética	1
+algodão	1	verão:1
+alguém	23	ninguém:4 refém:3 bem:2 quem:2 vem:2 além:1 amém:1 tem:1 trem:1
+algum	2	comum:2
+alguma	1
+alheio	1
+ali	4	vi:2 daqui:1 peri:1
+alimentando	1
+alinhar	1	adivinhar:1
+alisam	1	brisam:1
+aliviado	1
+aliviar	1	encontrar:1
+all	1
+alma	8	calma:2
+almoçar	1	animar:1
+alô	1
+alquimistas	1
+alta	1
+altar	1	falar:1
+alterada	1
+alto	4	asfalto:1
+alucina	2	domina:1 ensina:1 menina:1
+alugo	1
+alves	1
+alvorada-manhã	1
+ama	18	cama:10 chama:1 drama:1
+amada	1	nada:1
+amado	3	apaixonado:2 acostumado:1
+amaldiçoado	1
+amando	6	ensaiando:1 esperando:1 gostando:1 pensando:1
+amanecer	1	tener:1
+amanhã	3	manhã:1
+amanheça	1	esqueça:1
+amanhecer	2	beber:1 chover:1 descrever:1
+amante	1	galante:1
+amantes	2	antes:1
+amar	24	ficar:2 gostar:2 mar:2 mudar:2 acostumar:1 acreditar:1 ar:1 avisar:1 bagunçar:1 buscar:1 cantar:1 cobrar:1 descalçar:1 elaborar:1 falar:1 gritar:1 laar:1 lugar:1 mostrar:1 olhar:1 perdoar:1 reencontrar:1 renovar:1
+amara	1	guanabara:1
+amarei	1	viajei:1
+amarela	2	gela:2 ela:1 goela:1
+amarelo	2	caramelo:1 elo:1
+amargo	1
+amaro	1
+amasse	1
+amasso	2	faço:1
+amava	1
+amável	1	inexplicável:1
+amazônia	1
+ambiciosa	1	luxuriosa:1
+amei	1	odiei:1 sei:1
+amém	1	alguém:1
+ameniza	1
+americano	2	baiano:1
+amiga	2
+amigas	1
+amigo	6	comigo:5
+amigos	4
+amiúde	1	saúde:1
+amizade	1	verdade:1
+amo	9	chamo:1
+amor	77	dor:10 favor:4 flor:3 cantor:1 cor:1 ditador:1 for:1 humor:1 locutor:1 pavor:1 salvador:1
+amorosa	1
+amorzinho	1
+amou	2
+amplidão	1	chão:1
+amway	1
+ana	1
+analise	1	crise:1
+ancestrais	1	infernais:1
+anda	1
+andaluz	1	cruz:1
+andando	1
+andar	4	mar:2 alcançar:1 chegar:1
+andas	1
+andei	2	cercarei:1
+andou	1
+anel	1	céu:1 véu:1
+ângela	2	elisângela:1
+animais	1	mais:1 sinais:1
+animal	1	normal:1 racional:1
+animar	2	almoçar:1 mar:1
+aniquilar	2	brincar:1 dar:1 melhorar:1
+anjo	3
+anjoo	1
+ano	3
+anoitecer	1	chover:1
+anoiteceu	1
+anoiteci	1
+anônimo	1
+anos	4
+ânsia	1	infância:1
+anterior	1	rancor:1
+antes	2	amantes:1
+antigo	2
+anunciar	1
+anuncio	1	desafio:1
+anzol	1	sol:1
+ao	1
+ão	1	vilão:1
+apaga	1
+apagou	3	farol:1 mudou:1 sol:1
+apaixonada	1
+apaixonado	13	amado:2 lado:2 acostumado:1 cansado:1 casado:1 envergonhado:1 pecado:1 perturbado:1
+apaixonar	7	ficar:2 conquistar:1 entregar:1 experimentar:1 superar:1
+apaixone	3
+apaixonei	2	encontrei:1 sei:1
+apaixono	1
+apanha	1	arranha:1 estranha:1
+apanhe	1
+aparar	1	comprar:1
+aparecem	1
+aparecer	1
+aparências	1	evidências:1
+apartamento	2	aguento:1
+apatia	1	fuderia:1
+apavora	2	hora:1 melhora:1
+apavorado	1
+apegado	1	cuidado:1 safado:1
+apelação	1	irmão:1 mão:1 oração:1
+apelidou	1	engordou:1 sonhou:1
+aperitivado	1	lado:1
+aperta	1	acerta:1
+apertada	1	nada:1
+apertado	2	dado:1 depravado:1 molhado:1
+apesar	1	estranhar:1 evitar:1 voltar:1
+aplaudir	1	rir:1
+aplauso	1
+aplicar	1
+apodrecem	1
+aponta	1
+após	1	voz:1
+apostar	1	entrar:1 ganhar:1
+aprende	1
+aprendeu	1
+aprendi	1	ri:1
+apronta	1
+apronto	1
+aprovação	1	direção:1
+aproveita	2
+aproveitar	1	controlar:1
+aproveito	1
+aproxima	1
+aproximando	1
+aproximar	1	ganhar:1
+aproximei	1
+apurei	1	atraiçoei:1 odiei:1 sei:1
+aquece	1	desaparece:1
+aquela	2
+aquele	1	ele:1
+aquém	1	além:1
+aqui	32	aí:1 atendi:1 haiti:1 madri:1 morri:1 sofri:1 vi:1
+aquilo	1
+ar	11	parar:2 amar:1 dançar:1 deixar:1 enredar:1 lugar:1 montar:1 passar:1 provocar:1 voar:1
+aranha	2	espanha:1 piranha:1 tamanha:1
+arara	1	guanabara:1
+arde	1
+arder	1	acender:1
+ardeu	1	resplandeceu:1
+ardida	1	vida:1
+ardil	1	mil:1
+área	2
+areais	1
+areia	3	incendeia:1 sereia:1
+ares	1
+argumento	1	contento:1
+armar	1	aguentar:1 caguetar:1
+armas	1
+armou	1	sou:1
+aroma	1	coma:1
+arpoador	1
+arquitetado	1	estado:1 patriarcado:1 resignado:1 superfaturado:1
+arrancar	1	lugar:1
+arranha	1	apanha:1 estranha:1
+arranha-céu	1	babel:1
+arrastão	1	irmão:1
+arrebata	1
+arrebenta	1	oitenta:1
+arrebentá	1	gozá:1 segurá:1
+arredio	1
+arregalado	1	dado:1
+arrego	1	sossego:1
+arrependa	1
+arrepender	9	entender:1 envolver:1 sofrer:1 ver:1
+arrependido	1	bandido:1
+arrepiado	1	lado:1
+arrepiei	1	assustei:1
+arriscar	2	falar:1 viajar:1
+arroz	1
+arrumar	1
+arsenal	1	mal:1
+art-noveau	1
+arte	1
+artes	1
+artesão	1
+artifício	1	fictício:1 início:1
+artista	1	vista:1
+artísticas	1
+arvoredo	1	segredo:1
+asfalto	2	alto:1
+assanha	1
+assíduos	1
+assim	53	mim:29 fim:7 jardim:1 ruim:1
+assisti	1
+assobio	1
+assombrada	1
+assoprar	1	cegar:1
+assumpção	1
+assuste	1
+assustei	1	arrepiei:1
+astral	2	legal:1
+atacando	1
+atacar	2	levar:1 livrar:1
+atalho	1	trabalho:1
+atazanar	1	salgar:1
+até	2	pé:1
+atenção	8	mão:2 chão:1 não:1 pretensão:1 tempão:1
+atende	1
+atender	3	beber:1
+atendi	1	aqui:1
+atendo	1
+ateu	2	leu:1 meu:1
+atinge	1
+atirar	1	lugar:1
+atitude	1	vicissitude:1
+ativa	1	dispersiva:1
+atmosfera	1	impera:1
+atômica	1
+atormentar	1	levar:1
+atraem	1
+atraente	2	indiferente:1 reluzente:1
+atraiçoei	1	apurei:1
+atrás	4
+atrasa	1
+atravessa	1
+atravessar	1	mandar:1
+atualidade	1	realidade:1
+atuante	1	brilhante:1
+aumenta	2	aguenta:1 agüenta:1 representa:1
+aurora	3	embora:1
+austral	1	pontual:1
+australiano	1	mano:1
+automóveis	1	imóveis:1
+avança	2
+avançada	1
+avançar	1	começar:1
+avelã	1	manhã:1
+avenida	1	vida:1
+aventura	1
+aventurar	4	entregar:1 explanar:1
+avião	2
+avisar	6	amar:1 bar:1 chegar:1 declarar:1 estar:1 falar:1
+avisei	1	falei:1
+aviso	1
+avisou	1
+avós	1	nós:1
+axé	1
+azaram	1
+azuis	4
+azul	8	sul:4
+azul-índigo	1
+b	2
+babaca	1
+babacas	1	placas:1
+babel	1	arranha-céu:1
+babilônia	2
+baby	1
+bagana	1	semana:1
+bagulho	1	orgulho:1
+bagunçar	1	amar:1
+bahia	3	desejaria:1 fria:1
+baiano	2	americano:1 italiano:1 troiano:1
+baião	1
+baile	1
+bairro	2
+baixo-astral	1	legal:1
+bala	2	pala:2 sala:1
+balada	9	nada:3 errada:1 madrugada:1
+baladas	1
+balança	3	esperança:2 criança:1 dança:1
+balançar	1	esquentar:1
+balanço	1
+balão	1	chão:1 coração:1 obsessão:1
+balbuciantes	1
+balcão	1
+balde	1
+balé	2
+bambum	1
+banana	2	copacabana:2 italiana:1 sacana:1
+bananeira	1	ferreira:1
+banca	1	branca:1
+bancada	1	jogada:1
+bancar	1	brincar:1 namorar:1 pensar:1
+banda	1
+bandeira	1	maneira:1
+bandidão	1
+bandido	5	arrependido:1 encardido:1 escondido:1 perdido:1 proibido:1
+bandidos	2
+banguela	2	bela:1 dela:1 estrela:1 passarela:1
+banheiro	1
+bar	10	avisar:1 declarar:1 derrotar:1 encaminhar:1 estar:1 falar:1 farrear:1 figurar:1 incomodar:1 jejuar:1 namorar:1
+baralho	1	trabalho:1
+barata	1
+baratinho	1	devagarinho:1 mansinho:1
+barato	6	contato:1 inato:1 sensato:1
+barcelona	1
+barracos	1
+barroco	1
+bartók	1
+barulho	1
+basta	1
+bastante	2
+bastidores	1	senhores:1
+bastou	1	dou:1 levou:1
+batalha	2	navalha:1
+bate	1
+batentes	1	correntes:1
+bater	5	ver:2 esquecer:1 vier:1
+batizado	1	convidado:1
+batom	1	bom:1
+batuque	3
+baunilha	1	maravilha:1
+beatriz	1	diniz:1
+bebê	2	você:1
+beber	11	viver:2 amanhecer:1 atender:1 comer:1 entender:1 prazer:1 ver:1
+beberá	1	camará:1 oxalá:1 saravá:1
+bebida	2	vida:1
+bebidas	1
+bebo	1
+bebum	1
+beça	2	estressa:1
+beep	1
+bege	1	protege:1
+beija	1
+beija-flor	1
+beijaço	1	palhaço:1
+beijam	1
+beijar	2	ficar:1
+beijava	1
+beijei	2	imaginei:1
+beijinhos	1
+beijo	5
+beijos	3
+bela	1	banguela:1 estrela:1
+belas	1	estrelas:1
+belê	1	dê:1 feverê:1
+belém	1	ninguém:1
+beleza	4	natureza:1 princesa:1 reza:1
+belfort	1
+belo	1
+bem	36	ninguém:7 tem:5 além:3 vem:3 alguém:2 também:2 convém:1 desdém:1 neném:1 quem:1 refém:1
+bengala	1	mandala:1
+benjor	1
+bento	1
+benzão	1	sucção:1
+benzim	1	mim:1
+benzinho	1
+berrar	1	mal-estar:1 profetizar:1
+beta-endorfina	1	brilhantina:1 menina:1
+bethânia	1
+bicho	2	lixo:1
+bicicleta	2
+bifurcam	1
+bike	1
+bilhete	1	sorvete:1
+biografia	1
+bipartida	1	vida:1
+biquíni	1
+bira	1
+biritar	1	dançar:1 ensinar:1
+bit	1
+blá	1
+blablablá	1
+block	1
+bloco	1	toco:1
+bloqueado	2	estourado:1
+bloqueia	1
+bloqueio	1	meio:1 receio:1
+blue	1
+blues	2
+blusa	1	abusa:1
+boa	11	coroa:1 garoa:1 toa:1
+boas	2
+bob	2
+boba	1
+bobagem	1
+bobear	1
+bobeira	1	interesseira:1 lixeira:1 sujeira:1
+bobo	4	lobo:1
+bobô	1	canô:1
+boca	9	loka:2
+bocados	1
+bocas	1
+boi	1
+bola	3	escola:2
+boleio	1	cabresteio:1 rodeio:1
+bolicho	1	cochicho:1
+bolinho	1	soinho:1
+bolso	2
+bom	26	som:6 moletom:2 batom:1 marrom:1 pokemón:1
+bombojaco	1
+bombou	1	pegou:1
+bombril	1	brasil:1
+bon-vivant	1
+boneca	1	soneca:1
+bonita	6	aflita:1
+bonitas	1
+bonito	6	acredito:1
+boquete	1
+bordão	1
+borrar	1
+bosta	1	proposta:1
+boston	1
+bota	1	cota:1
+botafogo	2
+botas	1
+bote	1	camarote:1
+boteco	1	xaveco:1
+braçais	1	coloniais:1 maquinais:1
+braço	2	espaço:1 laço:1 passo:1
+braços	2
+branca	2	banca:1
+brancas	1
+branco	1
+brancos	3
+branda	1
+brás	1
+brasa	1
+brasil	6	viu:2 bombril:1 sutil:1
+brasileira	1	ladeira:1
+brasileiro	3	inteiro:1 pandeiro:1 picadeiro:1
+brasis	1	diz:1 feliz:1
+brava	1
+brave	1
+brecha	1
+breim	1
+breitling	1
+breque	1
+breve	1
+briga	2
+brigar	1	ligar:1 pegar:1
+brigo	1	comigo:1 contigo:1
+brilhante	3	atuante:1 estonteante:1 instante:1
+brilhantina	1	beta-endorfina:1
+brilhar	1
+brilho	1
+brincadeira	2	ladeira:1 quarta-feira:1
+brincar	2	aguentar:1 aniquilar:1 bancar:1 melhorar:1 pensar:1
+brincou	1
+brinquedo	2	cedo:1
+brisam	1	alisam:1
+bro	1
+brodsky	1
+bronson	1
+bronzeada	1
+brotar	1	lugar:1
+brother	1
+brown	3
+bru-bru-bru-bru-bru-bru-bru-brussel	1	bru-brussel:1
+bru-brussel	1	bru-bru-bru-bru-bru-bru-bru-brussel:1
+brussel	1
+bruta	1	absoluta:1 puta:1
+bufão	1	verão:1
+bundolão	1	colchão:1 construção:1 furacão:1
+bundos	1
+buraco	3	fraco:1
+burguês	1	talvez:1
+burro	2
+buscar	3	amar:1 celular:1 chamar:1 lugar:1 sossegar:1
+bye	1
+c	2
+cá	8	lá:1 pá:1
+cabaré	4
+cabarés	1
+cabeça	11	esqueça:1 floresça:1
+cabelo	2
+cabelos	1
+cabo	1	diabo:1
+caborteiro	1	dinheiro:1
+cabresteio	1	boleio:1
+cabulosa	1
+cabuloso	1	pegajoso:1
+caçado	1	enganado:1
+caçam	1
+cacete	1
+cachaça	1
+cacho	2	gordacho:1 riacho:1
+cachorro	4	morro:1 socorro:1
+cada	1	nada:1 quebrada:1
+cadinhos	1
+caem	1
+caetanear	1	lapidar:1
+cafajeste	1	peste:1
+café	3	pé:2 é:1
+cafunés	1
+cagalhão	1
+caguetar	1	aguentar:1 armar:1
+cai	5	sai:1
+caim	1
+cair	3
+cais	1
+caiu	3	mentiu:1 partiu:1 saiu:1 viu:1
+caixão	1	mão:1
+calada	2	nada:1
+calado	2	lado:1
+calafrio	1	frio:1
+calça	1
+calçadas	1
+calcinha	2	peguinha:1 vizinha:1
+calções	1	papões:1
+calma	2	alma:2
+calmaria	1	companhia:1
+calmo	1	palmo:1
+calor	7	doutor:1 sabor:1
+cama	15	ama:10 drama:1
+camará	1	beberá:1 oxalá:1 saravá:1
+camarote	2	bote:1
+cambeia	1	feia:1 meia:1
+cambiais	1
+camelô	1	caô:1 nagô:1
+caminhão	1	colchão:1
+caminho	10	pouquinho:1 sozinho:1
+caminhos	4
+camisa	2
+camisas	1
+camisinha	1
+campanha	1
+campeira	1	carreira:1
+campeões	1
+camurça	1
+can	1
+canavial	1	neo-carnaval:1
+canção	8	coração:4 emoção:1 multidão:1 oração:1 pressão:1 procissão:1
+cancela	1
+canções	3	traições:1
+candeeiro	1	companheiro:1 gaiteiro:1
+canô	1	bobô:1
+canos	1	manos:1
+cansa	1	criança:1
+cansaço	1	estardalhaço:1
+cansado	2	apaixonado:1
+cansei	1	achei:1
+cantada	1
+cantando	3	esperando:1 passando:1
+cantar	9	soar:2 amar:1 catar:1 escutar:1 laar:1 lugar:1 pegar:1
+cantei	1
+canto	2
+cantor	2	amor:1 dispor:1 trabalhador:1
+cantos	1
+cantou	1
+canudinho	1	shortinho:1
+caô	3	camelô:1
+caos	1
+capão	2	ladrão:1 não:1
+capaz	7	faz:2 mas:1 trás:1
+capazes	1	rapazes:1
+capital	1	grau:1 habitual:1 marginal:1
+capítulo	1
+capítulos	1
+capote	1	decote:1
+capri	1	vinhokappi:1
+captar	1	figurar:1
+capuz	1	luz:1
+cara	7
+cara-a-cara	1	separa:1
+cara-de-pau	1	crau:1 tchau:1
+cara-metade	1	cidade:1
+carai	2	vai:1
+carái	1
+caralho	1
+caramba	1
+caramelo	1	amarelo:1
+carapuça	1
+caras	1
+carburá	1
+carburou	1
+carcará	1
+carece	1	parece:1
+carente	3	corrente:1 delinquente:1 reluzente:1
+careta	2	reta:1
+caretas	1	tetas:1
+caribe	1
+carinhão	1	indecisão:1 prestação:1
+carinho	10	pouquinho:1
+carinhos	2
+caríssima	1
+carla	1
+carlão	1	chão:1 condição:1 não:1 solução:1
+carná	1
+carnaval	6	mal:1 quintal:1
+carona	3	mamona:1
+carregamento	1
+carreira	1	campeira:1
+carro	3
+carroça	1
+carrossel	1	fel:1
+cartão	2	pão:1
+cartas	2
+carteada	1	estrada:1
+carteiros	1	terceiros:1
+carter	1	master:1
+cartola	1	mola:1
+casa	14
+casaco	1
+casado	1	apaixonado:1
+casais	1
+casamento	2
+casar	2	chegar:1 esperar:1 olhar:1 rolar:1 voltar:1
+cascavel	1	motel:1
+caso	1
+cassetadas	1
+castelos	2
+castigados	1	tratados:1
+castigo	2	comigo:1
+catar	1	cantar:1
+catijaçara	1	clara:1 iara:1
+católica	1
+causa	1
+causou	1	ficou:1
+cauterado	1	tranquilidado:1
+cavalo	3	galo:1
+cavar	1
+cê	1	quê:1
+cebola	1	consola:1
+cedo	4	medo:2 brinquedo:1
+cega	1
+cegar	1	assoprar:1
+cego	1
+ceifando	1
+cela	2	vela:1
+celeste	1	agreste:1
+celular	3	buscar:1 chamar:1 jantar:1 lugar:1
+cem	3	ninguém:1
+cemitério	1	mistério:1
+cena	1
+cenas	1
+cento	1
+centrado	1
+centro	1
+cera	1
+cercarei	1	andei:1
+certa	3	deserta:1 esperta:1
+certeza	2	proeza:1
+certo	11	perto:2 aberto:1 conserto:1 deserto:1 esperto:1
+cerveja	4
+céu	24	mel:4 chapéu:2 anel:1 cinzel:1 gabriel:1 motel:1 noel:1 papel:1 pincel:1
+chacina	1
+chagas	1
+chama	3	ama:1
+chamada	1	usada:1
+chamar	4	buscar:1 celular:1 devagar:1 lugar:1
+chamego	1
+chamo	1	amo:1
+chamorro	1
+chamou	1
+champanhe	1
+chance	1	romance:1
+changes	2
+chantagens	1
+chão	21	mão:3 coração:2 não:2 amplidão:1 atenção:1 balão:1 carlão:1 direção:1 escuridão:1 estação:1 exatidão:1 ilusão:1 irmão:1 marcação:1 munição:1 salvação:1 televisão:1 tentação:1
+chapando	1
+chapéu	2	céu:2 troféu:1
+chata	1
+chatas	1
+chato	2	fato:1 inato:1
+chegando	2
+chegar	16	alcançar:1 andar:1 avisar:1 casar:1 chorar:1 começar:1 conquistar:1 desabar:1 entregar:1 levar:1 lugar:1 olhar:1 passar:1 segurar:1 voltar:1
+chegará	1	pecará:1 rezará:1 viverá:1
+chego	1
+chegou	5	encarnou:1 enganou:1 pagou:1
+cheguei	3
+cheia	2	correia:1 meia:1
+cheio	2
+cheque	1
+chevette	1
+china	2	divina:1 sina:1
+chinês	1	talvez:1
+chocho	1	roxo:1
+chora	4	embora:2
+chorando	3	entregando:1
+chorar	17	encontrar:2 evitar:2 chegar:1 deixar:1 eternizar:1 lar:1 luar:1 lutar:1 parar:1 passar:1 perdoar:1 precisar:1 quebrar:1 recuperar:1 somar:1 terminar:1
+chorei	2	fraquejei:1
+choro	3	adoro:1
+chorou	4	falou:1 roubou:1 tocou:1
+chove	1	nove:1
+chover	2	amanhecer:1 anoitecer:1 descrever:1
+choverá	1	luará:1 ventará:1 virá:1
+chuta	1
+chuva	2
+chuveiro	2	inteiro:1 verdadeiro:1
+cicatriz	2	juiz:1
+cicatriza	1
+cidá	1
+cidadão	2
+cidade	9	cara-metade:1 crueldade:1 entidade:1 faculdade:1 felicidade:1 gravidade:1 idade:1 infelicidade:1 maldade:1 novidade:1 sociedade:1
+cidreira	1
+cigano	1
+cigarro	3
+cilada	1	nada:1 planejada:1 quebrada:1
+cima	6
+cinema	2
+cintos	1
+cintura	1
+cinzas	1
+cinzel	1	céu:1
+cinzento	1	sentimento:1
+cismado	1	desligado:1
+citröen	1
+civil	2
+civilização	1
+civilizada	1
+clara	2	catijaçara:1 iara:1
+clarear	1	acabar:1
+clareza	1
+claridade	1
+clarividente	1	gente:1
+claro	5
+claro-escuro	1
+classe	1	importasse:1
+clavada	1	olada:1
+clichê	1	você:1
+coagulação	1	fixação:1
+cobertores	1	senhores:1
+cobertura	1	fissura:1
+cobrança	1	vingança:1
+cobrar	5	amar:1 dar:1 sentar:1
+coca-cola	1	pistola:1
+cocaína	1	menina:1
+cocar	1	lugar:1
+cochicho	1	bolicho:1
+coco	2
+cohab	1
+coisa	3
+coisas	3
+cola	1
+colado	1	errado:1 lado:1
+colar	1
+colares	1	irregulares:1
+colchão	2	bundolão:1 caminhão:1 construção:1 furacão:1
+colheita	1
+colo	1
+colômbia	1
+coloniais	1	braçais:1 maquinais:1
+colorido	1
+colunas	1
+colunáveis	1
+com	1
+coma	1	aroma:1
+comando	1
+combo	1	tombo:1
+começa	1
+começar	2	avançar:1 chegar:1 conquistar:1
+começo	2
+comemorou	1	quebrou:1
+comendo	1
+comentar	1
+comentário	1
+comer	1	beber:1 enlouquecer:1
+cometa	1
+comi	1
+comichão	1
+comida	1	vida:1
+comigo	24	amigo:5 digo:3 contigo:2 brigo:1 castigo:1 contradigo:1 perigo:1 persigo:1
+como	2	tomo:1
+comovo	1
+compaixão	1	confusão:1
+companheiro	3	candeeiro:1 dinheiro:1
+companhia	2	calmaria:1
+comparação	1	verão:1
+compareço	1	esqueço:1
+competição	1
+completa	2
+completam	1
+completamente	1
+completar	2	desejar:1 enganar:1
+complica	2
+complicado	1
+complicar	1	levar:1
+complicou	1
+comportadas	1
+comportam	1
+comportamentos	1	ressentimentos:1
+comprar	2	aparar:1 gritar:1 sonhar:1
+compreender	1
+comprei	2	achei:1 paguei:1
+comprida	1	vida:1
+compromisso	2	isso:1
+compromissos	1
+computador	2	valor:1
+comum	4	algum:2 um:1 zum:1
+comunhão	1	razão:1
+comunista	1	exista:1 vista:1
+comunistas	1	pistas:1
+concentrado	1	quadrado:1
+concentrar	1	ganhar:1
+concretas	1	diretas:1
+concretizar	1	derrubar:1
+concreto	1
+concretos	1
+condena	1
+condenado	1	telhado:1
+condição	1	carlão:1 solução:1
+condicionado	1	sabotado:1
+condicional	1	tribunal:1
+condução	1
+conduz	1	luz:1
+conduzido	1	libido:1
+confesso	1	peço:1
+confiança	1
+confirmar	1
+conflito	1	dito:1 esquisito:1
+conformar	1
+confundido	1
+confusão	4	compaixão:1 então:1 não:1 salão:1
+confuso	1	parafuso:1
+congela	1
+conhaque	1	destaque:1
+conhece	1
+conhecer	5	dizer:1 esquecer:1
+conheceu	2
+conheci	2	esqueci:1
+conheço	2
+conquista	1
+conquistador	1	jogador:1
+conquistando	1	entregando:1
+conquistar	3	abraçar:1 apaixonar:1 chegar:1 começar:1
+consciência	1	sobrevivência:1
+consciente	1
+conscientização	1	irmão:1 participação:1 salão:1
+consegui	1	decidi:1
+conseguia	1	ia:1
+conseguido	1
+conseguir	1
+conseguiu	1	pediu:1
+conselhos	1
+conseqüência	1
+conseqüente	1
+conserto	2	certo:1
+consiste	1
+consistência	1
+consola	1	cebola:1
+consolação	2	então:1 não:1 profusão:1
+consome	1	nome:1
+construção	1	bundolão:1 colchão:1 furacão:1
+construí	1
+consumo	1
+conta	3	ponta:1
+contagiante	1
+contar	5	desencantar:1 estar:1
+contas	3
+contato	1	barato:1
+contente	1	gente:1
+contento	1	argumento:1
+conter	2	esquecer:1 fazer:1 querer:1
+conteúdo	1	tudo:1
+contigo	6	comigo:2 brigo:1
+continua	2	rua:1
+continuar	1	levitar:1
+conto	3	desconto:1 ponto:1
+contradição	1	direção:1
+contradições	1	milhões:1
+contradigo	1	comigo:1
+contramão	1
+controlar	1	aproveitar:1
+controlável	1	razoável:1
+controle	1
+convém	1	bem:1 ninguém:1
+convencer	3	saber:1
+convencido	1
+conversa	3
+conversam	1
+conversar	4	acreditar:1 deixar:1 desabafar:1 terminar:1
+conversasse	1
+convidado	1	batizado:1
+convidou	1	vou:1
+cooperarem	1	parem:1
+coordenadas	1
+coou	1	levou:1
+copacabana	2	banana:2 italiana:1 sacana:1 sartreana:1 semana:1
+copo	1
+copos	1
+coqueiro	1
+cor	8	amor:1 labor:1 sofredor:1
+coração	54	paixão:7 canção:4 mão:4 não:4 chão:2 emoção:2 multidão:2 balão:1 curtição:1 cuzão:1 degeneração:1 devoção:1 discussão:1 erupção:1 escuridão:1 evolução:1 gostosão:1 ilusão:1 imaginação:1 irmão:1 manjericão:1 noção:1 obsessão:1 perdão:1 quarteirão:1 relação:1 satisfação:1 solidão:1 televisão:1 traição:1
+coragem	1
+corajoso	1
+coral	1
+corazón	2
+corda	1
+cordeona	1	mamona:1
+cordial	1	espiritual:1 racial:1
+cordilheira	1	ladeira:1
+cores	2	sabores:1
+corinthians	1
+corninho	1	jeitinho:1
+cornos	1
+coroa	1	boa:1 garoa:1
+corocondô	1
+corpo	2
+corpos	1
+corre	1
+corredor	2	flor:1 gravador:1
+correia	1	cheia:1
+corrente	1	carente:1
+correntes	3	batentes:1
+correr	4	socorrer:1 vencer:1
+corresponder	1	enlouquecer:1
+corrida	1	vida:1
+corrói	1	destrói:1 herói:1
+corrompeu	1	meu:1 tremeu:1
+corte	2	forte:1
+cortiços	1
+costas	1
+cota	1	bota:1
+couro	1	ouro:1
+covarde	2
+covardias	1
+crachá	1
+crápula	1
+crau	1	cara-de-pau:1 tchau:1
+crê	1	você:1
+crédula	1
+creia	1
+crença	1	sentença:1
+crente	1
+crer	2	acontecer:1 ver:1
+cresce	2	desaparece:1
+crescê	1	acontecê:1
+crescer	2	descer:1
+criadora	1
+criança	4	balança:1 cansa:1 fiança:1 segurança:1
+crianças	1
+criei	2	presenciei:1
+crime	1
+criminais	1
+criminal	1
+crise	1	analise:1
+cristais	1
+cristal	2	mineral:1
+cristina	2
+cristo	1	previsto:1
+crítica	1
+crucificado	1	lado:1
+cruel	2	eu:1 valeu:1
+crueldade	1	cidade:1 idade:1 maldade:1 sociedade:1
+cruz	2	andaluz:1 jesus:1
+cruzada	1	estrada:1
+cruzeiros	1
+cuba	1
+cubanos	1
+cubista	1
+cucuia	1	aleluia:1
+cuecas	1
+cuiabá	1
+cuida	1
+cuidado	3	apegado:1 safado:1
+cuido	1
+cuiquinha	1
+culpa	1	desculpa:1
+culpada	2	namorada:1
+culpado	1	namorado:1
+culpados	1
+cultivar	1	roubar:1
+cultural	1	mal:1
+cumpadi	2
+cumprir	1
+cúprica	1
+cura	2	escura:1
+curar	1
+curo	1	futuro:1 inseguro:1 juro:1 maduro:1
+curta	2
+curte	1
+curtição	2	coração:1
+curtida	1
+curtinho	1
+curtir	1
+curtiu	2
+curva	1
+curvados	1
+cuspiu	1	expeliu:1
+cuzão	2	coração:1
+d	1
+d'ocê	1
+dá	16	a:1 lá:1
+dado	2	apertado:1 arregalado:1 sonhado:1
+daí	1
+dalila	1	vila:1
+dalziza	1
+danado	1
+dança	4	esperança:3 balança:1
+dançando	1
+dançar	6	ar:1 biritar:1 ensinar:1 falar:1 gostar:1
+dançava	1
+dancei	1
+danceteria	1	fervia:1 sofia:1
+daniela	1	marcela:1 rosangela:1
+daqui	5	ali:1 jabuti:1
+dar	13	adivinhar:1 aniquilar:1 cobrar:1 juntar:1 mar:1 queimar:1 voltar:1
+dará	1
+de	4
+dê	2	belê:1 feverê:1
+debilitado	1
+deboche	1
+decassílabo	1
+decente	1
+decepção	1	intuição:1
+decibéis	1
+decidi	1	consegui:1
+decidido	3
+decidir	2	partir:1
+decifrar	2	encontrar:1 falar:1
+decisão	2	paixão:1
+declarar	1	avisar:1 bar:1 estar:1
+decolar	1	somar:1
+decorado	1
+decote	1	capote:1
+dedinho	1
+dedos	1
+defeito	3	jeito:1
+defeitos	3
+defesa	1
+degeneração	1	coração:1 evolução:1
+deglutiu	1
+degrau	1	fal:1
+dei	2
+deitado	1	acordado:1 ditado:1 lado:1
+deitando	1
+deitar	2	agradar:1
+deito	1
+deixa	2
+deixando	1
+deixar	8	aceitar:1 ar:1 chorar:1 conversar:1 desabafar:1 estancar:1 falar:1 lar:1 levar:1 lugar:1
+deixei	1	entrei:1
+deixou	3	parou:1 passou:1
+dela	5	ela:2 banguela:1 favela:1
+delas	1
+dele	1
+delícia	3	malícia:2
+delinquente	1	carente:1
+delira	1
+delirar	1
+delírio	1
+demais	21	mais:5 especiais:1 haicais:1 legais:1
+demente	2	dente:1 quente:1
+democratização	1	adoção:1
+demônio	1
+demora	3	agora:1 embora:1 hora:1
+demorou	1	roubou:1
+dengo	3	mamolengo:1
+dengosa	1	gostosa:1
+dente	1	demente:1 quente:1
+dentes	1
+dentro	5
+depoimento	1	detento:1
+depois	9	dois:5
+depravado	2	passado:2 apertado:1 molhado:1
+dera	2	dilacera:1
+derrapa	1
+derreti	1
+derrota	1	idiota:1
+derrotar	1	bar:1
+derrubar	1	concretizar:1
+desabafar	1	conversar:1 deixar:1
+desabando	1
+desabar	3	abandonar:1 chegar:1
+desabrochar	1	acabar:1
+desafio	1	anuncio:1
+desafios	1
+desagravo	1
+desaguar	1
+desalinho	1
+desamado	1	enganado:1
+desamor	2	dor:1 terror:1
+desandar	1	encontrar:1
+desaparece	2	aquece:1 cresce:1
+desaparecer	1
+desapareceu	1
+desapegado	1	lado:1
+desapego	1
+desatino	3
+desbotou	1
+descabelado	1
+descalçar	1	amar:1 salivar:1
+descaminhos	1
+descansar	2	profetizar:1
+descaradamente	1	frente:1
+descartar	1	alcançar:1
+descer	1	crescer:1
+descobri	1
+desconfiava	1	zoava:1
+desconheço	1
+desconto	1	conto:1
+descontrair	1	divertir:1
+descontrolar	1	enganar:1
+descrente	1	dolente:1
+descrever	2	amanhecer:1 chover:1 dizer:1
+desculpa	2	culpa:1
+desculpar	1
+desculpas	2
+desdém	1	bem:1
+desejar	2	completar:1 imaginar:1
+desejaria	1	bahia:1
+desejo	9
+desejos	1
+desempregado	1	guardado:1
+desencaminhou	1	devorou:1
+desencantar	1	contar:1
+desencanto	2	encanto:1
+desenfreada	1
+desengano	1	sobreano:1
+desenho	2	tenho:1
+desenhou	1
+desentope	1
+deserta	1	certa:1 esperta:1
+deserto	2	certo:1 perto:1
+desesperados	1
+desespero	2
+desfaz	1	trás:1
+desfez	1	vez:1
+desfilando	1	filmando:1
+desfruto	1	discuto:1
+desgosto	2	imposto:1 posto:1
+desigual	1	mal:1 pessoal:1
+desilude	1
+desiludido	1
+desilusões	1
+desistir	2
+desligado	2	cismado:1
+desligar	1
+desliguei	1	viajei:1
+desmanchando	1
+desmascaro	1
+desmontei	1
+desmorona	1	dona:1
+desmoronar	2	abalar:1 lugar:1 parar:1
+despachante	1	traficante:1
+despedida	1
+despedir	1
+desperdício	1
+despertou	1
+dessa	1	pressa:1
+desses	1
+destaque	1	conhaque:1
+desterro	1	erro:1
+destino	3
+destrói	1	corrói:1 dói:1
+destruição	1
+destruir	1	dividir:1
+desvarios	1	navios:1
+desvendados	1
+detecta	1
+detento	1	depoimento:1
+deter	1
+deteriora	1	melhora:1
+detetive	1	tive:1
+detonar	1
+deu	5	meu:1 seu:1
+deus	9
+devagar	2	acabar:1 chamar:1
+devagarinho	1	baratinho:1 mansinho:1
+devoção	1	coração:1 mão:1
+devora	1	melhora:1
+devorou	1	desencaminhou:1
+dez	3	pés:1
+di	1	aí:1
+dia	25	alegria:2 fantasia:2 sabia:2 dizia:1 fria:1 havia:1 ironia:1 jia:1 lia:1 melodia:1 ouvia:1 pia:1 porcaria:1 queria:1 sofia:1 sofria:1 vigia:1
+diabo	2	cabo:1
+diadema	1	problema:1
+dialeto	1
+diamante	1	instante:1
+diamantes	1
+diante	1
+dias	2
+didididiê	1	ê:1 hiê:1
+diesel	1
+diferente	4	evidente:1 gente:1 lentamente:1
+diferentes	2	quentes:1
+difícil	3
+difusa	1
+diga	1
+digest	1
+digestão	1	tentação:1
+digna	1
+dignidade	2	saudade:1
+digno	1	maligno:1
+digo	6	comigo:3
+dilacera	1	dera:1 vera:1
+dilatam	1
+dim	1	sim:1
+dimas	1
+dimensão	2	estagnação:1 geração:1 tensão:1
+dinheiro	11	caborteiro:1 companheiro:1 inteiro:1 ligeiro:1 parceiro:1
+diniz	1	beatriz:1
+direção	7	aprovação:1 chão:1 contradição:1 multidão:1
+direita	1
+direito	3	jeito:2 feito:1 perfeito:1
+diretas	1	concretas:1
+direto	1
+diria	1
+dirijo	1
+discreta	1	predileta:1
+discretos	1
+discussão	1	coração:1 não:1
+discute	1
+discutir	1	vir:1
+discuto	1	desfruto:1
+disfarçada	1
+disfarçar	2
+disfarce	1
+disfarço	1
+disparar	1	estar:1 lugar:1
+disperdiçava	1
+dispersei	1	sei:1
+dispersiva	1	ativa:1
+dispor	1	cantor:1 trabalhador:1
+disposto	1
+disputa	2	puta:1
+disse	1
+dissimulação	1	intuição:1
+dissimulado	1
+disso	4
+distância	2	infância:1
+distante	3	adiante:1 instante:1
+distinguir	1
+distrair	2
+distraiu	1	perfil:1 viu:1
+ditado	1	acordado:1 deitado:1
+ditador	1	amor:1
+dito	1	conflito:1 esquisito:1
+divaguei	1
+diversão	1	inclinação:1
+diverte	1
+divertido	2	proibido:1 sentido:1
+divertir	2	descontrair:1 dormir:1 sair:1
+dividir	1	destruir:1
+divina	1	china:1
+divisão	1
+divorcio	1
+diz	12	feliz:5 infeliz:2 brasis:1 fiz:1 juiz:1 nariz:1 quis:1 triz:1
+dizem	1
+dizendo	1
+dizer	38	ver:4 entender:2 fazer:2 acontecer:1 conhecer:1 descrever:1 doer:1 esconder:1 escrever:1 esquecer:1 merecer:1 morrer:1 mulher:1 oferecer:1 saber:1 sobreviver:1 viver:1
+dizia	3	dia:1 fria:1 ironia:1 ouviria:1 sabia:1
+dj	1
+djavanear	1	lapidar:1
+dó	1
+dobrada	1	molhada:1
+dobrar	1	esticar:1
+dobro	1
+doce	2
+doença	2	sentença:1
+doente	1
+doer	4	dizer:1 sofrer:1
+dogtown	1
+dói	6	herói:2 destrói:1
+doía	1	fria:1 ouviria:1 sofria:1
+doida	3
+doidão	1	irmão:1
+doídas	1	sentidas:1
+dois	17	depois:5 pois:1
+dolente	2	descrente:1 gente:1
+dom	1
+domina	2	alucina:1 sina:1
+dominar	3	provocar:1
+domingo	1
+dominó	1
+dona	1	desmorona:1
+dono	1
+dor	17	amor:10 desamor:1 professor:1 senhor:1
+dores	1	pecadores:1
+dorme	1	enorme:1
+dormia	1	alegria:1 havia:1 ouvia:1 sofia:1
+dormir	12	sair:2 sorrir:2 abrir:1 divertir:1
+dotatas	1
+dotô	1	tô:1
+dou	1	bastou:1
+doutor	3	calor:1 rancor:1
+dp	1
+drama	2	ama:1 cama:1 lama:1
+drink	1
+duas	1
+dubai	1
+duradouro	1	matadouro:1
+durar	2	lugar:1 mar:1
+durmo	2
+duro	2
+durou	1	ficou:1
+duvidar	3	preocupar:1 virar:1
+dúvidas	1
+duvide	1
+duvidei	1
+e	2
+é	17	fé:2 pé:2 café:1 qualé:1
+ê	3	didididiê:1 hiê:1
+e-e-e-e-e-e-eu	1
+e-mails	1
+ecoa	1
+ecológico	1	psicológico:1
+ecossistema	1
+educação	1	palavrão:1 vocação:1
+educandários	1
+efeitos	1
+egoísta	2	lista:1
+ei	2
+ela	9	dela:2 amarela:1 favela:1 gela:1 goela:1 vela:1
+elaborar	1	amar:1 lugar:1 reencontrar:1 superar:1
+ele	4	aquele:1 nele:1
+elementares	1
+elétrica	1
+eletrochoque	1
+elisângela	1	ângela:1
+elo	1	amarelo:1
+elogio	3	frio:1
+em	1
+emaranhado	1	lado:1
+embaçar	1	estar:1 lugar:1
+embaixador	1
+embanderado	1	liberado:1
+embaraço	1	aço:1
+embarco	1
+embarga	1
+embolada	1	levada:1
+embolar	1	sambar:1
+embora	20	agora:3 chora:2 fora:2 hora:2 aurora:1 demora:1 melhora:1 namora:1 senhora:1
+embriaga	1
+embriagado	1
+emburrar	1	escutar:1
+emerson	1
+emoção	5	coração:2 canção:1
+emoções	1
+emprego	2	sossego:1
+empregos	1
+encaixar	2	esticar:1 lugar:1 malhar:1 parar:1 suar:1
+encaixo	1
+encaminhar	1	bar:1
+encanta	1
+encantada	1
+encanto	1	desencanto:1
+encantou	1
+encardido	1	bandido:1
+encardidos	1
+encarnou	1	chegou:1
+enche	2
+encomenda	1	lenda:1
+encontrar	20	chorar:2 lugar:2 acordar:1 ajudar:1 alegrar:1 aliviar:1 decifrar:1 desandar:1 errar:1 escutar:1 misturar:1 mudar:1 olhar:1 passar:1 perdoar:1 recuperar:1 separar:1
+encontraremos	1
+encontre	1
+encontrei	3	apaixonei:1 voltei:1
+encontro	1
+endireitou	1
+enfadonha	1	vergonha:1
+enfeitiçou	1	passou:1
+enfim	4
+enfrentar	1	levar:1
+engana	2
+enganado	2	caçado:1 desamado:1 errado:1
+enganados	1
+enganar	3	acostumar:1 completar:1 descontrolar:1 ligar:1 mudar:1
+enganei	1
+enganou	2	chegou:1
+engatilhar	1	acreditar:1
+engoli	1
+engoliu	1
+engordou	1	apelidou:1 sonhou:1
+engraçado	2
+enigma	1
+enjoar	1	estranhar:1 guardar:1 voltar:1
+enlouquecendo	1	sofrendo:1
+enlouquecer	8	comer:1 corresponder:1 esconder:1 esquecer:1 morrer:1 perder:1 prazer:1
+enlouqueceu	1
+enluaradas	1
+enorme	1	dorme:1
+enredar	1	ar:1
+enredos	1
+enricar	1	sonhar:1
+enriquecendo	1
+enrola	1
+ensaboa	1
+ensaiando	1	amando:1
+ensina	1	alucina:1 menina:1
+ensinar	1	biritar:1 dançar:1 pegar:1
+ensinou	1
+então	6	confusão:1 consolação:1 mundão:1
+entende	1
+entendendo	1
+entender	21	ver:5 dizer:2 fazer:2 perder:2 valer:2 acontecer:1 arrepender:1 beber:1 esconder:1 querer:1 sobreviver:1
+entendeu	1	eu:1
+entendia	1	utopia:1
+entendo	1
+entidade	1	cidade:1
+entrada	1	escada:1 fechada:1
+entrando	2
+entrar	2	apostar:1 ganhar:1
+entrega	2	pega:1
+entregando	2	chorando:1 conquistando:1
+entregar	6	apaixonar:1 aventurar:1 chegar:1 gaguejar:1 passar:1 rolar:1
+entrego	1	nego:1
+entregou	2
+entreguei	1
+entrei	1	deixei:1
+entreter	1
+entulho	1	orgulho:1
+envelhece	1
+envergo	1
+envergonhado	1	apaixonado:1
+envergonhar	1	lugar:1
+envolver	3	sofrer:2 arrepender:1 perder:1
+envolvido	1
+enxergar	1	ficar:1
+enxerguei	1	repensei:1
+eoeoo	1	eoeooo:1
+eoeooo	1	eoeoo:1
+equação	1
+era	8	espera:1 primavera:1 tapera:1 vera:1
+erguida	1
+erguidas	1
+erra	1	terra:1
+errada	3	balada:1 nada:1 namorada:1
+errado	12	afastado:1 colado:1 enganado:1 lado:1 trocado:1
+errando	1	pensando:1
+errar	3	encontrar:1 mostrar:1 mudar:1
+errei	2	mudei:1 sei:1
+erro	2	desterro:1
+erupção	1	coração:1
+és	1	viés:1
+esbarra	1
+escada	1	entrada:1
+escalão	1
+escancarado	2	passado:1
+escândalo	1	vândalo:1
+escapar	1
+escape	1
+escapuliu	1	vagiu:1
+escola	4	bola:2 rola:1
+escolha	1	rolha:1
+escolher	1	mulher:1 quer:1
+escolheu	1	escreveu:1 eu:1
+escolhi	1
+escolta	1
+esconde	2
+esconder	10	acontecer:1 dizer:1 enlouquecer:1 entender:1 fazer:1 morrer:1 perceber:1 prender:1 ver:1
+escondeu	1
+escondido	1	bandido:1 proibido:1
+escondo	1
+escovinha	1	novinha:1
+escrever	3	dizer:1
+escreveu	3	eu:2 escolheu:1 esqueceu:1
+escritos	1
+escura	2	cura:1
+escureceu	2	meu:1
+escuridão	4	chão:1 coração:1 ilusão:1 inspiração:1 japão:1 mão:1
+escuro	5	futuro:1 seguro:1
+escuta	1
+escutar	4	cantar:1 emburrar:1 encontrar:1 pegar:1
+escuto	1	puto:1
+esfarela	1	goela:1
+esfinge	1
+esfriam	1
+esgoto	1
+espacial	1	monumental:1
+espaço	8	pedaço:3 faço:2 braço:1 traço:1
+espalha	1
+espalhafatoso	1
+espalhou	1
+espanha	1	aranha:1 tamanha:1
+especiais	1	demais:1 haicais:1 mais:1
+especial	4	legal:4 potencial:2
+especialmente	1
+espera	4	era:1 libera:1 pondera:1 reconsidera:1
+esperança	7	dança:3 balança:2 vingança:1
+esperando	5	amando:1 cantando:1 perguntando:1
+esperar	3	casar:1 ficar:1
+esperava	1
+espero	2	sincero:1
+esperta	2	certa:1 deserta:1
+esperto	6	aberto:2 certo:1
+espigas	1
+espiral	1
+espírito	2
+espiritual	1	cordial:1 racial:1 total:1
+esplendor	2
+espumas	1
+esqueça	4	amanheça:1 cabeça:1
+esquecer	30	querer:3 perder:2 saber:2 ver:2 bater:1 conhecer:1 conter:1 dizer:1 enlouquecer:1 fazer:1 prazer:1 vencer:1
+esqueceu	4	escreveu:1
+esqueci	2	aí:1 conheci:1
+esqueço	1	compareço:1
+esquema	1	problema:1
+esquenta	2
+esquentar	1	balançar:1
+esquina	5	afina:1 fina:1 propina:1
+esquinas	3	meninas:1
+esquisito	4	acredito:1 conflito:1 dito:1
+essa	4
+esse	1
+está	7	será:1
+estação	4	chão:1 não:1 são:1
+estações	1
+estado	1	arquitetado:1
+estagnação	1	dimensão:1 geração:1
+estancar	1	acabar:1 deixar:1
+estâncias	1
+estante	1	restaurante:1
+estantes	1
+estão	2
+estar	10	lugar:4 avisar:1 bar:1 contar:1 declarar:1 disparar:1 embaçar:1 ficar:1 importar:1 perguntar:1 sufocar:1
+estardalhaço	1	cansaço:1
+estava	1
+este	1
+estelionatários	1
+esticar	1	dobrar:1 encaixar:1 malhar:1 parar:1 suar:1
+esticou	1	matou:1
+estilo	3
+estimula	1
+estio	1	vazio:1
+estiver	2
+estonteante	1	brilhante:1 instante:1
+estopim	1	fim:1
+estou	5	sou:1 vou:1
+estourado	1	bloqueado:1
+estrada	6	nada:2 carteada:1 cruzada:1 madrugada:1
+estragar	1	falar:1 limpar:1
+estrala	1
+estrangeiro	1	palheiro:1
+estranha	1	apanha:1 arranha:1
+estranhar	1	apesar:1 enjoar:1 evitar:1 guardar:1 voltar:1
+estranho	1
+estrela	3	banguela:1 bela:1 vê-la:1
+estrelas	1	belas:1
+estremecer	1
+estressa	2	beça:1 pressa:1
+estridente	1	inocente:1
+estúdio	1	repúdio:1
+estúdios	1
+estudou	1	futebol:1 mudou:1
+etapas	1
+etc	1
+eterna	1
+eternamente	2
+eternidade	2	saudade:1
+eternizar	1	chorar:1
+eterno	4	inferno:2 terno:1
+ética	1
+eu	30	meu:4 seu:3 escreveu:2 aconteceu:1 cruel:1 entendeu:1 escolheu:1 gabriel:1 morreu:1 valeu:1
+evidências	1	aparências:1
+evidente	1	diferente:1
+evitar	6	chorar:2 acabar:1 apesar:1 estranhar:1 parar:1 soar:1
+evolução	2	coração:1 degeneração:1 não:1 solução:1
+evoluindo	1
+ex	1
+exagerei	1
+exalando	1
+exasperou	1
+exatidão	1	chão:1 solidão:1
+exceção	1	razão:1
+executam	1
+exemplo	1
+exílio	1
+exista	2	comunista:1
+existe	5	triste:2
+existir	3
+existiu	1	fuzil:1
+existo	1
+êxodos	1
+exótico	1
+expeliu	1	cuspiu:1
+experiência	2	querência:1
+experimentar	1	apaixonar:1
+explana	1
+explanar	1	aventurar:1
+explicá	1
+explicar	3	falar:2
+explícito	1
+explodir	1
+expresso	1	sucesso:1
+extinto	1	labirinto:1
+extrato	1	prato:1
+extravagância	1	importância:1
+extremadas	1
+fã	1	maçã:1
+faca	1
+face	2	nasce:1
+fachada	1
+fácil	2
+faço	5	espaço:2 amasso:1 palhaço:1 traço:1
+faculdade	1	cidade:1 idade:1 sociedade:1
+fadas	1
+faia	2	saia:1
+faith	1
+fal	1	degrau:1
+fala	2
+falam	1
+falar	21	explicar:2 mudar:2 altar:1 amar:1 arriscar:1 avisar:1 bar:1 dançar:1 decifrar:1 deixar:1 estragar:1 ligar:1 limpar:1 magoar:1 mostrar:1 provar:1
+falava	1
+falei	3	avisei:1
+falha	3	malha:1 navalha:1
+falo	1
+falô	2	morô:1
+falou	4	abandonou:1 acabou:1 chorou:1 perguntou:1 sou:1
+falta	4	internauta:1 pauta:1 salta:1
+faltar	1
+fama	3	lama:1
+família	3
+famoso	1
+fandango	1
+fantasia	5	dia:2 alegoria:1 alegria:1
+fantasias	1
+fantasmas	1
+fantástico	1
+fará	2
+fardado	1	pesado:1
+faroeste	1	leste:1
+faróis	2
+farol	6	sol:2 apagou:1 furou:1 jow:1 ligou:1 show:1
+farra	1
+farrear	1	bar:1 namorar:1
+farroupilha	1
+fartura	2	ternura:1
+fascina	1
+fase	1
+fasso	1
+fatal	1
+fato	3	chato:1 inato:1 mato:1 sapato:1
+fatos	1
+faustão	1	prestação:1
+favela	4	dela:1 ela:1
+favor	8	amor:4 traidor:1 valor:1
+favores	1	horrores:1
+faz	14	capaz:2 paz:1 traz:1
+fazendo	1
+fazer	27	acontecer:2 dizer:2 entender:2 perder:2 saber:2 conter:1 esconder:1 esquecer:1 oferecer:1 prazer:1 quer:1 temer:1 ter:1 valer:1 ver:1
+fé	10	é:2 pé:2 qualé:1
+febre	1
+febril	1	ouviu:1 saiu:1
+fechada	2	entrada:1 morada:1 nada:1
+fechado	1	gelado:1
+fechar	1	soluçar:1
+fecunda	1
+feia	2	cambeia:1
+feijão	1
+feira	1
+feita	1	rarefeita:1
+feito	2	direito:1 jeito:1 perfeito:1
+feitor	1	pisador:1
+fel	1	carrossel:1
+felicidade	5	saudade:2 cidade:1 idade:1 infelicidade:1 novidade:1 realidade:1 verdade:1
+feliz	28	quis:8 diz:5 nariz:4 fiz:3 triz:2 brasis:1
+felizes	1
+fenecerá	1
+fenelon	1
+fera	1
+ferida	2	proibida:1 vida:1
+fernando	1
+ferrado	1	lado:1
+ferreira	1	bananeira:1
+ferroviário	1
+ferrugem	1
+ferve	1
+ferver	1
+fervia	2	alegoria:1 alegria:1 danceteria:1 sofia:1 via:1
+festa	7	resta:1 testa:1
+feto	1
+fetuccine	1
+feverê	1	belê:1 dê:1 terê:1
+fevereiro	2	inteiro:1
+fez	4
+fiança	1	criança:1
+fica	2
+ficando	1
+ficar	16	amar:2 apaixonar:2 beijar:1 enxergar:1 esperar:1 estar:1 isolar:1 livrar:1 melhorar:1 parar:1 preocupar:1 voltar:1
+fico	1
+ficou	1	causou:1 durou:1
+fictício	1	artifício:1 início:1
+fidelidade	1	sagacidade:1
+fiéis	1
+fiel	1
+figurar	1	bar:1 captar:1
+filarmônica	1
+filha	2
+filho	1
+filhos	1
+filial	1	mal:1
+filmando	1	desfilando:1
+filme	1
+filmes	1
+fim	35	mim:16 assim:7 ruim:2 estopim:1 sim:1
+fina	3	afina:1 esquina:1 menina:1 mina:1
+final	6	afinal:1 igual:1 legal:1 marginal:1 normal:1 umbilical:1
+fingindo	1
+fingir	1
+fio	1
+fiquei	1
+firmezão	1	peão:1
+físico	1
+fissura	1	cobertura:1
+fita	3	acredita:1 agita:1 imita:1
+fixação	1	coagulação:1
+fiz	7	feliz:3 diz:1 quis:1 triz:1 vis:1
+fizer	1	quiser:1
+flagrante	1
+flamengo	3
+flipper-vídeo	1
+flor	9	amor:3 corredor:1 for:1
+floresça	1	cabeça:1
+floripa	1
+flutuar	1	alcançar:1
+foda	5
+foder	2
+fofoca	1
+fogo	4
+foi	11	oi:1
+folhas	1
+fome	1	nome:1
+fonográfica	1
+for	11	amor:1 flor:1 pastor:1
+fora	18	agora:3 embora:2 hora:1 mora:1 vambora:1
+foram	1
+força	2
+forma	1
+formação	1
+formei	1	herdei:1
+formiga	1
+forte	10	norte:2 corte:1 importe:1 morte:1 sorte:1
+fortuna	1
+fosca	1
+fosse	1
+fóssil	1
+fraca	2	quiaca:1
+fração	1	não:1 porção:1 satisfação:1
+fraco	3	buraco:1 opaco:1
+frança	1
+francês	2	vez:1
+francisco	1
+frankenstein	1
+fraque	1
+fraquejei	1	chorei:1
+fraquejou	1
+fraqueza	1
+free	1
+freestyle	1
+freguês	2	talvez:1 vez:1
+freio	1
+frente	7	descaradamente:1 presente:1 serpente:1
+fria	5	bahia:1 dia:1 dizia:1 doía:1 ouviria:1 sofria:1
+fricção	1	tesão:1
+frio	4	calafrio:1 elogio:1 rio:1
+fubanga	1
+fuder	1
+fuderia	1	apatia:1
+fudeu	1
+fudido	2
+fuga	1
+fugir	3	sentir:1
+fui	2
+fulgaz	2
+fuma	1	nenhuma:1
+fumaça	1
+fumaçar	1
+fumar	1
+fumê	1
+função	2	solidão:1
+funciona	1
+funcionário	1
+funda	1
+fundação	1
+funerais	1	mortais:1
+funk	2
+furacão	1	bundolão:1 colchão:1 construção:1
+fúria	1
+furioso	1
+furou	1	farol:1 ligou:1
+futebol	4	sol:2 estudou:1 mol:1 mudou:1
+futuro	7	muro:2 curo:1 escuro:1 inseguro:1 juro:1
+fuzil	1	existiu:1 ouviu:1
+fuzis	1
+g-shok	1
+gabinete	1
+gabriel	1	céu:1 eu:1
+gados	1	supermercados:1
+gagá	1	sofá:1
+gaguejar	1	entregar:1
+gaiteiro	1	candeeiro:1
+galante	1	amante:1
+galera	1
+galo	1	cavalo:1
+gana	1
+ganância	1
+gandhi	1	vi:1
+gangue	1	sangue:1
+ganha	1
+ganhar	4	apostar:1 aproximar:1 concentrar:1 entrar:1
+ganho	1
+ganhou	1
+garanhão	1	irmão:1 razão:1
+garanto	2
+garganta	2	adianta:1
+garimpo	1
+garoa	1	boa:1 coroa:1
+garrafa	1
+garrafas	1
+garupa	1
+gás	1
+gasolina	1
+gastava	1
+gastou	1	vou:1
+gatinha	1
+gato	1
+gaudério	1	mistério:1
+gaudi	1	perdi:1
+gávea	1
+gay	1
+gaye	1
+gela	2	amarela:2 ela:1 goela:1
+gelado	1	fechado:1
+gelo	1
+gente	13	clarividente:1 contente:1 diferente:1 dolente:1 lentamente:1 naturalmente:1 quente:1 rapidamente:1
+geração	1	dimensão:1 estagnação:1
+geral	2	legal:1 real:1
+gigolô	1
+gira	1
+girando	1
+glória	2	trajetória:1
+glórias	1
+goela	2	amarela:1 ela:1 esfarela:1 gela:1
+gogóia	1
+gol	2	sou:1
+gold	1
+golpe	1
+gomorra	1	porra:1
+gordacho	1	cacho:1 guacho:1
+gosta	4	resposta:1
+gostando	1	amando:1
+gostar	4	amar:2 dançar:1 lugar:1 prestar:1
+gostava	1
+gosto	3
+gostosa	2	dengosa:1
+gostosão	2	coração:1 não:1 paixão:1
+gostoso	6	orgulhoso:1
+gostou	1
+gozá	1	arrebentá:1 segurá:1
+gozado	1
+gozar	1	sugar:1
+gozo	1
+graça	2
+grades	1
+grampeado	1
+grana	3
+grande	1
+grão-senhor	1
+grata	1
+grau	2	capital:1
+gravador	1	corredor:1
+gravata	1
+grávida	1
+gravidade	1	cidade:1
+grelo	1
+grife	1	patife:1
+gripe	1
+grita	1
+gritando	2
+gritar	3	amar:1 comprar:1
+grito	2	aflito:1
+gritos	1	aflitos:1
+guacho	1	gordacho:1
+guampa	1	pampa:1
+guanabara	1	amara:1 arara:1
+guardada	1
+guardado	1	desempregado:1
+guardar	1	enjoar:1 estranhar:1
+guarujá	1
+gueixa	1
+guenta	1	representa:1
+guenzo	1
+guerra	2	terra:1
+guerreiro	2	primeiro:1 verdadeiro:1
+guerrilha	1	maravilha:1
+gueto	1
+guia	1
+guiar	1	mar:1
+guidom	1
+guilherme	1
+guina	1	mina:1
+guitarra	2
+guri	1
+há	5	tataratatatatá:1
+ha-ha	1
+habita	1
+habitual	1	capital:1 marginal:1
+haicai	1	vai:1
+haicais	1	demais:1 especiais:1 mais:1
+haiti	1	aqui:1
+ham	1
+handicap	1
+harém	1	ninguém:1
+harmonia	1	simpatia:1
+hauçá	1
+havaiana	1
+haver	2
+haverá	1
+havia	2	dia:1 dormia:1 jia:1 ouvia:1 sofia:1 via:1
+hd	1
+hê	1
+heartbroke	1
+hebron	1
+hégira	1
+hehe	1
+hehehe	1
+hehehehe	1
+hein	6
+helicóptero	1
+hell	1
+herdei	1	formei:1
+hermanos	1
+herméticas	1
+herói	3	dói:2 corrói:1
+heuer	1	quer:1 sauer:1
+híbrida	1
+hiê	1	didididiê:1 ê:1
+hiena	1	pena:1
+hipócrita	2
+hipoteca	1
+hippies	1
+história	10	memória:1 vitória:1
+histórias	1
+hk	1
+hoje	2
+homem	9	somem:1
+homem-gol	1
+homens	5
+hora	16	agora:3 embora:2 apavora:1 demora:1 fora:1 namora:1
+horário	2	otário:1
+horizonte	1
+horror	1
+horrores	2	favores:1 temores:1
+hortelã	1	maçã:1
+hou	1
+houver	1
+humana	1
+humilhar	1	voltar:1
+humor	1	amor:1
+ia	2	conseguia:1
+iara	2	catijaçara:1 clara:1 saara:1
+ibope	1
+idade	5	cidade:1 crueldade:1 faculdade:1 felicidade:1 maldade:1 sociedade:1 verdade:1
+ideal	1	mal:1
+ideia	1
+idéias	1
+idiota	1	derrota:1
+idolatrado	1
+iê	2	você:1
+iê-iê-iê	1
+ignore	1
+iguais	1	mais:1
+igual	9	mal:3 final:1 imortal:1 neo-carnaval:1 pessoal:1 pontal:1 radical:1 tchau:1 vendaval:1
+ilha	1	quadrilha:1
+ilhabela	1
+iludir	4	mentir:1
+iludo	1	tudo:1
+ilumina	1
+iluminados	1
+ilusão	9	não:2 chão:1 coração:1 escuridão:1 paixão:1 violão:1
+ilusório	1
+ímã	1
+imagem	1	paisagem:1
+imaginação	1	coração:1
+imaginando	1
+imaginar	3	acreditar:1 desejar:1
+imaginei	1	beijei:1
+imbatível	1	possível:1
+imbé	1	josé:1
+imensa	1
+imenso	2	intenso:1
+imigrar	1	mar:1
+imita	1	fita:1
+imortal	2	igual:1 marginal:1 pessoal:1 vendaval:1
+imóveis	1	automóveis:1
+impasse	1
+impera	2	atmosfera:1
+imperdoável	1	responsável:1
+imperfeito	1
+implacável	1	vulnerável:1
+implora	1
+impopular	1	particular:1
+importa	3	porta:1
+importado	2
+importância	2	extravagância:1
+importar	2	estar:1
+importasse	1	classe:1
+importe	1	forte:1
+importo	1
+impossível	3	incrível:1 infalível:1
+imposto	1	desgosto:1 posto:1
+impressionado	1
+impressionista	1
+imprevisível	1
+improvisa	1
+impunga	1
+imunidade	1	saudade:1
+inacreditáveis	1	instáveis:1
+inato	1	barato:1 chato:1 fato:1
+incendeia	1	areia:1
+inclemente	1	semente:1
+inclinação	1	diversão:1
+incolor	1	terror:1
+incomodar	1	bar:1
+inconciliáveis	1	incontornáveis:1
+inconclusas	1
+inconsequente	1	transparente:1
+incontornáveis	1	inconciliáveis:1
+incrível	1	impossível:1
+indagava	1
+indecência	1
+indecente	1	suficiente:1
+indecisa	1	monalisa:1
+indecisão	3	carinhão:1 não:1 paixão:1 prestação:1
+indecodificável	1
+indefinido	1
+indiferente	1	atraente:1
+indígena	1
+índio	1
+indiscretamente	1
+indistinto	1	absinto:1
+indo	3	lindo:1
+inércia	1
+inevitável	1
+inexplicável	1	amável:1
+infalível	1	impossível:1
+infame	2
+infância	2	ânsia:1 distância:1
+infelicidade	1	cidade:1 felicidade:1 novidade:1
+infeliz	4	diz:2 triz:2
+infernais	1	ancestrais:1
+inferno	6	eterno:2 interno:1 terno:1
+infiel	1	motel:1 papel:1
+infiltração	1
+infinito	2
+ingeriu	1
+ingrata	1	mata:1
+início	2	artifício:1 fictício:1
+inimigo	1
+inimigos	1
+inocente	3	estridente:1
+inofensivo	1
+insegurança	1
+inseguro	3	curo:1 futuro:1 maduro:1
+inseticídio	1
+insinuações	1
+insiste	1
+insistir	1
+insônia	1
+inspiração	1	escuridão:1
+instante	4	brilhante:1 diamante:1 distante:1 estonteante:1
+instáveis	1	inacreditáveis:1
+instinto	1	labirinto:1
+instrumento	1	lento:1 tormento:1
+insuspeitadas	1
+inteira	8	maneira:2 mamadeira:1 olheira:1
+inteiro	11	primeiro:2 brasileiro:1 chuveiro:1 dinheiro:1 fevereiro:1 travesseiro:1
+inteiros	1
+intelectual	1	mal:1
+inteligente	1
+intempéries	1
+intenção	2	opção:1
+intensa	1	presença:1
+intensamente	1
+intenso	2	imenso:1
+interessa	1
+interesseira	1	bobeira:1 lixeira:1 sujeira:1
+interesses	1
+interferir	1
+interior	1
+internauta	1	falta:1 pauta:1
+interno	1	inferno:1
+interpreta	1
+interrogação	1	papelão:1
+intimidade	1	verdade:1
+íntimo	3
+intriga	1	liga:1
+intuição	2	decepção:1 dissimulação:1
+inútil	1
+invade	1	saudade:1
+invenção	3	televisão:1
+inventei	1	sei:1
+inverno	1
+invocada	1	preocupada:1
+ipanema	1
+ir	6	sair:1
+irei	1
+irmão	14	apelação:1 arrastão:1 chão:1 conscientização:1 coração:1 doidão:1 garanhão:1 mão:1 mundão:1 oração:1 participação:1 prestação:1 razão:1 salão:1 união:1
+irmãos	2
+ironia	2	dia:1 dizia:1
+irregulares	1	colares:1
+irresoluto	1
+iso	1
+isolar	1	ficar:1
+israel	1	papel:1
+isso	5	compromisso:1
+it	1
+ítaca	1
+italiana	1	banana:1 copacabana:1 sacana:1
+italiano	1	baiano:1
+itamaracá	1
+itamaraju	1
+itapecerica	1	zica:1
+ive	1
+jabuti	1	daqui:1
+jacarezinho	1
+jaguar	1	matar:1 pagar:1
+jahan	1
+janeiro	1
+janela	3	nela:2 vela:1
+jantar	1	celular:1
+japão	1	escuridão:1 mão:1
+jardim	2	assim:1
+jasmim	1	mim:1
+jazz	3
+jb	1
+jeans	1
+jeitinho	4	corninho:1 santinho:1
+jeito	23	direito:2 peito:2 defeito:1 feito:1 perfeito:1
+jejuar	1	bar:1 rezar:1
+jesus	1	cruz:1
+jhôu	1
+jia	1	dia:1 havia:1
+jias	1
+job	1
+joça	1	possa:1
+jogada	1	bancada:1
+jogador	3	conquistador:1 professor:1
+jogar	2	queimar:1
+jogo	2
+joguei	1	troquei:1
+jor	1
+jornal	2	tal:1
+jornaleiro	1
+josé	2	imbé:1 pé:1
+jou	1
+jow	1	farol:1
+juba	1
+juiz	2	cicatriz:1 diz:1
+juízo	1
+julgar	1
+julgou	1	salvou:1 soltou:1
+júlio	1
+jumbo	1
+juntar	1	dar:1 mar:1 queimar:1
+junto	3
+juntos	2
+juntou	1	achou:1
+jura	1
+jurado	1
+juro	2	curo:1 futuro:1 maduro:1
+juros	1
+justo	2
+juventude	1
+kane	1
+karabtchevsky	1
+kedjendjen	1
+king	1
+kinski	1	li:1 mi:1 stravinski:1
+kit	1
+la	1
+lá	18	a:1 acolá:1 ah:1 cá:1 dá:1
+laar	1	amar:1 cantar:1
+lábios	2
+labirinto	1	extinto:1 instinto:1
+labor	1	cor:1
+lacan	1
+laço	1	braço:1
+lacrimogêneo	1
+lactação	1	menstruação:1
+ladeira	3	brasileira:1 brincadeira:1 cordilheira:1
+lado	23	apaixonado:2 passado:2 pecado:2 aperitivado:1 arrepiado:1 calado:1 colado:1 crucificado:1 deitado:1 desapegado:1 emaranhado:1 errado:1 ferrado:1 ligado:1 separado:1 sonhado:1
+ladrão	2	capão:1 televisão:1
+lagoa	1
+lágrima	2
+lágrimas	4
+laia	1	praia:1 vaia:1
+lama	1	drama:1 fama:1
+lamento	1	sofrimento:1
+lance	1	romance:1
+lapidar	1	caetanear:1 djavanear:1 mar:1
+lar	1	chorar:1 deixar:1
+largado	2
+largo	2
+lazer	1	vencer:1
+lê	1
+leão	1	lobão:1 sincerão:1
+leãozinho	1
+leblon	2
+lee	2
+legais	1	demais:1
+legal	8	especial:4 potencial:2 astral:1 baixo-astral:1 final:1 geral:1 real:1
+legalize	1
+legalizou	1
+legítima	1	vítima:1
+lei	3	sei:1 tomei:1
+léia	1
+leidiane	2
+lembra	3
+lembrar	4	mudar:1 procurar:1 sonhar:1
+lembre	1
+lembrei	1
+lembro	1
+lençóis	1
+lençol	2	sol:2
+lenda	1	encomenda:1
+lendo	1
+lennon	1
+lenta	1	quarenta:1
+lentamente	1	diferente:1 gente:1 naturalmente:1
+lento	2	instrumento:1 momento:1 vento:1
+ler	1
+lerdo	1
+leso	1
+leste	1	faroeste:1
+letra-tijolo	1
+leu	1	ateu:1
+léu	1
+leva	2
+levada	2	embolada:1
+levando	1	passando:1
+levanta	1
+levar	8	acompanhar:1 atacar:1 atormentar:1 chegar:1 complicar:1 deixar:1 enfrentar:1 lugar:1 segurar:1 trocar:1
+leve	1
+leviano	1
+levitar	1	continuar:1
+levou	3	bastou:1 coou:1 reganhou:1
+li	1	kinski:1
+lia	1	dia:1 ouvia:1
+libera	1	espera:1 pondera:1 pudera:1 reconsidera:1
+liberado	1	embanderado:1
+liberdade	3	maldade:1 verdade:1
+liberou	1
+libertada	1
+libido	1	conduzido:1
+libre	1
+lição	2	situação:1
+lida	2	querida:1
+lidar	2	acordar:1 terminar:1
+liga	6	intriga:1
+ligado	3	lado:1
+ligados	1
+ligar	4	acreditar:1 brigar:1 enganar:1 falar:1 pegar:1
+ligeiro	1	dinheiro:1
+ligo	1
+ligou	1	farol:1 furou:1
+lilás	1
+limão	1
+limite	1
+limites	1
+limpar	1	estragar:1 falar:1 parar:1
+límpida	1
+limpinho	1	viadinho:1
+limpos	1
+linda	5
+lindo	8	indo:1 sentindo:1 sorrindo:1 vindo:1
+língua	2
+linha	3	santinha:1
+líquido	1
+lírico	1
+lisboa	1
+lista	1	egoísta:1
+literários	1
+livrar	2	atacar:1 ficar:1
+livre	3
+livro	1
+lixeira	1	bobeira:1 interesseira:1 sujeira:1
+lixo	4	bicho:1
+lobão	1	leão:1 razão:1 sincerão:1
+lobo	1	bobo:1
+lobotomizado	1
+loco	2
+locutor	1	amor:1
+lógico	2	zoológico:1
+logo	2
+loka	3	boca:2
+lomb	1
+lombra	1	sombra:1
+lona	1	tona:1
+londres	1
+lonely	1
+longe	2
+longevidade	1
+lotado	1	semiescravizado:1
+louca	3
+louça	1
+louco	5	pouco:2
+loucos	1
+loucura	2
+louro	1	mouro:1
+love	3
+lsd	1
+ltda	1
+lua	7	sua:3 nua:1 rua:1
+luana	1
+luar	3	chorar:1 mar:1 voar:1
+luará	1	choverá:1 ventará:1 virá:1
+lúcifer	1
+lugar	39	estar:4 encontrar:2 parar:2 passar:2 pensar:2 provocar:2 achar:1 amar:1 ar:1 arrancar:1 atirar:1 brotar:1 buscar:1 cantar:1 celular:1 chamar:1 chegar:1 cocar:1 deixar:1 desmoronar:1 disparar:1 durar:1 elaborar:1 embaçar:1 encaixar:1 envergonhar:1 gostar:1 levar:1 mar:1 montar:1 mudar:1 pastar:1 reencontrar:1 rolar:1 superar:1 tocar:1 voar:1 voltar:1
+lutando	1
+lutar	2	chorar:1 olhar:1
+luxar	1	usar:1
+luxuriosa	1	ambiciosa:1
+luz	8	capuz:1 conduz:1 nus:1 nús:1 obus:1
+maçã	2	fã:1 hortelã:1
+machida	1
+machismo	1
+machucar	3	olhar:1 passar:1 terminar:1
+machucou	1
+macia	1	mia:1
+maconha	1	vergonha:1
+macular	1
+macumba	1
+madames	1
+madeirite	1
+madri	1	aqui:1 ti:1
+madrileña	1
+madrugada	5	acordada:1 balada:1 estrada:1
+madrugadas	1	namoradas:1
+madura	1
+madureira	1	mangueira:1 primeira:1
+maduro	1	curo:1 inseguro:1 juro:1
+mãe	1
+magalhães	1
+magnífica	1
+magnífico	1
+magoa	1	pessoa:1
+magoar	3	abandonar:1 falar:1
+magos	1
+magra	2
+magras	1
+mahal	1
+maia	3
+maior	1
+mais	50	demais:5 sinais:3 animais:1 especiais:1 haicais:1 iguais:1 pais:1 telejornais:1
+mal	23	igual:3 normal:3 arsenal:1 carnaval:1 cultural:1 desigual:1 filial:1 ideal:1 intelectual:1 marginal:1 pessoal:1 racional:1 radical:1 sal:1 surreal:1
+mal-estar	1	berrar:1
+mala	2	abala:1 sala:1
+malabares	1
+malandra	1
+malandro	2
+maldade	3	cidade:1 crueldade:1 idade:1 liberdade:1 vaidade:1
+maldita	1
+malha	1	falha:1 navalha:1
+malhar	1	encaixar:1 esticar:1
+malícia	4	delícia:2 milícia:1
+maligno	1	digno:1
+maloqueiro	1
+malta	1
+maluca	1
+malucão	1
+maluco	1	pernambuco:1
+mamadeira	1	inteira:1 maneira:1
+mamãe	3
+mamolengo	1	dengo:1
+mamona	1	carona:1 cordeona:1
+manada	1
+mancada	1
+manda	1
+mandala	1	bengala:1
+mandar	2	atravessar:1
+mandrake	1
+maneira	5	inteira:2 bandeira:1 mamadeira:1
+maneiro	1
+mangueira	1	madureira:1 primeira:1
+manhã	8	amanhã:1 avelã:1
+manias	3
+manifestassem	1
+manjericão	1	coração:1
+mano	3	australiano:1
+manos	1	canos:1
+mansidão	1	revolução:1
+mansinho	1	baratinho:1 devagarinho:1
+manso	1
+manual	1
+mão	23	coração:4 chão:3 não:3 atenção:2 apelação:1 caixão:1 devoção:1 escuridão:1 irmão:1 japão:1 oração:1 orelhão:1 perdão:1 portão:1 rincão:1 são:1 solução:1 traição:1
+mãos	8
+mapa	1	rapa:1
+maquinais	1	braçais:1 coloniais:1
+mar	20	amar:2 andar:2 alcançar:1 animar:1 dar:1 durar:1 guiar:1 imigrar:1 juntar:1 lapidar:1 luar:1 lugar:1 procurar:1 queimar:1 sonhar:1 tocar:1
+maracatu	1	pretutu:1
+maravilha	3	baunilha:1 guerrilha:1
+marcação	1	chão:1
+marcela	1	daniela:1
+marcelo	1
+março	1
+marcou	1	rolou:1
+mares	1
+marfim	1	mim:1
+marginal	5	capital:1 final:1 habitual:1 imortal:1 mal:1
+maria	3	ousadia:1
+marias	1
+marido	1
+marley	2
+maroto	1
+marrakesh	1
+marrom	2	bom:1 moletom:1 som:1
+martini	1
+martírio	1
+mas	1	capaz:1
+masal	1	natal:1
+máscara	1
+massa	1	raça:1
+massagem	1	passagem:1
+master	1	carter:1
+mata	4	ingrata:1 prata:1
+matadouro	2	duradouro:1
+matam	1
+matar	3	jaguar:1 pagar:1 passar:1
+mate	1
+maternidade	1	adiposidade:1
+mato	2	fato:1
+matou	3	esticou:1
+maybes	1
+me	2
+mede	1
+médico	1
+medo	4	cedo:2 segredo:1 torpedo:1
+medonho	2	sonho:1
+meia	2	cambeia:1 cheia:1
+meio	4	bloqueio:1 receio:1 rodeio:1
+mel	5	céu:4 motel:1 trofeu:1
+melancolia	2	alegria:1
+melhor	8	pior:1
+melhora	1	aflora:1 agora:1 apavora:1 deteriora:1 devora:1 embora:1
+melhorar	3	aniquilar:1 brincar:1 ficar:1 parar:1 sentar:1
+melodia	2	dia:1 poesia:1
+melódico	1	módico:1
+memória	3	história:1
+menina	5	afina:1 alucina:1 beta-endorfina:1 cocaína:1 ensina:1 fina:1
+meninas	2	esquinas:1
+menininha	1	orelinha:1
+menininhas	1
+menino	1
+meninos	1
+menor	1
+menos	4
+mensagem	1
+menstruação	1	lactação:1
+mente	3	repente:1
+mentir	2	iludir:1 redimir:1
+mentira	3	mira:1 pira:1 vira:1
+mentiras	3
+mentiu	1	caiu:1 viu:1
+merece	2
+merecer	3	dizer:1 viver:1
+mereço	1
+mês	1
+mesa	3	tristeza:2 surpresa:1
+meses	2	vezes:1
+mesma	2
+mesmo	12
+mesquinha	1
+mestiçoso	1
+meta	2
+metade	3	verdade:1
+meu	17	eu:4 seu:4 ateu:1 corrompeu:1 deu:1 escureceu:1
+meus	2	seus:2 adeus:1
+mexe	2
+mi	1	kinski:1 stravinski:1
+mia	1	macia:1
+miami	1
+migué	1
+mil	6	ardil:1 saiu:1 viu:1
+milhão	1
+milhar	1
+milho	1
+milhões	2	contradições:1
+milícia	1	malícia:1
+milicos	1
+militar	1
+mim	87	assim:29 fim:16 ruim:5 sim:4 aipim:1 benzim:1 jasmim:1 marfim:1 querubim:1 xinxim:1
+mina	3	fina:1 guina:1 sina:1
+mineral	1	cristal:1
+minessota	1
+minha	10	sozinha:1
+minotauros	1
+minto	2	sinto:1
+minutos	2
+mira	1	mentira:1
+miragem	1	viagem:1
+miséria	2	séria:1
+mísseis	1
+mistério	6	sério:2 adultério:1 cemitério:1 gaudério:1
+misturam	1
+misturar	2	encontrar:1
+mítica	1	política:1
+mito	1
+mô	1
+moda	2	roda:1
+modão	1
+modelo	1
+módico	1	melódico:1
+modo	1	todo:1
+moer	1	reconhecer:1
+mol	1	futebol:1
+mola	1	cartola:1
+mole	1
+moleque	2
+moletom	2	bom:2 marrom:1 som:1
+molhada	1	dobrada:1
+molhado	1	apertado:1 depravado:1
+molhar	1	polar:1
+molhos	1
+momento	7	vento:2 lento:1 pensamento:1
+momo	1
+monalisa	1	indecisa:1
+monarquia	1
+montão	1	pão:1
+montar	1	ar:1 lugar:1
+monteiro	1
+monumental	1	espacial:1
+mora	2	agora:1 fora:1
+morada	1	fechada:1
+morais	1
+moral	3
+morangos	1
+more	1
+morena	2
+morfina	1	sina:1
+morô	3	falô:1
+morou	1
+morra	1	porra:1
+morre	1
+morrem	1
+morrer	5	dizer:1 enlouquecer:1 esconder:1
+morreu	4	eu:1
+morri	1	aqui:1
+morrido	1
+morro	3	cachorro:1
+morta	2	porta:2
+mortais	2	funerais:1
+morte	2	forte:1 norte:1
+morteiro	1	ponteiro:1
+mortos	2
+moscou	2
+mostrar	4	amar:1 errar:1 falar:1 mudar:1 provar:1
+motéis	1
+motel	4	cascavel:1 céu:1 infiel:1 mel:1
+motelzinho	1
+motivo	2
+motivos	1
+motorista	1	pista:1
+mouro	1	louro:1
+mpg	1
+muda	2
+mudado	1
+mudança	1
+mudar	14	amar:2 falar:2 acostumar:1 encontrar:1 enganar:1 errar:1 lembrar:1 lugar:1 mostrar:1 olhar:1 rolar:1 salvar:1 sonhar:1
+mudará	1	ah:1
+mudei	2	errei:1
+mudou	3	apagou:1 estudou:1 futebol:1
+muito	4
+muitos	1
+mulato	1
+mulatos	2	ratos:1
+mulher	25	quer:7 quiser:2 dizer:1 escolher:1 perder:1 poder:1 qualquer:1 sequer:1 vencer:1
+mulherada	1	noitada:1
+mulheres	1	prazeres:1
+mulheril	1
+multidão	4	coração:2 canção:1 direção:1
+multimilionário	1
+multiplica	1
+múltiplos	1
+mundanas	1
+mundão	2	então:1 irmão:1 união:1
+mundial	1	racial:1
+mundo	21	segundo:2 vagabundo:2
+mundos	1
+munição	2	chão:1
+murmurando	1
+muro	2	futuro:2
+musculação	1	pulmão:1
+músculo	1
+músculos	1
+music	1
+musica	1
+música	2
+músicas	1
+músico	1
+nação	2	percussão:1
+nada	32	balada:3 estrada:2 amada:1 apertada:1 cada:1 calada:1 cilada:1 errada:1 fechada:1 namorada:1 ofuscada:1 parada:1 quebrada:1
+nagô	2	camelô:1
+namora	3	agora:1 embora:1 hora:1
+namorada	4	culpada:1 errada:1 nada:1
+namoradas	1	madrugadas:1
+namoradinha	1
+namorado	3	culpado:1
+namorar	2	bancar:1 bar:1 farrear:1 pensar:1
+não	44	coração:4 mão:3 chão:2 ilusão:2 paixão:2 aflição:1 atenção:1 capão:1 carlão:1 confusão:1 consolação:1 discussão:1 estação:1 evolução:1 fração:1 gostosão:1 indecisão:1 ostentação:1 perfeição:1 porção:1 prestação:1 razão:1 salão:1 são:1 situação:1 solidão:1 solução:1 tostão:1
+naquela	1	nela:1
+narinas	1
+nariz	6	feliz:4 quis:2 diz:1
+nasça	1
+nasce	1	face:1
+nascer	2
+nascerem	1
+nasceu	2	aconteceu:1
+natal	1	masal:1
+nato	1
+nattan	1
+naturais	1	orientais:1
+natural	2	radical:1
+naturalmente	2	gente:1 lentamente:1
+natureza	3	beleza:1 pureza:1
+navalha	2	batalha:1 falha:1 malha:1
+navegador	1
+navio	1
+navios	1	desvarios:1
+né	4
+neblina	1	sina:1
+necessário	1	otário:1
+néctar	1
+nega	1
+nêga	1
+negar	2
+negativo	1
+nego	4	entrego:1
+negócio	3
+negra	2
+negras	1
+negros	3
+neguinha	1	vinha:1
+neguinho	1	sozinho:1
+nela	4	janela:2 naquela:1
+nele	1	ele:1
+neném	3	ninguém:2 bem:1 também:1 tem:1
+nenhuma	1	fuma:1
+neo-carnaval	1	canavial:1 igual:1
+neon	1
+néon	1
+nerd	1
+nessa	3
+net	1
+netto	1
+neurótico	1	psicótico:1
+neutro	1
+night	1
+nin-jitsu	1
+ninguém	31	bem:7 alguém:4 também:4 tem:3 vem:3 neném:2 quem:2 além:1 belém:1 cem:1 convém:1 harém:1 refém:1 trem:1 vêm:1
+ninho	2
+nissei	1	pensei:1
+nisso	1
+no	3	o:1
+nó	3	só:1
+nobre	2	pobre:1
+nobreza	1	tristeza:1
+noção	1	coração:1
+noel	1	céu:1
+noitada	1	mulherada:1
+noite	9
+noites	1
+nome	12	consome:1 fome:1 some:1
+nomes	1
+nordeste	1
+normais	1
+normal	8	mal:3 animal:1 final:1 racional:1 real:1 superficial:1
+norte	3	forte:2 morte:1 sorte:1
+nós	20	sós:4 voz:3 avós:1 veloz:1
+nossa	3
+notou	1
+noturna	1
+nove	1	chove:1
+novela	2	panela:1 revela:1
+novidade	1	cidade:1 felicidade:1 infelicidade:1
+novinha	1	escovinha:1
+novo	10
+nu	2
+nua	2	lua:1
+numas	1
+nus	1	luz:1
+nús	1	luz:1
+o	2	no:1
+ó	3
+ô	6
+ô-ariá-a-raiô	1
+ô-ô-ô-ô	1
+ô-ô-ô-ô-ô	1
+obá	2
+obedecia	1
+objetivo	1
+obscuros	1
+observo	1
+obsessão	1	balão:1 coração:1 perdão:1
+obus	1	luz:1
+óbvio	1
+ócio	1
+ocultas	1
+oculto	1
+odeio	1
+odiei	1	amei:1 apurei:1 sei:1
+ódio	2
+oeste	1
+ofender	1	prazer:1
+oferecer	4	dizer:1 fazer:1
+ofuscada	1	nada:1
+oh	10
+óh	1
+oi	2	foi:1
+oitenta	1	arrebenta:1
+oito	1	afoito:1
+olada	1	clavada:1 tropeada:1
+óleo	1
+olha	2
+olhando	1
+olhar	16	acabar:1 acostumar:1 amar:1 casar:1 chegar:1 encontrar:1 lutar:1 machucar:1 mudar:1 parar:1 passar:1 quebrar:1 ranzinzar:1 rodar:1 tocar:1
+olharia	1
+olhava	2
+olhe	1
+olheira	1	inteira:1
+olho	2
+olhos	8
+olinda	1	vinda:1
+ombro	1
+on	1
+onça	2
+onda	1
+onde	1
+onipresentemente	1
+ontem	2
+onwronw	1
+opaco	1	fraco:1
+opção	2	intenção:1 tesão:1
+oração	2	apelação:1 canção:1 irmão:1 mão:1 pressão:1 procissão:1
+ordem	2
+orelha	1	velha:1
+orelhão	1	mão:1
+orelinha	1	menininha:1
+organismo	1
+orgulho	2	bagulho:1 entulho:1
+orgulhoso	2	gostoso:1
+orientais	1	naturais:1
+oriental	1	sensual:1
+oriente	1
+orifício	1	precipício:1
+orquestra	1
+osso	2
+ostentação	1	não:1
+otário	2	horário:1 necessário:1
+ótimo	1
+ou	1
+ouça	1
+ouço	1
+ôuô	1
+ouro	7	tesouro:2 couro:1
+ousadia	1	maria:1
+out-door	1
+outdoor	1	redor:1
+outra	2
+outrem	1
+outro	9
+outros	2
+outubro	1
+ouvi	1
+ouvia	1	dia:1 dormia:1 havia:1 lia:1 poesia:1 sentia:1 sofia:1 via:1
+ouvido	6	poluído:1 sentido:1
+ouvir	8	sair:1
+ouviria	1	alegria:1 dizia:1 doía:1 fria:1 sofria:1
+ouviu	2	febril:1 fuzil:1
+ow	2	show:1
+oxalá	1	beberá:1 camará:1 saravá:1
+oxente	1	tente:1
+pá	3	cá:1
+pac	1
+pacheco	1
+paciência	2
+pacífico	2
+pacote	1
+pagar	2	jaguar:1 matar:1 portar:1
+pago	1
+pagode	1
+pagou	1	chegou:1
+paguei	1	comprei:1
+pai	6	vai:2
+pais	1	mais:1
+país	3	triz:1
+paisagem	1	imagem:1
+paixão	18	coração:7 não:2 solidão:2 decisão:1 gostosão:1 ilusão:1 indecisão:1 relação:1
+pala	2	bala:2
+palácio	2
+palavra	6
+palavrão	1	educação:1 vocação:1
+palavras	7
+palha	1	toalha:1
+palhaço	2	beijaço:1 faço:1
+palheiro	1	estrangeiro:1
+palidez	1
+palmo	1	calmo:1
+pampa	1	guampa:1
+pampeano	1	sobreano:1
+pandeiro	1	brasileiro:1
+panela	2	novela:1 viela:1
+pani	1
+pânico	1
+pano	1
+pantomima	1
+pão	3	cartão:1 montão:1
+papai	2
+pápápá	1
+papel	7	céu:1 infiel:1 israel:1 surpreendeu:1
+papelão	1	interrogação:1
+papões	1	calções:1
+para	2	rara:1
+pará	1
+pára	1
+parabólica	1
+parada	3	nada:1
+paradeiro	1	primeiro:1
+parado	1
+parafuso	1	confuso:1
+paraguai	1
+paraguaio	1
+paraiso	1
+paraíso	3	sorriso:1
+paraisópolis	1
+paralelepípedo	1
+paranapanema	1
+parar	15	ar:2 lugar:2 abraçar:1 chorar:1 desmoronar:1 encaixar:1 esticar:1 evitar:1 ficar:1 limpar:1 melhorar:1 olhar:1 suar:1 tentar:1 voar:1
+parasitário	1
+parceiro	2	dinheiro:1
+parece	1	carece:1
+parecer	1
+parecia	1
+parelheiros	1
+parem	1	cooperarem:1
+parentes	1
+parido	1	torcido:1
+parou	3	deixou:1 passou:1
+participação	1	conscientização:1 irmão:1 salão:1
+participar	1
+particular	1	impopular:1
+partida	1	pretendida:1
+partido	4	sentido:2
+partío	1
+partir	3	decidir:1
+partiste	1	triste:1
+partiu	3	caiu:1
+parto	1
+passa	7
+passado	8	depravado:2 lado:2 escancarado:1
+passageira	1
+passageiro	1	verdadeiro:1
+passagem	2	massagem:1 voltagem:1
+passando	4	cantando:1 levando:1 ventando:1
+passar	12	lugar:2 alegrar:1 ar:1 chegar:1 chorar:1 encontrar:1 entregar:1 machucar:1 matar:1 olhar:1 sambar:1
+passará	1	será:1
+passarela	1	banguela:1 platinela:1
+passarinho	1
+passei	1
+passo	2	braço:1
+passos	1	abraços:1
+passou	5	deixou:1 enfeitiçou:1 parou:1
+pastar	1	lugar:1
+pastor	2	for:1 vencedor:1
+paternalista	1	vista:1
+patife	2	grife:1
+pátio	1
+patrão	2	questão:1 situação:1
+patriarcado	1	arquitetado:1 resignado:1 superfaturado:1
+patrícia	1
+patrocinada	1	sequestrada:1
+pau	1
+paulo	8
+pauta	1	falta:1 internauta:1
+pavor	1	amor:1
+pavuna	1
+paz	12	faz:1 traz:1
+pé	15	café:2 é:2 fé:2 até:1 josé:1
+peão	2	firmezão:1
+pecado	3	lado:2 apaixonado:1
+pecadores	1	dores:1
+pecará	1	chegará:1 rezará:1 viverá:1
+peço	3	confesso:1
+pedaço	3	espaço:3
+pedaços	1
+pedala	1
+pede	1
+pedem	1
+pediu	1	conseguiu:1
+pedra	1
+pedras	1
+pega	3	entrega:1
+pegadas	1
+pegajoso	1	cabuloso:1
+pegando	1
+pegar	9	brigar:1 cantar:1 ensinar:1 escutar:1 ligar:1 pular:1 rolar:1
+pego	1
+pegou	1	bombou:1
+peguinha	1	calcinha:1
+peignoir	1
+peito	12	jeito:2 perfeito:2
+pelo	1	sinuelo:1
+pelô	1
+pêlo	1
+pena	6	hiena:1
+penha	1	senha:1
+pensa	1
+pensamento	4	momento:1
+pensamentos	1	sentimentos:1
+pensando	2	amando:1 errando:1
+pensar	11	lugar:2 aguentar:1 bancar:1 brincar:1 namorar:1 precisar:1 sustentar:1
+pensativo	1
+pensava	2
+pensei	3	nissei:1 sei:1
+penso	6	tenso:1
+pente	1
+pequena	2
+pequeninha	1
+pequeno	3	sereno:1
+percebas	1
+percebe	1
+percebendo	1	acontecendo:1
+perceber	8	esconder:1 perder:1 saber:1
+percussão	1	nação:1
+perdão	6	coração:1 mão:1 obsessão:1 vão:1
+perdê-la	1
+perdemos	1
+perdendo	1
+perder	22	entender:2 esquecer:2 fazer:2 saber:2 ver:2 viver:2 enlouquecer:1 envolver:1 mulher:1 perceber:1 prazer:1 sofrer:1
+perdeu	2	seu:1
+perdi	4	gaudi:1 sobrevivi:1 ti:1 vivi:1
+perdição	2
+perdida	2
+perdidas	1
+perdido	2	abatido:1 bandido:1
+perdoa	2	povoa:1 soa:1
+perdoar	5	aceitar:2 amar:1 chorar:1 encontrar:1 voltar:1
+perdoe	1
+perdoei	1
+perfection	1
+perfeição	1	não:1 verão:1
+perfeitinha	1
+perfeito	5	peito:2 direito:1 feito:1 jeito:1
+perfil	1	distraiu:1 viu:1
+perfumarias	1
+pergunta	2
+perguntado	1
+perguntando	1	esperando:1
+perguntar	4	estar:1
+pergunto	2
+perguntou	1	falou:1 sou:1
+peri	1	ali:1 vi:1
+periferia	1
+perigo	9	abrigo:1 comigo:1 persigo:1
+perigoso	1
+permanecer	2	acontecer:1
+perna	1
+pernambuco	2	maluco:1
+persegue	1
+perseverantes	1
+persigo	1	comigo:1 perigo:1
+persistência	1
+personagem	1
+perto	7	aberto:2 certo:2 deserto:1
+perturbado	1	apaixonado:1
+perturbando	1
+peruanos	1
+perverso	1	verso:1
+pés	8	dez:1 vez:1
+pesadelo	2
+pesado	1	fardado:1
+pesares	1
+pescoço	1
+peso	1
+pessoa	8	magoa:1 toa:1 voa:1
+pessoal	2	desigual:1 igual:1 imortal:1 mal:1 total:1 vendaval:1
+pessoas	2
+peste	1	cafajeste:1
+pia	2	dia:1
+piano	1
+pião	1
+picadeiro	1	brasileiro:1
+picar	1
+pichaim	1
+piedade	1	saudade:1
+pilantra	1
+pincel	1	céu:1
+pingando	1
+pingo	1
+piolhagem	1
+pior	3	melhor:1
+piora	1	agora:1
+pique	1
+pira	1	mentira:1
+piranha	1	aranha:1
+pisa	1
+pisador	1	feitor:1
+piscou	1
+pisou	1
+pista	2	motorista:1 vista:1
+pistas	1	comunistas:1
+pistola	1	coca-cola:1
+placas	1	babacas:1
+planejada	1	cilada:1
+planejou	1
+planeta	3
+planos	2
+platinela	1	passarela:1
+plau	1
+play	1
+pneumonia	1
+pó	4	só:2
+pô	1
+pobre	2	nobre:1
+pobres	1
+poço	1
+pode	1
+poder	3	mulher:1
+podíamos	1
+podres	1
+põe	1
+poeira	1
+poesia	3	melodia:1 ouvia:1 sentia:1 sofia:1
+poeta	2	profeta:1 reta:1
+pois	2	dois:1
+pokemón	1	bom:1
+polar	1	molhar:1
+policial	2	qual:1
+política	1	mítica:1
+poluído	1	ouvido:1
+pondera	1	espera:1 libera:1 pudera:1 reconsidera:1
+ponta	1	conta:1
+ponta-cabeça	1
+pontal	1	igual:1
+ponteiro	1	morteiro:1
+pontes	1
+ponto	3	conto:1
+pontual	1	austral:1
+popular	1
+por	1
+pôr	2
+porção	1	fração:1 não:1 satisfação:1
+porcaria	1	dia:1
+porém	1
+porque	3
+porquê	1
+porra	2	gomorra:1 morra:1
+porta	7	morta:2 importa:1
+portal	1
+portão	1	mão:1
+portar	1	pagar:1
+portas	1
+pôs	1
+positive	1	tive:1
+possa	2	joça:1
+possível	2	imbatível:1
+posso	1
+postal	1
+posto	1	desgosto:1 imposto:1
+postura	1
+potencial	2	especial:2 legal:2
+potro	1
+pouco	8	louco:2
+poucos	1
+pouquinho	4	caminho:1 carinho:1
+povo	1
+povoa	1	perdoa:1 soa:1
+povos	1
+pra	1
+praças	2	raças:1 vidraças:1
+praia	3	laia:1 traia:1
+praise	1
+prata	3	mata:1
+praticando	1
+prático	1	tático:1
+prato	2	extrato:1 sapato:1
+prazer	14	ver:3 beber:1 enlouquecer:1 esquecer:1 fazer:1 ofender:1 perder:1 quiser:1
+prazeres	1	mulheres:1
+precederá	1
+precipício	1	orifício:1
+precipita	1
+precisa	1
+precisar	4	chorar:1 pensar:1 voltar:1
+preciso	4	sorriso:2
+precoce	1
+predatória	1
+predileta	2	discreta:1 reta:1
+prédios	1
+predomínio	1
+preferir	1
+preguiça	1
+preju	2	urubu:1
+prêmio	1
+prenda	1
+prender	3	esconder:1
+prendeu	1
+preocupação	1	tesão:1
+preocupada	1	invocada:1
+preocupar	2	duvidar:1 ficar:1
+pres'tenção	1
+presença	3	intensa:1
+presenciei	1	criei:1
+presente	2	frente:1
+pressa	5	dessa:1 estressa:1 processa:1
+pressão	2	canção:1 oração:1 procissão:1
+presta	1
+prestação	3	carinhão:1 faustão:1 indecisão:1 irmão:1 não:1
+prestar	1	gostar:1
+presto	1
+preta	2
+pretendida	1	partida:1
+pretensão	1	atenção:1
+pretinho	1
+pretos	2
+pretutu	1	maracatu:1
+prevalece	1
+prevenido	1	torcido:1
+previsões	1	soluções:1
+previsto	1	cristo:1
+primário	1
+primavera	2	era:1
+primeira	1	madureira:1 mangueira:1
+primeiro	4	inteiro:2 guerreiro:1 paradeiro:1
+primo	1
+princesa	2	beleza:1
+princípio	1
+princípios	1
+print	1
+prisão	2	adequação:1
+proa	1	toa:1
+problema	4	diadema:1 esquema:1
+problemas	3
+procê	1
+processa	1	pressa:1
+procissão	1	canção:1 oração:1 pressão:1
+procurar	7	lembrar:1 mar:1 sonhar:1
+procurei	1	sei:1
+produção	1
+proeza	1	certeza:1
+professor	2	dor:1 jogador:1
+profeta	1	poeta:1 reta:1
+profetizar	1	berrar:1 descansar:1
+profissão	1
+profundo	1
+profusão	1	consolação:1
+proibida	1	ferida:1
+proibido	2	bandido:1 divertido:1 escondido:1
+promessa	1
+promessas	1
+prometa	1
+prometer	1
+pronto	3
+propina	2	esquina:1
+proposta	2	bosta:1
+próprio	1
+prosseguir	1
+proteção	1
+protege	1	bege:1
+provar	3	falar:1 mostrar:1
+provocando	1
+provocante	1
+provocar	5	lugar:2 acabar:1 ar:1 dominar:1
+provoco	1
+próximo	1
+psicológico	1	ecológico:1
+psicótico	1	neurótico:1
+pssssi	1
+pt	1
+puder	1
+pudera	1	libera:1 pondera:1 reconsidera:1
+pular	1	pegar:1
+pulava	1
+pulinho	1
+pulmão	1	musculação:1
+pulo	1
+pum	1	um:1
+puma	1
+punhais	1
+punhal	1	virtual:1
+punks	1
+pura	2
+puretas	1	tetas:1
+pureza	1	natureza:1
+puro	1
+púrpura	1
+puta	3	bruta:1 disputa:1
+puteiro	2
+puto	1	escuto:1
+quadrada	1	quebrada:1
+quadrado	1	concentrado:1
+quadrilha	2	ilha:1
+qual	2	policial:1 tal:1 total:1
+qualé	1	é:1 fé:1
+qualquer	5	mulher:1 quiser:1
+quando	1
+quarenta	1	lenta:1
+quarta-feira	1	brincadeira:1
+quarteirão	1	coração:1
+quarto	3
+quase	2
+quatro	1
+que	9	você:1
+quê	13	você:2 cê:1 vê:1
+quebrada	4	cada:1 cilada:1 nada:1 quadrada:1
+quebradas	1	rasgadas:1
+quebrar	1	chorar:1 olhar:1
+quebrou	1	comemorou:1
+queimar	3	dar:1 jogar:1 juntar:1 mar:1
+queira	1
+queixava	1
+quem	6	alguém:2 ninguém:2 bem:1 tem:1
+quente	6	demente:1 dente:1 gente:1
+quentes	1	diferentes:1
+quer	18	mulher:7 quiser:2 escolher:1 fazer:1 heuer:1 vier:1
+querência	1	experiência:1
+querendo	2
+querer	13	esquecer:3 conter:1 entender:1 sofrer:1
+queria	1	dia:1
+querida	1	lida:1
+quero	10	zero:1
+querosene	1
+querubim	1	mim:1
+questão	1	patrão:1
+quiaca	1	fraca:1
+quilates	2
+quimeras	1	sinceras:1
+quinhentos	1
+quintal	1	carnaval:1
+quis	13	feliz:8 nariz:2 diz:1 fiz:1 triz:1
+quiser	17	mulher:2 quer:2 vier:2 fizer:1 prazer:1 qualquer:1 tiver:1 vencer:1 ver:1
+rabada	1
+rabo	1
+raça	2	massa:1 vidraça:1
+raças	1	praças:1
+racial	1	cordial:1 espiritual:1 mundial:1
+raciocínio	1
+racional	2	animal:1 mal:1 normal:1
+radical	2	igual:1 mal:1 natural:1
+rádio	2
+raiar	1
+rainha	1
+raissa	1
+raiva	3
+ram	1
+rancor	2	anterior:1 doutor:1
+ranzinzar	1	olhar:1
+rap	1
+rapa	1	mapa:1
+rapaz	2
+rapazes	1	capazes:1
+rapidamente	1	gente:1
+rápido	1
+rapina	1
+rara	1	para:1
+rarefeita	1	feita:1
+rasgadas	1	quebradas:1
+raspão	1
+rastro	1
+ratos	1	mulatos:1
+razão	7	aflição:1 comunhão:1 exceção:1 garanhão:1 irmão:1 lobão:1 não:1 verão:1
+razoável	1	controlável:1
+readers	1
+reais	2
+real	7	geral:1 legal:1 normal:1
+realidade	3	atualidade:1 felicidade:1
+recado	1
+recados	2
+recaídas	1
+recair	1
+recapitulando	1
+receio	2	bloqueio:1 meio:1
+recente	1	repente:1
+reclusão	1
+reconhece	1
+reconhecer	3	moer:1
+reconheço	1
+reconsidera	1	espera:1 libera:1 pondera:1 pudera:1
+reconvexo	1
+recordação	1	verão:1
+recuperar	1	chorar:1 encontrar:1
+redentor	1
+redimir	1	mentir:1
+redor	2	outdoor:1
+reencontrar	2	amar:1 elaborar:1 lugar:1 superar:1
+refém	5	alguém:3 bem:1 ninguém:1
+refletem	1
+refletindo	1
+refrao	1
+refrão	4
+reganhou	1	levou:1
+reggae	1
+rei	1
+reinício	1	vitalício:1
+réis	1
+relação	4	coração:1 paixão:1
+relacionamento	2
+relâmpago	1
+relaxar	2	achar:1
+relaxo	1
+reluto	1
+reluzente	1	atraente:1 carente:1
+remoendo	1
+renego	1
+renovar	1	acostumar:1 amar:1
+reparar	1
+repensei	1	enxerguei:1
+repente	2	mente:1 recente:1
+repertório	1
+repete	1
+repique	1
+representa	2	agüenta:1 aumenta:1 guenta:1
+repúdio	1	estúdio:1
+requinte	1
+resignado	1	arquitetado:1 patriarcado:1 superfaturado:1
+resistir	2
+resisto	1
+resolve	1
+resolver	3
+respira	1
+respiração	1
+resplandece	1
+resplandeceu	1	ardeu:1
+responda	1
+responder	2	ver:1
+responsável	1	imperdoável:1
+resposta	4	gosta:1
+ressentimentos	1	comportamentos:1
+resta	2	festa:1
+restaurante	1	estante:1
+restaurantes	1
+restou	1
+resumir	1
+reta	3	careta:1 poeta:1 predileta:1 profeta:1
+retirou	1
+retrato	2
+réu	1
+revanche	1
+réveillon	1
+revela	1	novela:1
+revelia	1
+revelmobil	1
+reverencia	1
+reverso	1	universo:1
+revezes	1	vezes:1
+revistas	1
+reviveu	1
+revoada	1
+revolução	1	mansidão:1
+revolucionar	1
+revoluções	1
+reza	2	beleza:1
+rezar	1	jejuar:1 segurar:1
+rezará	1	chegará:1 pecará:1 viverá:1
+ri	3	aprendi:1
+riacho	1	cacho:1
+rico	2
+ridículo	1
+rimbaud	1
+rímel	1
+rincão	1	mão:1
+ringtone	1
+ringue	2	suingue:1
+rio	2	frio:1
+rir	1	aplaudir:1
+rirei	1
+risada	1	sagrada:1
+risco	1
+risério	1
+ritmo	3
+riu	1	viu:1
+roça	1
+rock	2
+rock'n'roll	2
+roda	1	moda:1
+rodar	2	olhar:1
+rodeio	2	boleio:1 meio:1
+rola	2	escola:1
+rolar	4	casar:1 entregar:1 lugar:1 mudar:1 pegar:1
+rolé	1
+rolê	1
+rolha	1	escolha:1
+roll	2
+rollin	1
+rolou	1	marcou:1
+roma	1
+romance	4	chance:1 lance:1 transe:1
+romântica	1
+romeu	1	seu:1
+rosa	1
+rosangela	1	daniela:1
+rosas	1
+rosto	3
+rotos	1
+roubar	1	cultivar:1
+roubou	1	chorou:1 demorou:1
+roupa	4
+row	1	sou:1
+roxo	2	chocho:1
+rua	8	continua:1 lua:1 sua:1
+rugas	1
+ruim	8	mim:5 fim:2 assim:1
+ruins	1
+rumba	1	zabumba:1
+rumo	1
+sã	1
+saara	1	iara:1
+sabe	3
+sabem	1
+sabendo	2	acontecendo:1
+saber	20	esquecer:2 fazer:2 perder:2 convencer:1 dizer:1 perceber:1 ver:1
+sabes	1
+sabia	4	dia:2 dizia:1
+sábios	1
+sabor	1	calor:1
+sabores	1	cores:1
+sabotado	1	condicionado:1
+sacana	1	banana:1 copacabana:1 italiana:1 sartreana:1 semana:1
+saciados	1	abraçados:1
+saco	2
+sacola	1
+sacrifício	2
+sacudir	1
+sadí	1	aí:1
+safado	1	apegado:1 cuidado:1
+sagacidade	1	fidelidade:1
+sagrada	1	risada:1
+sagrado	1
+sai	3	cai:1 vai:1
+saia	2	faia:1
+saía	1
+saiba	1
+saída	5	vida:2
+saindo	1
+sair	10	dormir:2 divertir:1 ir:1 ouvir:1 sorrir:1
+saiu	4	viu:2 caiu:1 febril:1 mil:1
+sal	3	mal:1 sinal:1
+sala	7	ala:1 bala:1 mala:1
+salão	1	confusão:1 conscientização:1 irmão:1 não:1 participação:1
+salgada	1	tonelada:1
+salgar	1	atazanar:1
+salivar	1	descalçar:1
+salmo	1
+salta	1	falta:1
+salto	1
+salvação	2	chão:1
+salvador	3	amor:1
+salvar	3	mudar:1
+salvará	1
+salvarão	1	virão:1
+salve	1
+salvou	1	julgou:1 soltou:1
+sam	1
+samba	5
+samba-de-roda	1
+sambar	3	embolar:1 passar:1
+sampop	1
+sangrando	1
+sangria	1
+sangue	3	gangue:1
+sanguessuga	1
+sanguíneo	1
+santa	1	adianta:1
+santana	1
+santinha	1	linha:1
+santinho	1	jeitinho:1
+santo	5	tanto:2
+são	3	estação:1 mão:1 não:1 verão:1
+sapato	1	fato:1 prato:1
+sapatos	2
+sapo	1
+sapucaia	1
+saravá	1	beberá:1 camará:1 oxalá:1
+sartreana	1	copacabana:1 sacana:1 semana:1
+satisfação	1	coração:1 fração:1 porção:1
+satisfaz	2
+satisfazer	1
+satisfeito	1
+saturno	1
+saudade	14	felicidade:2 dignidade:1 eternidade:1 imunidade:1 invade:1 piedade:1 verdade:1 vontade:1
+saúde	1	amiúde:1
+sauer	1	heuer:1
+secas	1
+secretos	1
+secundária	1
+sede	4
+segredo	6	arvoredo:1 medo:1
+segredos	2
+segui	1
+seguinte	2
+seguir	2
+segundo	4	mundo:2
+segundos	2
+segura	2
+segurá	1	arrebentá:1 gozá:1
+segurança	2	criança:1
+segurar	3	chegar:1 levar:1 rezar:1
+seguro	1	escuro:1
+sei	17	amei:1 apaixonei:1 apurei:1 dispersei:1 errei:1 inventei:1 lei:1 odiei:1 pensei:1 procurei:1 sonhei:1 toquei:1
+seja	1
+sejam	1
+seleção	1
+self	1
+selfish	1
+semana	2	bagana:1 copacabana:1 sacana:1 sartreana:1
+semên	1
+semente	1	inclemente:1
+semiescravizado	1	lotado:1
+sempre	11
+sena	1
+sendo	1
+senha	1	penha:1
+senhor	1	dor:1
+senhora	2	embora:1
+senhores	2	bastidores:1 cobertores:1
+sensaçao	1	tesao:1
+sensação	1
+sensato	1	barato:1
+sensual	2	oriental:1
+sentar	1	cobrar:1 melhorar:1
+sente	1
+sentem	1
+sentença	2	crença:1 doença:1
+senti	2
+sentia	1	ouvia:1 poesia:1
+sentidas	1	doídas:1
+sentido	7	partido:2 divertido:1 ouvido:1
+sentidos	1
+sentimento	6	cinzento:1 sofrimento:1 violento:1
+sentimentos	2	pensamentos:1
+sentindo	3	lindo:1
+sentir	5	fugir:1
+separa	1	cara-a-cara:1
+separado	1	lado:1
+separados	1
+separar	2	encontrar:1
+sequer	1	mulher:1
+sequestrada	1	patrocinada:1
+ser	11	ter:1
+será	7	está:1 passará:1
+serafim	1	sim:1
+sereia	1	areia:1
+sereno	2	pequeno:1
+seres	1
+serginho	1
+seria	1
+séria	1	miséria:1
+sério	5	mistério:2 adultério:1
+serpente	1	frente:1 suficiente:1
+serta	1
+sessim	1	sim:1
+seu	17	meu:4 eu:3 deu:1 perdeu:1 romeu:1 teu:1 tremeu:1 viveu:1
+seus	2	meus:2 adeus:1
+sexo	2
+sexta	1
+sexta-feira	1
+sexy	1
+shop	1
+shopping	1
+shortinho	1	canudinho:1
+show	3	farol:1 ow:1
+shut	1
+sideral	1
+siècle	1
+silenciosos	1
+silva	1
+sim	13	mim:4 dim:1 fim:1 serafim:1 sessim:1
+simon	1
+simpatia	1	harmonia:1
+simpático	1
+simples	1
+simplesmente	1
+simplório	1	velório:1
+sina	4	china:1 domina:1 mina:1 morfina:1 neblina:1
+sinais	3	mais:3 animais:1
+sinal	3	sal:1
+sincera	1
+sincerão	1	leão:1 lobão:1
+sinceras	1	quimeras:1
+sincero	6	espero:1
+sinclavier	1
+síndico	1
+singer	1
+sino	1
+sinto	4	minto:1
+sintonia	2
+sinuelo	1	pelo:1
+site	1
+situação	3	lição:1 não:1 patrão:1
+slowly	1
+smack	1
+smoke	1
+so	1
+só	10	pó:2 nó:1
+soa	1	perdoa:1 povoa:1
+soar	2	cantar:2 evitar:1
+sobrado	1
+sobreano	1	desengano:1 pampeano:1
+sobremesa	1
+sobrenome	1
+sobrevivência	1	consciência:1
+sobrevivente	1
+sobreviver	4	dizer:1 entender:1
+sobrevivi	2	perdi:1 ti:1
+sóbrio	1
+sobrou	1	vou:1
+sociais	1	telejornais:1
+social	1
+sociedade	2	cidade:1 crueldade:1 faculdade:1 idade:1 verdade:1
+society	1
+socorrer	1	correr:1
+socorro	2	cachorro:1
+sofá	2	gagá:1
+sofia	1	alegria:1 danceteria:1 dia:1 dormia:1 fervia:1 havia:1 ouvia:1 poesia:1 via:1
+sofredor	2	cor:1
+sofrendo	7	enlouquecendo:1
+sofrer	11	envolver:2 arrepender:1 doer:1 perder:1 querer:1
+sofreu	1
+sofri	3	aqui:1
+sofria	1	dia:1 doía:1 fria:1 ouviria:1
+sofrimento	2	lamento:1 sentimento:1
+soinho	1	bolinho:1
+sol	15	farol:2 futebol:2 lençol:2 anzol:1 apagou:1
+solidão	13	paixão:2 coração:1 exatidão:1 função:1 não:1 solução:1
+solito	1	acredito:1
+solta	2	volta:1
+solteira	1
+solto	1
+soltou	1	julgou:1 salvou:1
+solução	6	carlão:1 condição:1 evolução:1 mão:1 não:1 solidão:1
+soluçar	1	fechar:1
+soluções	1	previsões:1
+som	12	bom:6 marrom:1 moletom:1 tom:1
+somar	2	chorar:1 decolar:1
+sombra	2	lombra:1
+some	3	nome:1
+somem	2	homem:1
+soneca	1	boneca:1
+sonha	1
+sonhado	1	dado:1 lado:1
+sonhar	6	comprar:1 enricar:1 lembrar:1 mar:1 mudar:1 procurar:1
+sonhava	1
+sonhei	3	acreditei:1 sei:1
+sonho	5	medonho:1 tristonho:1
+sonhos	6
+sonhou	4	acreditou:1 apelidou:1 engordou:1
+sono	1
+sopra	1
+sora	1
+sórdido	1
+sorri	1
+sorrindo	5	lindo:1
+sorrir	5	dormir:2 sair:1
+sorriso	8	preciso:2 paraíso:1
+sorte	4	forte:1 norte:1
+sorvete	1	bilhete:1
+sós	5	nós:4 voz:1
+sossegado	1	acordado:1
+sossegar	1	buscar:1
+sossego	3	arrego:1 emprego:1
+sou	9	armou:1 estou:1 falou:1 gol:1 perguntou:1 row:1
+sozinha	2	minha:1 trouxinha:1
+sozinho	10	caminho:1 neguinho:1
+sozinhos	1
+star	1
+stradivarius	1
+stravinski	1	kinski:1 mi:1
+style	1
+sua	5	lua:3 rua:1
+suada	1
+suar	2	encaixar:1 esticar:1 parar:1 tentar:1
+sub-celebridades	1	verdades:1
+súbitas	1
+subiu	1	viu:1
+sucção	1	benzão:1
+sucedida	1	vida:1
+sucedido	1
+sucesso	3	expresso:1
+suco	1
+súditos	1
+suficiente	2	indecente:1 serpente:1
+sufocador	1
+sufocar	1	estar:1
+sufoco	2
+sufoquei	1
+sugar	1	gozar:1
+suingue	1	ringue:1
+sujeira	1	bobeira:1 interesseira:1 lixeira:1
+sujo	1
+sul	8	azul:4
+sumi	1
+sumir	1
+sumiu	1	surgiu:1
+supera	1
+superaltivo	1
+superar	3	apaixonar:1 elaborar:1 lugar:1 reencontrar:1
+superdiscreto	1
+superfaturado	1	arquitetado:1 patriarcado:1 resignado:1
+superficial	1	normal:1
+supermercados	1	gados:1
+supernova	1
+superpacífico	1
+supertranqüilo	1
+supor	1
+suportar	2	agarrar:2
+surdo	1
+surgiu	1	sumiu:1
+surpreendentes	1
+surpreender	2	ver:1
+surpreendeu	1	papel:1
+surpresa	1	mesa:1
+surpresos	1
+surreal	1	mal:1
+sussurrando	1
+sussurros	1
+sustentar	2	pensar:1
+sutil	2	brasil:1
+swing	1
+t	1
+tá	3
+tagliaferri	1
+tais	1
+tal	5	jornal:1 qual:1
+talvez	4	burguês:1 chinês:1 freguês:1
+tamanha	1	aranha:1 espanha:1
+tamanho	1
+também	15	ninguém:4 bem:2 vem:2 neném:1
+tamborim	2
+tampouco	1
+tanta	1
+tantas	1
+tanto	7	santo:2
+tapera	1	era:1
+tara	1
+tarde	9
+tarot	1
+tataratatatatá	1	ah:1 há:1
+tático	1	prático:1
+tatit	2
+taura	1
+tavam	1
+tcha	1
+tchau	2	cara-de-pau:1 crau:1 igual:1
+tchê	1	tchereretchê:1 você:1
+tchereretchê	1	tchê:1 você:1
+te	1	você:1
+tê	1
+tê-tê	1
+tê-têre-tê	1
+tecnologias	1
+tédio	3
+teerã	1
+tejo	1	vejo:1
+tel-aviv	1
+telefone	5
+telefones	1
+telefonou	1
+telejornais	1	mais:1 sociais:1
+televisão	6	chão:1 coração:1 invenção:1 ladrão:1
+telhado	1	condenado:1
+tem	18	bem:5 ninguém:3 vem:2 alguém:1 neném:1 quem:1
+teme	1	treme:1
+temer	1	fazer:1
+temores	1	horrores:1
+tempão	2	atenção:1
+tempestade	2
+tempo	22
+temporal	1
+tener	1	amanecer:1
+tenho	1	desenho:1
+tênis	1
+tensa	1
+tensão	1	dimensão:1
+tenso	1	penso:1
+tenta	1	violenta:1
+tentação	2	chão:1 digestão:1
+tentar	2	parar:1 suar:1
+tente	2	oxente:1
+ter	5	ver:2 fazer:1 ser:1
+terceiros	1	carteiros:1
+terê	1	feverê:1
+tererê	1
+tereza	2	tristeza:1
+terminar	5	acabar:1 chorar:1 conversar:1 lidar:1 machucar:1
+terminou	1
+terno	2	eterno:1 inferno:1
+ternos	1
+ternura	2	fartura:1
+terra	2	erra:1 guerra:1
+terremoto	1
+terror	3	desamor:1 incolor:1
+tesao	1	sensaçao:1
+tesão	4	fricção:1 opção:1 preocupação:1
+tesouro	2	ouro:2
+testa	1	festa:1
+tetas	1	caretas:1 puretas:1
+teu	4	seu:1
+teus	1
+teve	2
+three	1
+ti	8	vivi:2 madri:1 perdi:1 sobrevivi:1
+tião	1
+time	1
+tipo	1
+tira	1
+tirano	1
+tiraram	1
+tiras	1
+tiro	1	admiro:1
+tive	3	detetive:1 positive:1
+tiver	1	quiser:1 vier:1
+tô	3	dotô:1
+toa	3	boa:1 pessoa:1 proa:1
+toalha	1	palha:1
+toca	1
+tocar	3	lugar:1 mar:1 olhar:1
+toco	1	bloco:1
+tocou	2	acertou:1 chorou:1
+toda	3
+todo	5	modo:1
+todos	1
+tom	1	som:1
+tombo	1	combo:1
+tomei	1	lei:1
+tomo	1	como:1
+tona	1	lona:1
+tonelada	1	salgada:1
+topa	1
+toque	3
+toquei	1	sei:1
+torcido	1	parido:1 prevenido:1
+tormento	1	instrumento:1
+torpedo	1	medo:1
+torpes	1
+tostão	1	não:1
+total	3	espiritual:1 pessoal:1 qual:1
+totalmente	1
+trabalha	1
+trabalhador	1	cantor:1 dispor:1
+trabalhando	1
+trabalho	4	atalho:1 baralho:1
+traças	1
+traço	2	espaço:1 faço:1
+traficante	1	despachante:1
+trago	1	vago:1
+traia	1	praia:1
+traição	4	coração:1 mão:1
+traições	1	canções:1
+traído	1
+traidor	1	favor:1
+traiu	1
+trajetória	1	glória:1
+trampo	1
+trancado	1
+trancafiado	1
+tranquilamente	1
+tranquilidado	1	cauterado:1
+tranquilo	1
+transar	1
+transcende	1
+transe	1	romance:1
+transformar	1
+transou	1
+transparente	1	inconsequente:1
+trás	13	capaz:1 desfaz:1
+tratados	1	castigados:1
+travesseiro	1	inteiro:1
+traz	3	faz:1 paz:1
+trem	4	alguém:1 ninguém:1
+treme	1	teme:1
+tremem	1
+tremeu	2	corrompeu:1 seu:1
+três	4	vez:1 xadrez:1
+treva	2
+tribo	1
+tribunal	1	condicional:1
+tricô	1
+trinta	1
+tripudiar	1
+triste	5	existe:2 partiste:1
+tristes	1
+tristeza	4	mesa:2 nobreza:1 tereza:1
+tristonho	1	sonho:1
+triz	5	feliz:2 infeliz:2 diz:1 fiz:1 país:1 quis:1
+trocado	1	errado:1
+trocar	2	levar:1
+troco	2
+trofeu	1	mel:1
+troféu	1	chapéu:1
+troiano	1	baiano:1
+tropeada	1	olada:1
+tropí	1
+tropical	1
+troquei	1	joguei:1
+trote	1
+trouxe	1
+trouxinha	1	sozinha:1
+trovão	1
+tru	1
+truta	2
+tu	1
+tua	1
+tudo	22	conteúdo:1 iludo:1
+turma	1
+tutti-frutti	1
+tv	5
+u-lá-lá	1
+ubatuba	1
+uh	2
+uh-uh-uh	1
+um	6	comum:1 pum:1
+uma	1
+umbabarauma	1
+umbilical	1	final:1
+uni-vos	1
+união	1	irmão:1 mundão:1
+universo	1	reverso:1
+uns	1
+uô	1
+uoh	1
+uôô	1
+uooh	1
+uou	2
+urdia	1
+urubu	1	preju:1
+usada	1	chamada:1
+usar	1	luxar:1
+uti	1
+utopia	1	entendia:1
+uuh	2
+uuu	1
+va	2
+vá	3
+vadia	1
+vadias	1
+vagabundo	4	mundo:2
+vagiu	1	escapuliu:1
+vago	2	trago:1
+vai	17	pai:2 carai:1 haicai:1 sai:1
+vaia	1	laia:1
+vaidade	1	maldade:1
+valão	1
+valentinos	1
+valer	4	entender:2 fazer:1 ver:1
+valeu	4	cruel:1 eu:1
+valor	3	computador:1 favor:1
+valsa	2
+valvulados	1
+vambora	2	agora:1 fora:1
+vampira	1
+vândalo	1	escândalo:1
+vão	3	perdão:1 verão:1
+vargas	1
+vaz	1
+vazia	2	agonia:1
+vazias	1
+vazio	2	estio:1
+vazios	1
+vê	14	você:4 quê:1
+vê-la	1	estrela:1
+veem	2
+veio	2
+véio	1
+veja	1
+vejo	5	tejo:1
+vela	3	cela:1 ela:1 janela:1
+velas	1
+velejando	1
+velha	1	orelha:1
+velho	2
+velório	1	simplório:1
+veloz	1	nós:1
+vem	22	bem:3 ninguém:3 alguém:2 também:2 tem:2 vintém:1
+vêm	2	ninguém:1
+ven	1
+vence	1
+vencedor	1	pastor:1
+vencer	4	acontecer:1 correr:1 esquecer:1 lazer:1 mulher:1 quiser:1
+vendaval	2	igual:1 imortal:1 pessoal:1
+vendo	4
+veneno	3
+venenoso	1
+ventando	1	passando:1
+ventará	1	choverá:1 luará:1 virá:1
+vento	3	momento:2 lento:1
+ver	41	entender:5 dizer:4 prazer:3 bater:2 esquecer:2 perder:2 ter:2 acontecer:1 arrepender:1 beber:1 crer:1 esconder:1 fazer:1 quiser:1 responder:1 saber:1 surpreender:1 valer:1
+vera	3	dilacera:1 era:1
+verão	11	aflição:1 algodão:1 bufão:1 comparação:1 perfeição:1 razão:1 recordação:1 são:1 vão:1
+verbo	2
+verdade	12	adversidade:1 amizade:1 felicidade:1 idade:1 intimidade:1 liberdade:1 metade:1 saudade:1 sociedade:1
+verdadeiro	3	chuveiro:1 guerreiro:1 passageiro:1
+verdades	1	sub-celebridades:1
+verde	1
+vergonha	2	enfadonha:1 maconha:1
+vermelha	1
+vermelho	2
+versículo	1
+verso	4	perverso:1
+veste	1
+vestido	1
+vestidos	1
+vestir	1
+véu	1	anel:1
+vez	17	desfez:1 francês:1 freguês:1 pés:1 três:1
+vezes	3	meses:1 revezes:1
+vi	12	ali:2 aí:1 aqui:1 gandhi:1 peri:1
+via	2	fervia:1 havia:1 ouvia:1 sofia:1
+via-láctea	1
+viadinho	1	limpinho:1
+viagem	1	miragem:1
+viajar	2	arriscar:1
+viajei	2	amarei:1 desliguei:1
+vice-versa	1
+vicente	1
+vício	2
+vicioso	1
+vicissitude	1	atitude:1
+vida	32	saída:2 acolhida:1 ardida:1 avenida:1 bebida:1 bipartida:1 comida:1 comprida:1 corrida:1 ferida:1 sucedida:1
+vidas	1
+videogame	1
+vidigal	1
+vidraça	1	raça:1
+vidraças	1	praças:1
+vidro	1
+viela	1	panela:1
+vier	4	quiser:2 bater:1 quer:1 tiver:1
+viés	1	és:1
+vigia	1	dia:1
+vikings	1
+vila	1	dalila:1
+vilão	3	ão:1
+vim	1
+vinda	1	olinda:1
+vindo	1	lindo:1
+vingança	2	cobrança:1 esperança:1
+vingou	1
+vingue	1
+vinha	1	neguinha:1
+vinho	3
+vinhokappi	1	capri:1
+vintém	2	vem:1
+viô	1
+violão	2	ilusão:1
+violenta	1	tenta:1
+violento	2	sentimento:1
+vir	5	discutir:1
+vira	2	mentira:1
+virá	4	choverá:1 luará:1 ventará:1
+virão	1	salvarão:1
+virar	2	duvidar:1
+virou	1
+virtual	1	punhal:1
+vis	1	fiz:1
+visão	2
+vish	1
+visita	1
+vista	4	artista:1 comunista:1 paternalista:1 pista:1
+vistoso	1
+visualizou	1
+vitalício	1	reinício:1
+vitima	1
+vítima	3	legítima:1
+vitória	1	história:1
+vitórias	1
+viu	9	brasil:2 saiu:2 caiu:1 distraiu:1 mentiu:1 mil:1 perfil:1 riu:1 subiu:1
+vivemos	1
+vivendo	1
+viver	13	beber:2 perder:2 acontecer:1 dizer:1 merecer:1
+viverá	1	chegará:1 pecará:1 rezará:1
+viveu	1	seu:1
+vivi	2	ti:2 perdi:1
+vivo	5
+vivos	1
+vizinha	1	calcinha:1
+voa	1	pessoa:1
+voador	1
+voar	5	ar:1 luar:1 lugar:1 parar:1
+vocação	1	educação:1 palavrão:1
+você	125	vê:4 quê:2 bebê:1 clichê:1 crê:1 iê:1 que:1 tchê:1 tchereretchê:1 te:1
+vocês	4
+volta	10	solta:1
+voltagem	1	passagem:1
+voltar	12	apesar:1 casar:1 chegar:1 dar:1 enjoar:1 estranhar:1 ficar:1 humilhar:1 lugar:1 perdoar:1 precisar:1
+voltável	1
+voltei	1	encontrei:1
+voltou	2
+vomita	1
+vontade	6	saudade:1
+vôo	1
+vou	11	convidou:1 estou:1 gastou:1 sobrou:1
+voz	6	nós:3 após:1 sós:1
+vozes	1
+vulgo	1
+vulnerável	1	implacável:1
+wall	1
+warhol	1
+way	1
+x	2
+xadrez	1	três:1
+xamã	1
+xaveco	1	boteco:1
+xinxim	1	mim:1
+yeah	2
+yes	1
+yo	1
+york	1
+you	1
+zabumba	1	rumba:1
+zé	1
+zen	1
+zero	1	quero:1
+zezé	1
+zica	1	itapecerica:1
+zoava	1	desconfiava:1
+zoológico	1	lógico:1
+zum	1	comum:1

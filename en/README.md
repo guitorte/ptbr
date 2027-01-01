@@ -19,7 +19,6 @@ node en/frases.js "out of sight"            # phrases, natural first
 node en/frases.js --som "out of sight"      # the sound score also counts
 node en/frases.js --folga "a whole line"    # strong vowels may be near, not equal
 node en/testar.js                           # the scorer against the ratings
-node en/desgaste-pt.js                      # how worn each rhyme is in the Portuguese corpus
 ```
 
 | File | Role |
@@ -30,7 +29,6 @@ node en/desgaste-pt.js                      # how worn each rhyme is in the Port
 | `palavras.js` | Word lists |
 | `testar.js` | Shows every rating the scorer disagrees with |
 | `preparar.py` | Downloads the sources, builds `dados/` |
-| `desgaste-pt.js` | Portuguese, not English: songs per rhyming pair, line-final word and ending |
 
 Reuses `../phonetic-engine.js` and `../vogais.js`; adds **no** copy of the Portuguese engine.
 
@@ -105,8 +103,8 @@ Tested on a whole song lyric, phrase by phrase.
 2. **Leap**: how far the meaning jumps between two lines. See *When the sound is the meaning* in
    `docs/VISAO.md`: each line stands on its own, the meanings are far apart, the sound joins them.
    The score here knows nothing of this, and ranks *high / by* above *high / might*.
-3. **Wear**: "in X of 478 songs" beside a rhyme, as neutral information — no red mark, no demotion.
-   The song decides whether a worn pair earns its place. Applies to the Portuguese app first.
+3. **Wear**: "in X songs" beside a rhyme, as neutral information — no red mark, no demotion. Built for
+   Portuguese on 2027-01-01 (`build-desgaste.js`, shown in `exp/`); English would need an English corpus.
 4. A page: Natural ↔ Sound switch, separate rhythm and sound scores, rhyme / flow setting, 🔊 per result.
 
 Not carried over from the session: English trials of `som/` and `gancho/` (they ran, uncalibrated).

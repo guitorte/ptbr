@@ -425,6 +425,17 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
 #band-clear:hover { color: var(--accent); }
 #band-clear.visible { display: inline; }
 
+#uso-linha {
+  padding: 0 12px 6px; font-size: 12px; line-height: 1.45; color: var(--muted);
+}
+#uso-linha:empty { display: none; }
+#uso-linha b { color: var(--text); }
+#uso-so {
+  background: var(--bg); border: 2px solid var(--border); border-radius: 20px;
+  color: var(--text); font: inherit; font-weight: 600; padding: 5px 11px; margin-top: 2px;
+  min-height: 32px; cursor: pointer; white-space: nowrap;
+}
+#uso-so[aria-pressed="true"] { border-color: var(--text); }
 /* Lego pills — wrapping, always fully visible */
 #lego-bar {
   display: flex; gap: 6px; flex-wrap: wrap;
@@ -532,6 +543,8 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   opacity: 0.65; letter-spacing: 0.02em;
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+/* Em quantas músicas do acervo a palavra já rimou com a base: informação, sem cor de alerta */
+.card-uso { font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .empty-state {
   padding: 52px 24px; text-align: center;
   color: var(--muted); font-size: 15px; line-height: 1.7;
@@ -1074,6 +1087,7 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
             <span id="band-count-label"></span>
             <button id="band-clear" onclick="clearBandFilter()">✕ limpar filtro</button>
           </div>
+          <div id="uso-linha"></div>
         </div>
         <div id="lego-bar" role="group" aria-label="Blocos fonéticos"></div>
         <div id="count-bar"></div>
@@ -1713,6 +1727,56 @@ const SENTIDOS = [
     { grupo: 'Outros',    cats: [['fic','Ficcionais'], ['ins','Instituições'], ['rel','Relações e normas']] },
 ];
 const _GRUPO_DE = Object.fromEntries(SENTIDOS.flatMap(g => g.cats.map(([c]) => [c, g.grupo])));
+/* Uso nas letras (dic/desgaste.txt ← build-desgaste.js): em quantas músicas do acervo
+   uma palavra termina verso e em quantas já rimou com cada outra. É informação neutra:
+   não muda a ordem nem esconde nada — quem decide se o par vale a pena é a música.
+   Só no modo Rimas e com uma palavra-base. Sem o arquivo, nada aparece. */
+const USO = { musicas: 0, termino: new Map(), palavra: new Map() };
+function _carregarUso(texto) {
+    for (const linha of texto.split(/\r?\n/)) {
+        const [chave, n, pares] = linha.split('\t');
+        if (!n) continue;
+        if (chave === '@') USO.musicas = +n;
+        else if (chave[0] === '-') USO.termino.set(chave.slice(1), +n);
+        else USO.palavra.set(chave, { n: +n, pares: new Map((pares || '').split(' ').filter(Boolean)
+            .map(p => { const i = p.lastIndexOf(':'); return [p.slice(0, i), +p.slice(i + 1)]; })) });
+    }
+}
+const _usoAtivo = () => USO.musicas > 0 && alvoAtual && !alvoB && modoBusca === 'rima';
+let FILTRO_USO = false;   // só as que já rimaram com a palavra-base
+const _SEM_PARES = new Map();
+const _usoPares = () => USO.palavra.get(alvoAtual.palavra)?.pares || _SEM_PARES;
+function toggleUso() {
+    FILTRO_USO = !FILTRO_USO;
+    _calcVisiveis();
+    _rebuildGrid();
+    _renderBandChips();
+    document.getElementById('viewport').scrollTo({ top: 0 });
+    if (navigator.vibrate) navigator.vibrate(20);
+}
+const _musicas = n => `${n} música${n === 1 ? '' : 's'}`;
+function _usoCarta(palavra) {
+    const n = _usoAtivo() && _usoPares().get(palavra);
+    return n ? `<span class="card-uso" title="${_escHtml(`${alvoAtual.palavra} e ${palavra} rimam em ${n} das ${USO.musicas} músicas do acervo`)}">em ${_musicas(n)}</span>` : '';
+}
+function _renderUsoLinha() {
+    const el = document.getElementById('uso-linha');
+    if (!_usoAtivo()) { el.innerHTML = ''; return; }
+    const u = USO.palavra.get(alvoAtual.palavra), t = USO.termino.get(alvoAtual.rimaPerfeita);
+    const nome = `<b>${_escHtml(alvoAtual.palavra)}</b>`;
+    let txt = u ? `${nome} termina verso em ${u.n} das ${USO.musicas} músicas do acervo`
+                : `Nenhuma das ${USO.musicas} músicas do acervo termina verso com ${nome}`;
+    if (t) txt += `; -${_escHtml(alvoAtual.rimaPerfeita)}, em ${t}`;
+    txt += '.';
+    if (u && u.pares.size) {
+        const top = [...u.pares].slice(0, 5).map(([w, n]) => `${_escHtml(w)}\u00a0${n}`).join(' · ');
+        txt += ` Já rimou com ${top}${u.pares.size > 5 ? ` e mais ${u.pares.size - 5}` : ''}.`;
+        // Nas terminações cheias (-ão) essas cartas ficam perdidas entre milhares: o botão mostra só elas
+        const n = resultadosFiltrados.filter(i => u.pares.has(i.palavra)).length;
+        if (n || FILTRO_USO) txt += ` <button id="uso-so" aria-pressed="${FILTRO_USO}" onclick="toggleUso()">${FILTRO_USO ? '✕ ver todas' : n === 1 ? 'ver só essa' : `ver só essas ${n}`}</button>`;
+    }
+    el.innerHTML = txt;
+}
 let SENTIDOS_LEX = new Map();                      // palavra → ['lug', 'ins']
 const _SEM_SENTIDO = Object.freeze([]);
 function _carregarSentidos(texto) {
@@ -2291,7 +2355,7 @@ function setModo(m) {
     if (!(m in MODO_PLACEHOLDER) || m === modoBusca) return;
     modoBusca = m;
     _syncModoUI();
-    FILTRO_BANDAS.clear(); FILTRO_CAT.clear();   // as faixas mudam de sentido entre os modos
+    FILTRO_BANDAS.clear(); FILTRO_CAT.clear(); FILTRO_USO = false;   // as faixas mudam de sentido entre os modos
     if (navigator.vibrate) navigator.vibrate(25);
     processarBusca();
     document.getElementById('viewport').scrollTo({ top: 0 });
@@ -2629,11 +2693,13 @@ async function indexarDicionario() {
             DIC_BASE === 'completo' ? pegaTexto('../dic/classes-completo.txt') : '',
         ]);
         const sentidos = pegaTexto('../dic/sentidos.txt');   // sem ele, o filtro de sentido fica vazio
+        const uso = pegaTexto('../dic/desgaste.txt');        // sem ele, as cartas só não dizem o uso nas letras
         const acrescimos = DIC_BASE === 'comum' ? pegaTexto('../dic/acrescimos.txt') : '';
         const resp = DIC_BASE === 'completo' ? await fetch('../dic/palavras.txt') : null;
         if (resp && !resp.ok) throw new Error(`HTTP ${resp.status}`);
         for (const texto of await classes) _carregarClasses(texto);
         _carregarSentidos(await sentidos);
+        _carregarUso(await uso);
         const textoComuns = await comuns;
         if (DIC_BASE === 'comum' && !textoComuns) throw new Error('k-palavras.txt indisponível');
         // Na base padrão, os acréscimos contam como comuns, como o resto da base
@@ -2877,11 +2943,12 @@ function _ordemResultado(a, b) {
    6. BAND FILTER
 ═══════════════════════════════════════════════════════════════ */
 const _passaBanda = i => FILTRO_BANDAS.size === 0 || FILTRO_BANDAS.has(getBandaKey(i.score));
+const _passaUso   = i => !FILTRO_USO || !_usoAtivo() || _usoPares().has(i.palavra);
 const _passaCat   = i => FILTRO_CAT.size === 0    || FILTRO_CAT.has(i.catCons);
 function _calcVisiveis() {
-    resultadosVisiveis = (FILTRO_BANDAS.size === 0 && FILTRO_CAT.size === 0)
+    resultadosVisiveis = (FILTRO_BANDAS.size === 0 && FILTRO_CAT.size === 0 && !FILTRO_USO)
         ? resultadosFiltrados
-        : resultadosFiltrados.filter(i => _passaBanda(i) && _passaCat(i));
+        : resultadosFiltrados.filter(i => _passaBanda(i) && _passaCat(i) && _passaUso(i));
 }
 
 function toggleCat(key) {
@@ -2905,7 +2972,7 @@ function toggleBanda(key) {
 }
 
 function clearBandFilter() {
-    FILTRO_BANDAS.clear(); FILTRO_CAT.clear();
+    FILTRO_BANDAS.clear(); FILTRO_CAT.clear(); FILTRO_USO = false;
     _calcVisiveis();
     _rebuildGrid();
     _renderBandChips();
@@ -2924,10 +2991,11 @@ function _renderBandChips() {
     // Contagens cruzadas: cada fileira conta já com o filtro da outra aplicado
     let counts = {};
     BANDAS.forEach(b => counts[b.key] = 0);
-    resultadosFiltrados.forEach(r => { if (_passaCat(r)) counts[getBandaKey(r.score)]++; });
+    resultadosFiltrados.forEach(r => { if (_passaCat(r) && _passaUso(r)) counts[getBandaKey(r.score)]++; });
     let total = resultadosFiltrados.length;
     let nVis  = resultadosVisiveis.length;
     _renderCatChips();
+    _renderUsoLinha();
 
     let grid = document.getElementById('band-grid');
     grid.innerHTML = BANDAS.map(b => {
@@ -2950,7 +3018,7 @@ function _renderBandChips() {
         sufixo += ` · ${modoBusca === 'vog' ? 'vogais' : 'esqueleto'} ${alvoAtual[K].leg || '—'}${alvoB ? ' ∩ ' + (alvoB[K].leg || '—') : ''}`;
     }
     let countEl = document.getElementById('band-count-label');
-    let filtrando = FILTRO_BANDAS.size > 0 || FILTRO_CAT.size > 0;
+    let filtrando = FILTRO_BANDAS.size > 0 || FILTRO_CAT.size > 0 || (FILTRO_USO && _usoAtivo());
     countEl.textContent = filtrando
         ? `${nVis.toLocaleString('pt-BR')} / ${total.toLocaleString('pt-BR')} palavras${sufixo}`
         : `${total.toLocaleString('pt-BR')} palavras${sufixo}`;
@@ -3207,7 +3275,7 @@ function renderChunk() {
             ? `<span class="card-rkey">${_escHtml(item[_esqK()].leg)}</span>`
             : (alvoAtual && item.rimaPerfeita)
             ? `<span class="card-rkey">-${_escHtml(item.rimaPerfeita)}</span>` : '';
-        card.innerHTML = `<span>${sylHtml}</span>${rhymeTag}`;
+        card.innerHTML = `<span>${sylHtml}</span>${rhymeTag}${_usoCarta(item.palavra)}`;
         frag.appendChild(card);
     });
     document.getElementById('grid').appendChild(frag);
@@ -3231,7 +3299,7 @@ let entradaInvalida = null;   // texto recusado; enquanto houver, a busca mostra
 function _marcarEntradaInvalida(raw) {
     entradaInvalida = String(raw).trim();
     alvoAtual = null; alvoB = null;
-    FILTRO_BANDAS.clear(); FILTRO_CAT.clear();
+    FILTRO_BANDAS.clear(); FILTRO_CAT.clear(); FILTRO_USO = false;
     _closeIntersect();
     renderLegoBar();
     processarBusca();
@@ -3246,7 +3314,7 @@ function setAlvoPalavra(palavra) {
     alvoAtual = perfil;
     alvoB     = null;
     CAMPOS_MOLDE.forEach(k => { FILTROS[k] = null; FILTROS_NEG[k] = false; });
-    FILTRO_BANDAS.clear(); FILTRO_CAT.clear();
+    FILTRO_BANDAS.clear(); FILTRO_CAT.clear(); FILTRO_USO = false;
     document.getElementById('input-a').value = palavra;
     document.getElementById('btn-clear-a').classList.remove('hidden');
     _closeIntersect();
@@ -3270,7 +3338,7 @@ function setAlvoB(palavra) {
     let perfil = w && perfilFonetico(w);
     if (!perfil) { if (alvoB) { alvoB = null; processarBusca(); } return; }
     alvoB = perfil;
-    FILTRO_BANDAS.clear(); FILTRO_CAT.clear();
+    FILTRO_BANDAS.clear(); FILTRO_CAT.clear(); FILTRO_USO = false;
     processarBusca();
     if (navigator.vibrate) navigator.vibrate(30);
 }
@@ -3278,7 +3346,7 @@ function setAlvoB(palavra) {
 function clearAlvo() {
     alvoAtual = null; alvoB = null; entradaInvalida = null;
     CAMPOS_MOLDE.forEach(k => { FILTROS[k] = null; FILTROS_NEG[k] = false; });
-    FILTRO_BANDAS.clear(); FILTRO_CAT.clear();
+    FILTRO_BANDAS.clear(); FILTRO_CAT.clear(); FILTRO_USO = false;
     document.getElementById('input-a').value = '';
     document.getElementById('input-b').value = '';
     document.getElementById('btn-clear-a').classList.add('hidden');

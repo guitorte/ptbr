@@ -23,12 +23,14 @@ A browser-based Portuguese rhyme and lyric tool. Users type a word and get ranke
 | `vogais.js` | **Shared vowel skeleton and distances** (2026-12-06): `calcEsqVogal`, `vogSub` (vowel substitution cost), `distEsq`, `simEsq`. Moved out of `exp/index.html` (VOG mode) so `frase/` uses the same code. Dual-mode: `window.Vogais` / `module.exports`. Loaded by `exp/index.html` (which keeps thin `distEsq`/`simEsq` wrappers defaulting to its consonant cost `_esqSub`) and by `frase/`. One copy — don't paste it back into a page |
 | `frase/` | **Phrase search by vowels** (2026-12-06): `caminho certo` → amigo verbo, palito reto, pai no templo. `motor.js` (dual-mode `Frase`, testable in Node) + `index.html`. Three modes since 2026-12-12 (Na ordem / Embalo livre / Paleta). **`frase/README.md` is the full record** — usage, algorithms, decisions, caveats, how to resume. See *Phrase search* |
 | `gancho/` | **Hook ledger for flow** (2026-12-12): write a verse, see which sounds *catch* an earlier hook (green) and which *open* one (orange), chips per sound (caught / in the air / dropped), strong echoes between lines. `motor.js` (dual-mode `Gancho`, testable in Node, reads by sound with `som/engine.js`), `index.html`, `calibrar.js` (real-vs-fake calibration on the lyrics corpus). 💡 suggestions (2026-12-15) reuse `frase/motor.js`. **`gancho/README.md` is the full record.** See *Hook ledger* |
-| `en/` | **English ear, experiment** (2027-01-01): command line only, no page, nothing in the app uses it. `avaliacoes.tsv` = the **user's ratings** of English pairs (never overwrite; add rows), `motor.js` (reads by CMUdict pronunciation, scores words and lines), `frases.js`, `palavras.js`, `testar.js`, `preparar.py` (downloads the data into `en/dados/`, not committed). `desgaste-pt.js` counts in how many songs of the Portuguese corpus a rhyme appears. **`en/README.md` is the full record** |
+| `en/` | **English ear, experiment** (2027-01-01): command line only, no page, nothing in the app uses it. `avaliacoes.tsv` = the **user's ratings** of English pairs (never overwrite; add rows), `motor.js` (reads by CMUdict pronunciation, scores words and lines), `frases.js`, `palavras.js`, `testar.js`, `preparar.py` (downloads the data into `en/dados/`, not committed). **`en/README.md` is the full record** |
 | `build-corpus.js` | CLI: `upload/letras_final.json` → `dic/corpus-schemes.json` |
 | `rhyme-extract.js` | CLI: extract rhyme schemes from individual songs, with `--genre/--artist/--song/--index` flags |
 | `build-classes.js` | CLI: `node build-classes.js <PortiLexicon-UD clone>` → `dic/classes-comum.txt` + `dic/classes-completo.txt`. Re-run after changing either word list |
 | `dic/classes-comum.txt`, `dic/classes-completo.txt` | Word classes from PortiLexicon-UD (MIT, `dic/PORTILEXICON-LICENSE`): one line per class combination, `<codes>\t<word> <word> …`, codes `s a v d o`. `-comum` = default base, `k-palavras` + `acrescimos.txt` (42,012 of 48,298 words); `-completo` = rest of `palavras.txt` (40,877 of 115,848), loaded only with `?dic=completo` |
 | `build-sentidos.js` | CLI: `node build-sentidos.js` → `dic/sentidos.txt` from `dic/substantivos-sentidos.csv`. Re-run after editing the CSV |
+| `build-desgaste.js` | CLI: `node build-desgaste.js` → `dic/desgaste.txt` (`--resumo` prints the commonest pairs instead). Re-run after changing the lyrics or `som/engine.js`. See *Use in lyrics* |
+| `dic/desgaste.txt` | Generated (2027-01-01): in how many songs each word ends a line, each ending appears, and each pair rhymes. Counts only, no lyric text; 94 KB |
 | `dic/substantivos-sentidos.csv` | **The user's own semantic classification** of the nouns (`Palavra, Seção, Categoria, Observação`; 27,426 rows: 13,562 of the user's + 12,988 `sugestão Gemini` + 876 `sugestão Claude` of 2026-12-19). Source of truth for the meaning filter — edit this, not `sentidos.txt`. Section 5 ("Ruídos": 2,354 adjectives/participles, 317 verbs/pronouns, 86 typos) is ignored by the build. 553 rows (2026-11-23) were classified by Claude, following the user's own choices for similar words, and say `sugestão Claude` in *Observação* — nouns the user's first pass had skipped. 12,988 rows (2026-12-16) say `sugestão Gemini`: the nouns among the words added to the base (`dic/acrescimos.txt`), one row per category Gemini gave, inserted in alphabetical position (accent-folded, hyphen ignored — the file's own order); the 10 words the user had already classified kept the user's rows. 876 rows (2026-12-19, `sugestão Claude`) closed the list of nouns without any row: 872 words from `dic/triagem/filtro-verbal/substantivos-revisados.tsv` — 166 got a meaning (125 Pessoas), 706 went to section 5 (636 adj, 62 vrb, 8 err); 4 have both (`comes`, `pacas`, `pulsar`, `venera`). Add new rows by inserting lines, never by rewriting the file, so the user's own lines stay byte-identical |
 | `dic/sentidos.txt` | Generated: one line per category, `<code>\t<word> <word> …` (codes `pes lug obj ser aca con doe tem fic ins rel`); 23,041 words, 226 KB |
 | `dic/palavras.txt` | Full dictionary: 145,744 Portuguese words, one per line (1.5 MB). **Not the app's default base any more** — `exp/` uses it only with `?dic=completo`; `som/` still uses it |
@@ -428,6 +430,28 @@ it also holds Gemini's suggestions for the added words (see the CSV in the file 
 - If `sentidos.txt` fails to load, chips show 0 and the app works normally.
 - Coverage: 23,040 of the 48,298 default-base words (every word the app treats as a noun now has a CSV row); nothing for `?dic=completo`
   words outside it.
+
+---
+
+## Use in lyrics (`desgaste`, 2027-01-01)
+
+From the user's idea that a worn rhyme (*coração / paixão*) is allowed when the song makes it worth it
+(`docs/VISAO.md`, *When the sound is the meaning*). So it is **neutral information**: no alert colour,
+no reordering, no hiding.
+
+- In Rima mode with one anchor: each card that already rhymed with it says "em 7 músicas" (`_usoCarta`),
+  and a line above the results (`#uso-linha`, `_renderUsoLinha`) gives the anchor's count, its ending's
+  count and its five commonest partners, plus **ver só essas N**
+  (`FILTRO_USO`, `toggleUso`), which keeps only those cards: in `-ão`, `paixão` is result 1,787 for `coração`.
+  It is cleared with the band chips. Off in CONS/VOG and A∩B. No file → nothing shows.
+- **387 songs, not 478**: `letras_final.json` repeats ~80 songs and has 4 pages with many lyrics
+  glued together (1,500+ lines). The build merges versions sharing half their lines or more, and skips entries
+  over 300 lines or under 4 different lines. ESQ mode's corpus still has the repeats.
+- A pair counts when two different line-final words rhyme **by sound** (`som/engine.js`), same stanza, up
+  to 3 lines apart: `aqui/aí`, `azul/sul` count. Where spelling doesn't tell open from closed e/o, both
+  are accepted (`amor/melhor`, but also `mulher/dizer`).
+- Most pairs are rare: 2,108 of 2,302 appear in a single song. No label means "not in this corpus", not
+  "never used". Not in `expv2/`.
 
 ---
 
