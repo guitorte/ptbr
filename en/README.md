@@ -27,6 +27,7 @@ node en/testar.js                           # the scorer against the ratings
 | `motor.js` | Reads English by pronunciation; scores two words (`notaPalavra`) or two lines (`notaLinha`), 0–100 |
 | `frases.js` | Builds phrases on the beats and strong vowels of the one typed, chaining common word pairs |
 | `palavras.js` | Word lists |
+| `fluencia.js` | Counts the "brakes" in a line: vowels in a row, consonants piling up. Not used by the score |
 | `testar.js` | Shows every rating the scorer disagrees with |
 | `preparar.py` | Downloads the sources, builds `dados/` |
 
@@ -60,7 +61,7 @@ Reuses `../phonetic-engine.js` and `../vogais.js`; adds **no** copy of the Portu
 
 The last one is where English parts from `frase/`: *vowels decide, consonants are free* does not hold.
 
-Three findings with no rule yet:
+Four findings with no rule yet:
 
 - **Echo has a cost: ease and speed of saying it** (user, 2027-01-01). *open it up / poem in luck* and
   *make it dry / age is fly* do echo, but "têm um custo diferente, talvez na velocidade ou na dificuldade da
@@ -69,6 +70,12 @@ Three findings with no rule yet:
   (*poem in luck* −1%; lines rated yes vary by up to 9%). A robot voice doesn't stumble, so this doesn't refute the ear.
   Next suspect: **how the sounds join** — *o·pe·ni·tup* links consonant to vowel all the way, *po·em* has two
   vowels in a row and *in luck* an n against an l; *age is fly* piles up z·f·l.
+  `fluencia.js` counts these brakes. Of the 17 rated lines only two add 2 brakes to the original, *poet is done* (65)
+  and *poem in luck* (so-so), and neither is a yes. It doesn't explain the other so-sos.
+- **Sound and fluency can disagree.** Asked to choose, the user took *change is bright* over *wake at nine* as
+  the echo of *make it dry*, but said the second "parece encaixar melhor de uma outra forma. Talvez na
+  velocidade. Ou na fluência". So fluency looks like a score of its own, not a discount on the sound. (3 choices
+  so far; in the other two the smoother answer also won, but it shared more of the sounds in the same places.)
 
 - **Rhythm and sound are separate scores.** *open it up / poet is done*: same feet, 65% as sound.
 - **Flow is looser than rhyme.** *make it dry / stay alive* works inside a running line, not as a
@@ -114,8 +121,8 @@ Tested on a whole song lyric, phrase by phrase.
 
 ## 6. Next steps
 
-1. Test the cost of saying it: two answers to the same line, same strong vowels and as many shared consonants,
-   one that flows and one that piles sounds up; the user picks, **blind** (no guess shown).
+1. Rate **fluency apart from sound**: two numbers per line, blind. Then see whether the brakes in
+   `fluencia.js` predict the second one.
 2. **Leap**: how far the meaning jumps between two lines. See *When the sound is the meaning* in
    `docs/VISAO.md`: each line stands on its own, the meanings are far apart, the sound joins them.
    The score here knows nothing of this, and ranks *high / by* above *high / might*.
