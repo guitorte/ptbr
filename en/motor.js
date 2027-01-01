@@ -188,5 +188,25 @@ function notaLinha(a, b) {
     return Math.max(0, Math.round(nota));
 }
 
-module.exports = { DADOS, FRACAS, dicionario, porPalavra, frase, perfil, esqueletos, mostrar, ehVogal, custoVogal, custoConsoante, simEsq,
+/* ── fluency: a score apart from sound (the user's idea, 2027-01-01; not calibrated yet) ── */
+// From one vowel to the next there is a passage. It slides if a single consonant (or a cluster that can open
+// a syllable: dr, fl, st) links them: o-pe-ni-tup. It brakes if two vowels meet (po|em) or consonants pile up (z|fl).
+const ABRE = new Set('pl pɹ bl bɹ tɹ dɹ kl kɹ gl gɹ fl fɹ θɹ ʃɹ sp st sk sl sm sn sw tw kw'.split(' '));
+function freios(ps) {
+    const f = ps.flatMap(p => p.f).map(x => x.c), v = f.flatMap((c, i) => ehVogal(c) ? [i] : []), onde = [];
+    let n = 0;
+    for (let k = 1; k < v.length; k++) {
+        const r = f.slice(v[k - 1] + 1, v[k]);
+        if (!r.length) { n++; onde.push(mostrar(f[v[k - 1]]) + '|' + mostrar(f[v[k]])); continue; }
+        const o = ABRE.has(r.slice(-2).join('')) ? 2 : 1, sobra = r.length - o;
+        if (sobra > 0) { n += sobra; onde.push(mostrar(r.slice(0, sobra).join('')) + '|' + mostrar(r.slice(-o).join(''))); }
+    }
+    return { n, passagens: v.length - 1, onde };
+}
+function notaFluencia(ps) {                                                      // 100 = every passage slides
+    const { n, passagens } = freios(ps);
+    return passagens < 1 ? 100 : Math.max(0, Math.round(100 * (1 - n / passagens)));
+}
+
+module.exports = { freios, notaFluencia, DADOS, FRACAS, dicionario, porPalavra, frase, perfil, esqueletos, mostrar, ehVogal, custoVogal, custoConsoante, simEsq,
                    notaRima, notaPalavra, linha, alvo, ritmo, notaLinha };

@@ -17,6 +17,7 @@ python3 en/preparar.py                      # once: downloads the data into en/d
 node en/palavras.js twine diamond           # rhymes, same consonants, same vowels
 node en/frases.js "out of sight"            # phrases, natural first
 node en/frases.js --som "out of sight"      # the sound score also counts
+node en/frases.js --leve "make it dry"      # only lines at least as easy to say
 node en/frases.js --folga "a whole line"    # strong vowels may be near, not equal
 node en/testar.js                           # the scorer against the ratings
 ```
@@ -27,7 +28,7 @@ node en/testar.js                           # the scorer against the ratings
 | `motor.js` | Reads English by pronunciation; scores two words (`notaPalavra`) or two lines (`notaLinha`), 0–100 |
 | `frases.js` | Builds phrases on the beats and strong vowels of the one typed, chaining common word pairs |
 | `palavras.js` | Word lists |
-| `fluencia.js` | Counts the "brakes" in a line: vowels in a row, consonants piling up. Not used by the score |
+| `fluencia.js` | Shows the "brakes" in a line (vowels in a row, consonants piling up) and its fluency score |
 | `testar.js` | Shows every rating the scorer disagrees with |
 | `preparar.py` | Downloads the sources, builds `dados/` |
 
@@ -121,8 +122,9 @@ Tested on a whole song lyric, phrase by phrase.
 
 ## 6. Next steps
 
-1. Rate **fluency apart from sound**: two numbers per line, blind. Then see whether the brakes in
-   `fluencia.js` predict the second one.
+1. **Fluency as a second score** (built 2027-01-01, `notaFluencia`, shown by `frases.js` as sound/fluency): the
+   share of passages between vowels that slide. It's a first guess. Round 4 in `avaliacoes.tsv` (8 lines crossing
+   high/low sound with high/low fluency) is waiting for the user's two numbers, blind, to check it.
 2. **Leap**: how far the meaning jumps between two lines. See *When the sound is the meaning* in
    `docs/VISAO.md`: each line stands on its own, the meanings are far apart, the sound joins them.
    The score here knows nothing of this, and ranks *high / by* above *high / might*.
