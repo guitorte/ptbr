@@ -1,1 +1,4 @@
-dados/
+dados/*
+!dados/palavras.json
+!dados/pares.json
+!dados/LICENCAS.txt

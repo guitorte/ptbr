@@ -4,8 +4,8 @@ Can the project's idea work in English? This folder holds the answer so far: a *
 (`index.html`), the engine behind it, the **user's ratings** of English pairs and the rules drawn from them
 (2026-12-29 → 2027-01-01). `SESSAO.md` records how it came about, with the user's words.
 
-The page is **not live**: its data isn't in the repo (§7), so on GitHub Pages it can only say that the dictionary
-didn't load. The working copy is private to the user: https://claude.ai/artifact/82UkBbo6p2uoLpPSsT8pgL
+**Live at https://guitorte.github.io/ptbr/en/** since 2027-01-01 (the user chose the address `/en`).
+The first version is also a private page: https://claude.ai/artifact/82UkBbo6p2uoLpPSsT8pgL
 Nothing in the app links here, and `exp/` doesn't depend on it.
 
 **The ratings are the valuable part.** The code can be rewritten; the ear behind it can't.
@@ -16,8 +16,8 @@ Nothing in the app links here, and `exp/` doesn't depend on it.
 
 ```bash
 pip install msgpack
-python3 en/preparar.py                      # once: downloads the data into en/dados/ (13 MB, not committed)
-node en/empacotar.js                        # packs the data for the page; then serve the repo and open /en/
+python3 en/preparar.py                      # only to rebuild or use the CLIs: raw data into en/dados/ (13 MB, not committed)
+node en/empacotar.js                        # packs the data for the page (committed); commit again if it changes
 node en/palavras.js twine diamond           # rhymes, same consonants, same vowels
 node en/frases.js "out of sight"            # phrases, natural first
 node en/frases.js --som "out of sight"      # the sound score also counts
@@ -159,7 +159,7 @@ Tested on a whole song lyric, phrase by phrase.
    The score here knows nothing of this, and ranks *high / by* above *high / might*.
 3. **Wear**: "in X songs" beside a rhyme, as neutral information — no red mark, no demotion. Built for
    Portuguese on 2027-01-01 (`build-desgaste.js`, shown in `exp/`); English would need an English corpus.
-4. **Use the page to write something real** and note what was missing. Settle the data licences before it goes live (§7).
+4. **Use the page to write something real** and note what was missing.
 
 English trials of `som/` and `gancho/` ran once, uncalibrated, and weren't kept: see `SESSAO.md` §5.
 
@@ -167,11 +167,16 @@ English trials of `som/` and `gancho/` ran once, uncalibrated, and weren't kept:
 
 ## 7. Data
 
-Nothing in `dados/` is committed. Check each licence before shipping any of it in a page.
+Committed: `palavras.json`, `pares.json` and `LICENCAS.txt` (credits and full notices; the page links to it). The raw files
+stay out. `palavras.json` is offered under **CC BY-SA 4.0**, because wordfreq's data asks for the same licence.
+
+**The one open doubt** is the last row: the package declares Apache 2.0, but its counts derive from a Google corpus
+distributed by the Linguistic Data Consortium, whose terms weren't confirmed. The user was told and chose to go ahead. If
+anyone objects: delete `pares.json` (phrases stop working) and the last column of `palavras.json`.
 
 | Source | For | Licence |
 |---|---|---|
 | [CMUdict](https://github.com/cmusphinx/cmudict) | pronunciation | permissive (BSD-style, keep the notice) |
 | [WordNet 3.0](https://wordnet.princeton.edu/) | classes, meanings | permissive (Princeton, keep the notice) |
-| [wordfreq](https://pypi.org/project/wordfreq/) 3.1.1 | word frequency | data CC BY-SA 4.0 — the kind the project keeps out of the repo |
-| [wordsegment](https://pypi.org/project/wordsegment/) 1.3.1 | word and word-pair counts | **not checked** for the count files |
+| [wordfreq](https://pypi.org/project/wordfreq/) 3.1.1 | word frequency | data CC BY-SA 4.0 (credit + same licence) |
+| [wordsegment](https://pypi.org/project/wordsegment/) 1.3.1 | word and word-pair counts | Apache 2.0 as a package; see the doubt above |
