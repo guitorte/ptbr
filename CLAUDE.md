@@ -452,6 +452,8 @@ no reordering, no hiding.
   are accepted (`amor/melhor`, but also `mulher/dizer`).
 - Most pairs are rare: 2,108 of 2,302 appear in a single song. No label means "not in this corpus", not
   "never used". Not in `expv2/`.
+- **To remove the whole step**: `git revert 30802dd` (tested: `exp/` goes back exactly to what it was; `en/` and
+  `VISAO.md` stay). Copy of `exp/` from before it: `backup/exp-20270101-175552/`.
 
 ---
 
