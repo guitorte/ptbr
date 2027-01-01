@@ -37,7 +37,7 @@ rima	dog	talk	yes	blind
 rima	unravel	castle	yes	blind	
 rima	labels	betrayal	yes	blind	
 rima	dry	fire	yes	blind	
-rima	twine	lion	so-so	blind	"É a que menos rima" (of the six words); exact level not given
+rima	twine	lion	no	blind	"É a que menos rima"; then: "é não"
 parente	diamond	demand	yes	silent	
 parente	unravel	reveal	yes	silent	
 parente	twine	town	yes	silent	
@@ -61,5 +61,5 @@ linha	twine unravel	fight the battle	yes	blind
 linha	diamond-sharp	eyes and heart	yes	blind	
 linha	labels down	wave of sound	yes	blind	
 linha	ball and twine	storm and crime	yes	blind	
-linha	open it up	poem in luck	so-so	blind	with the next one, "talvez as mais distantes, mas por motivos de consoantes"; exact level not given
-linha	make it dry	age is fly	so-so	blind	see the line above; exact level not given
+linha	open it up	poem in luck	so-so	blind	with the next one, "talvez as mais distantes, mas por motivos de consoantes"; there is an echo, but at a cost: "bem mais lento de falar do que Open It Up"
+linha	make it dry	age is fly	so-so	blind	see the line above: speed or difficulty of saying it

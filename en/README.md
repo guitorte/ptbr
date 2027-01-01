@@ -60,7 +60,15 @@ Reuses `../phonetic-engine.js` and `../vogais.js`; adds **no** copy of the Portu
 
 The last one is where English parts from `frase/`: *vowels decide, consonants are free* does not hold.
 
-Two findings with no rule yet:
+Three findings with no rule yet:
+
+- **Echo has a cost: ease and speed of saying it** (user, 2027-01-01). *open it up / poem in luck* and
+  *make it dry / age is fly* do echo, but "têm um custo diferente, talvez na velocidade ou na dificuldade da
+  pronúncia"; "Poem in Luck é bem mais lento de falar do que Open It Up". A low or high vowel can also
+  weigh in (as in *travel / channel*). First check: total duration in a robot voice (espeak-ng) does **not** show it
+  (*poem in luck* −1%; lines rated yes vary by up to 9%). A robot voice doesn't stumble, so this doesn't refute the ear.
+  Next suspect: **how the sounds join** — *o·pe·ni·tup* links consonant to vowel all the way, *po·em* has two
+  vowels in a row and *in luck* an n against an l; *age is fly* piles up z·f·l.
 
 - **Rhythm and sound are separate scores.** *open it up / poet is done*: same feet, 65% as sound.
 - **Flow is looser than rhyme.** *make it dry / stay alive* works inside a running line, not as a
@@ -71,14 +79,12 @@ Two findings with no rule yet:
 ## 4. How far to trust it
 
 - **Blind test** (2027-01-01): 12 new pairs, rated by the user after listening, with no guess or score shown.
-  The scorer, unchanged, agrees on 4 of 6 words and 4 of 6 lines.
+  The scorer, unchanged, agrees on 3 of 6 words and 4 of 6 lines.
   - Words: a little too harsh. *labels / betrayal* (77) and *dry / fire* (74) are a yes, and it gives
-    so-so (under 80). The order is right: *twine / lion*, "a que menos rima", is its lowest (65).
+    so-so (under 80). *twine / lion* (65, so-so) is a no for the user, but at least it is its lowest.
   - Lines: one real miss. *open it up / poem in luck* got 78, the maximum; for the user it is among the most
     distant, "por motivos de consoantes". *make it dry / age is fly* (30) is the other one.
 - Before that it agreed with 27 of 28 words and 10 of 11 lines, but it had been tuned on those same pairs.
-- The levels of *twine / lion*, *poem in luck* and *age is fly* are written down as so-so; the user only
-  said they were the weakest.
 - In the earlier rounds, **17** ratings were said by the user; the other **30** are Claude's guesses that the
   user, told silence meant agreement, didn't contest. The 12 blind ones are the best evidence here.
 - *want / front* and *knot / cut* may rest on a misheard *want*; worth listening again.
@@ -108,8 +114,8 @@ Tested on a whole song lyric, phrase by phrase.
 
 ## 6. Next steps
 
-1. Find out which consonants count in a line: rate pairs that differ **only** in where the shared
-   consonants fall, **blind** (no guess shown) and listening first (American voice).
+1. Test the cost of saying it: two answers to the same line, same strong vowels and as many shared consonants,
+   one that flows and one that piles sounds up; the user picks, **blind** (no guess shown).
 2. **Leap**: how far the meaning jumps between two lines. See *When the sound is the meaning* in
    `docs/VISAO.md`: each line stands on its own, the meanings are far apart, the sound joins them.
    The score here knows nothing of this, and ranks *high / by* above *high / might*.
