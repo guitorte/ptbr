@@ -92,6 +92,14 @@ Four findings with no rule yet:
     so-so (under 80). *twine / lion* (65, so-so) is a no for the user, but at least it is its lowest.
   - Lines: one real miss. *open it up / poem in luck* got 78, the maximum; for the user it is among the most
     distant, "por motivos de consoantes". *make it dry / age is fly* (30) is the other one.
+- **Round 4**, blind: two sets of four answers, put in order by the user for sound and for fluency.
+  - Sound: the scorer gives **exactly the user's order** in both sets (12 of 12 comparisons). Four of them were
+    between near-equal scores (1 or 2 points), so part of it may be luck.
+  - Fluency: 7 right, 2 wrong, 3 ties. Both misses are *phones can be cut*, which the brake count puts last and
+    the user second, ahead of *over this month* and *homes for this month*. Possible reasons: both of those end in
+    *month* (n + th), and the count ignores hard sounds and how familiar a phrase is. The user isn't a native speaker.
+  - *found at night* comes second in sound "por causa de *night* apenas", and last in fluency: the two scores
+    do part ways.
 - Before that it agreed with 27 of 28 words and 10 of 11 lines, but it had been tuned on those same pairs.
 - In the earlier rounds, **17** ratings were said by the user; the other **30** are Claude's guesses that the
   user, told silence meant agreement, didn't contest. The 12 blind ones are the best evidence here.
@@ -123,8 +131,8 @@ Tested on a whole song lyric, phrase by phrase.
 ## 6. Next steps
 
 1. **Fluency as a second score** (built 2027-01-01, `notaFluencia`, shown by `frases.js` as sound/fluency): the
-   share of passages between vowels that slide. It's a first guess. Round 4 in `avaliacoes.tsv` (8 lines crossing
-   high/low sound with high/low fluency) is waiting for the user's two numbers, blind, to check it.
+   share of passages between vowels that slide. Half right: see the round 4 result in §4. Missing: how hard the
+   sounds themselves are (*month*, *this*), which also depends on who sings.
 2. **Leap**: how far the meaning jumps between two lines. See *When the sound is the meaning* in
    `docs/VISAO.md`: each line stands on its own, the meanings are far apart, the sound joins them.
    The score here knows nothing of this, and ranks *high / by* above *high / might*.
