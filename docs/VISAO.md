@@ -43,6 +43,18 @@ Where each part of the aim shows in the history:
 | at hand, on the phone | favourites, export, the `+` button, thumb reach, iOS long-press, filters in the user's order of use |
 | mirror, not judge | `gancho/` says it in its own text; the tools show and suggest, the writer decides |
 
+### When the sound is the meaning · **confirmed by the user (2027-01-01)**
+
+"Muitas vezes o som é o sentido." When the sound fits, it becomes true and establishes meaning,
+even between lines that prose would not connect. A rhyme that only continues the scene just
+rhymes; one that joins two distant meanings creates a new truth.
+
+But not just any rhyme: the magic has to be "digna de ser mágica". Rhyme is a moment of overload,
+and worn pairs like *coração / razão* tend to spend it on words whose impact is "morno". They
+aren't forbidden: they can be used when the song makes the pair worth it there.
+
+Metre is a separate question and can be adjusted afterwards.
+
 ---
 
 ## 2. The ladder of scales (observation)
