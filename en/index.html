@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rimas em inglês</title>
+<meta name="claude:search" content="Dicionário de rimas em inglês com interface em português. Digite uma palavra e veja rimas, quase-rimas e palavras com as mesmas consoantes ou vogais; digite uma frase e receba frases com o mesmo ritmo e som, com nota de som e de fluência e botão para ouvir. Ferramenta para letristas, rhyme finder.">
+<style>
+/* Mesmas cores do app de rimas (exp/index.html), claro e escuro. */
+:root {
+  color-scheme:light dark;
+  --primary:#1A252C; --accent:#E74C3C; --bg:#F0F3F4; --surface:#FFFFFF; --border:#DFE6EC; --text:#2C3E50; --muted:#66757F;
+  --som:#1E8449; --flu:#2471A3; --trilho:#DFE6EC;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
+  --primary:#E8ECEF; --bg:#181C20; --surface:#23282E; --border:#3A4048; --text:#D5DBE0; --muted:#98A3AD; --som:#2ECC71; --flu:#5DADE2; --trilho:#3A4048; } }
+:root[data-theme=dark] { color-scheme:dark;
+  --primary:#E8ECEF; --bg:#181C20; --surface:#23282E; --border:#3A4048; --text:#D5DBE0; --muted:#98A3AD; --som:#2ECC71; --flu:#5DADE2; --trilho:#3A4048; }
+:root[data-theme=light] { color-scheme:light; }
+*,*::before,*::after { box-sizing:border-box; min-width:0; -webkit-tap-highlight-color:transparent; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+button, input, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--flu); outline-offset:1px; }
+[hidden] { display:none !important; }
+header { position:sticky; top:0; z-index:5; background:var(--surface); border-bottom:1px solid var(--border); padding:10px 12px; }
+header > *, main { max-width:900px; margin-inline:auto; }
+form { display:flex; gap:8px; }
+#q { flex:1; font-size:18px; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:var(--bg); }
+#q::placeholder { color:var(--muted); }
+.b { border:1px solid var(--border); background:var(--surface); border-radius:12px; padding:0 14px; min-height:44px; font-weight:600; }
+.b.on, .b[aria-pressed=true] { background:var(--primary); color:var(--surface); border-color:var(--primary); }
+.fila { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.chip { border:1px solid var(--border); background:var(--surface); border-radius:22px; padding:0 13px; min-height:38px; font-size:14px; font-weight:600; }
+.chip[aria-pressed=true] { background:var(--primary); color:var(--surface); border-color:var(--primary); }
+.chip small { font-weight:500; opacity:.75; }
+select.chip { appearance:auto; max-width:100%; font-size:16px; }
+main { padding:12px 12px 170px; }
+#ritmo { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin:0 0 10px; }
+#ritmo span { font-size:13px; color:var(--muted); border:1px dashed var(--border); border-radius:8px; padding:1px 7px; }
+#ritmo span.f { font-size:16px; font-weight:800; color:var(--text); border:2px solid var(--accent); }
+#ritmo p { margin:0 0 0 4px; font-size:14px; color:var(--muted); }
+.nota { color:var(--muted); font-size:14px; margin:10px 2px; max-width:65ch; }
+#grade { display:grid; gap:8px; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); margin-top:10px; }
+#grade.frases { grid-template-columns:repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+.c { border:2px solid var(--border); background:var(--surface); border-radius:12px; min-height:48px; padding:8px; text-align:center; font-weight:500; overflow-wrap:anywhere; }
+.c.sel { border-color:var(--accent); }
+.c.guardada { box-shadow:inset 0 -4px 0 var(--accent); }
+.frases .c { text-align:left; padding:9px 12px; }
+.medida { display:grid; grid-template-columns:58px 1fr 28px; gap:8px; align-items:center; font-size:12px; color:var(--muted); font-weight:500; }
+.medida i { height:6px; border-radius:3px; background:var(--trilho); overflow:hidden; }
+.medida i b { display:block; height:100%; }
+.medida span:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+#barra { position:fixed; inset:auto 0 0; z-index:6; background:var(--surface); border-top:1px solid var(--border); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow:0 -2px 12px #0002; }
+#barra > * { max-width:900px; margin-inline:auto; }
+#barra strong { display:block; font-size:18px; margin-bottom:8px; overflow-wrap:anywhere; }
+.aviso { padding:30px 14px; text-align:center; color:var(--muted); grid-column:1/-1; }
+footer { margin-top:28px; font-size:13px; color:var(--muted); max-width:70ch; }
+</style>
+</head>
+<body>
+<header>
+  <form id="f">
+    <input id="q" type="search" lang="en" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Palavra ou frase em inglês" aria-label="Palavra ou frase em inglês">
+    <button class="b on" id="ir">Buscar</button>
+    <button class="b" id="verGuardadas" type="button" aria-pressed="false" aria-label="Guardadas">★</button>
+  </form>
+</header>
+<main>
+  <div id="ritmo"></div>
+  <div id="controles" class="fila"></div>
+  <div id="filtros" class="fila" style="margin-top:6px"></div>
+  <p class="nota" id="nota"></p>
+  <div id="grade" aria-live="polite"><p class="aviso" id="carga">Carregando o dicionário… (cerca de 5 MB, só na primeira vez)</p></div>
+  <footer>
+    <p>Exemplos: <button class="chip" data-ex="twine">twine</button> <button class="chip" data-ex="diamond">diamond</button> <button class="chip" data-ex="unravel">unravel</button> <button class="chip" data-ex="out of sight">out of sight</button> <button class="chip" data-ex="make it dry">make it dry</button></p>
+    <p>Pronúncia americana. A nota de som foi afinada pelas avaliações de um só ouvido; a de fluência ainda é um primeiro palpite. As duas informam, não decidem.</p>
+    <p>Fontes: CMUdict (Carnegie Mellon University), WordNet 3.0 (Princeton University), wordfreq (CC BY-SA 4.0), contagens de pares do pacote wordsegment.</p>
+  </footer>
+</main>
+<div id="barra" hidden>
+  <strong id="escolhida" lang="en"></strong>
+  <div class="fila">
+    <button class="chip" id="ouvir">Ouvir</button>
+    <button class="chip" id="ouvirDois">Ouvir as duas</button>
+    <button class="chip" id="guardar" aria-pressed="false">☆ Guardar</button>
+    <button class="chip" id="copiar">Copiar</button>
+    <button class="chip" id="buscarEsta">Buscar esta</button>
+    <button class="chip" id="fechar" aria-label="Fechar">✕</button>
+  </div>
+  <p class="nota" id="semVoz" style="margin:8px 2px 0" hidden>Este aparelho não oferece voz em inglês aqui. Copie e ouça no Google Tradutor.</p>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const GRUPOS = [['rima', 'Rima'], ['quase', 'Quase'], ['solta', 'Solta'], ['cons', 'Consoantes'], ['vog', 'Vogais']];
+const EXPLICA = {
+  rima: 'Mesmo som da vogal forte até o fim.',
+  quase: 'Muda pouco: uma consoante parecida, um som final que some.',
+  solta: 'Muda mais, ou tem uma sílaba a mais. Depende do flow.',
+  cons: 'Consoantes parecidas, com vogais livres:',
+  vog: 'Vogais parecidas, com consoantes livres:' };
+const CLASSES = [['', 'Qualquer classe'], ['n', 'Substantivo'], ['v', 'Verbo'], ['a', 'Adjetivo'], ['r', 'Advérbio']];
+const SENTIDOS = [['', 'Qualquer sentido'], ['18', 'Pessoas'], ['15', 'Lugares'], ['6', 'Objetos'], ['13', 'Comida'], ['8', 'Corpo'], ['5', 'Animais'], ['20', 'Plantas'],
+  ['17,19,27', 'Natureza e substâncias'], ['12', 'Sentimentos'], ['26', 'Estados'], ['4,11,22', 'Ações e eventos'], ['7,9,16,24,25', 'Ideias e qualidades'],
+  ['10', 'Fala e texto'], ['28', 'Tempo'], ['14', 'Grupos e instituições'], ['21', 'Dinheiro e posses'], ['23', 'Quantidades']];
+const SILS = [['', 'Sílabas: todas'], ['1', '1 sílaba'], ['2', '2 sílabas'], ['3', '3 sílabas'], ['4', '4 ou mais']];
+const LOTE = 120;
+
+const est = { q: '', grupo: 'rima', pos: '', sent: '', sil: '', som: false, folga: false, leve: false, r: null, mostra: LOTE, guardadas: false, sel: null };
+let guardadas = [];
+try { const g = JSON.parse(localStorage.getItem('en-guardadas')); if (Array.isArray(g)) guardadas = g.filter(x => typeof x === 'string'); } catch {}
+const limpa = s => s.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]+/g, ' ').replace(/(^|\s)'+|'+(?=\s|$)/g, ' ').trim().replace(/\s+/g, ' ');
+
+/* ── motor, fora da tela ── */
+let vez = 0, parado = false;
+const w = new Worker('worker.js');
+const falha = m => { parado = true; $('grade').innerHTML = `<p class="aviso">Não consegui carregar o dicionário. Recarregue a página.<br><small>${esc(m || '')}</small></p>`; };
+w.onerror = e => falha(e.message);
+w.onmessage = ({ data }) => {
+  if (data.fatal) return falha(data.erro);
+  if (data.pronto || data.id !== vez) return;
+  est.r = data; est.mostra = LOTE;
+  if (data.grupos && !data.grupos[est.grupo].length) est.grupo = (GRUPOS.find(([g]) => data.grupos[g].length) || ['rima'])[0];
+  desenha();
+};
+function pede() {
+  if (parado) return;
+  est.r = null; escolhe(null); desenha();
+  w.postMessage({ id: ++vez, q: est.q, op: { som: est.som, folga: est.folga, leve: est.leve } });
+}
+function busca(txt, naHash = true) {
+  const q = limpa(txt);
+  if (!q) return;
+  est.guardadas = false; $('q').value = q;
+  if (q !== est.q) { est.grupo = 'rima'; est.folga = false; }
+  est.q = q;
+  if (naHash && /^[a-z ]+$/.test(q)) { const h = '#' + q.replace(/ /g, '-'); if (location.hash !== h) location.hash = h; }
+  pede(); scrollTo(0, 0);
+}
+
+/* ── desenho ── */
+const chip = (ac, txt, on) => `<button class="chip" data-ac="${ac}" aria-pressed="${!!on}">${txt}</button>`;
+const lista = (ac, op, v) => `<select class="chip" data-ac="${ac}" aria-label="${op[0][1]}">${op.map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+const passa = x => (!est.pos || x.pos.includes(est.pos)) && (!est.sent || est.sent.split(',').some(s => x.sent.includes(+s)))
+  && (!est.sil || (est.sil === '4' ? x.sil >= 4 : x.sil === +est.sil));
+const carta = (t, extra = '') => `<button class="c${guardadas.includes(t) ? ' guardada' : ''}${est.sel === t ? ' sel' : ''}" lang="en" data-t="${esc(t)}">${esc(t)}${extra}</button>`;
+const medida = (nome, n, cor) => `<span class="medida"><span>${nome}</span><i><b style="width:${Math.min(100, n)}%;background:var(--${cor})"></b></i><span>${n}</span></span>`;
+const mais = n => n > est.mostra ? `<button class="b" data-ac="mais" style="grid-column:1/-1">Mostrar mais (${(n - est.mostra).toLocaleString('pt-BR')})</button>` : '';
+
+function desenha() {
+  const r = est.r, g = $('grade');
+  $('verGuardadas').setAttribute('aria-pressed', est.guardadas);
+  $('ritmo').innerHTML = $('controles').innerHTML = $('filtros').innerHTML = $('nota').textContent = ''; g.className = '';
+  if (est.guardadas) {
+    $('nota').textContent = guardadas.length ? `${guardadas.length} guardada${guardadas.length > 1 ? 's' : ''}, só neste aparelho.` : '';
+    if (guardadas.length) $('controles').innerHTML = chip('copiarTudo', 'Copiar todas');
+    if (guardadas.some(t => t.includes(' '))) g.className = 'frases';
+    g.innerHTML = guardadas.map(t => carta(t)).join('') || '<p class="aviso">Nada guardado ainda. Toque num resultado e em ☆ Guardar.</p>';
+    return;
+  }
+  if (!r) { g.innerHTML = '<p class="aviso">Procurando…</p>'; return; }
+  if (r.erro) { g.innerHTML = `<p class="aviso">Algo deu errado nessa busca.<br><small>${esc(r.erro)}</small></p>`; return; }
+  if (r.faltam) { g.innerHTML = `<p class="aviso">Não conheço a pronúncia de <b>${r.faltam.map(esc).join(', ')}</b>.<br>Confira a grafia ou tente outra forma.</p>`; return; }
+  $('ritmo').innerHTML = r.sil.map(s => `<span class="${s.forte ? 'f' : ''}">${esc(s.v)}</span>`).join('');
+  if (r.grupos) {
+    $('controles').innerHTML = GRUPOS.map(([k, t]) => chip('g:' + k, `${t} <small>${r.grupos[k].filter(passa).length}</small>`, est.grupo === k)).join('');
+    $('filtros').innerHTML = lista('pos', CLASSES, est.pos) + lista('sil', SILS, est.sil) + lista('sent', SENTIDOS, est.sent);
+    const l = r.grupos[est.grupo].filter(passa);
+    $('nota').textContent = EXPLICA[est.grupo] + (r.leg[est.grupo] ? ` ${r.leg[est.grupo]}.` : '') + ' As mais comuns primeiro.';
+    g.innerHTML = l.slice(0, est.mostra).map(x => carta(x.t)).join('') + mais(l.length) || `<p class="aviso">${est.pos || est.sent || est.sil ? 'Nada com esses filtros.' : 'Nada aqui. Tente outro grupo.'}</p>`;
+    return;
+  }
+  if (r.longa) { g.innerHTML = '<p class="aviso">Frase longa demais (até 12 sílabas).<br>Trechos de 3 ou 4 batidas dão os melhores resultados.</p>'; return; }
+  $('controles').innerHTML = chip('natural', 'Mais natural', !est.som) + chip('som', 'Mais som', est.som) + chip('leve', 'Fáceis de dizer', est.leve) + chip('folga', 'Vogais parecidas', est.folga);
+  $('nota').textContent = `Mesmas batidas e vogais fortes. Fluência da sua frase: ${r.flu}.`;
+  g.className = 'frases';
+  g.innerHTML = r.lista.map(x => carta(x.t, medida('Som', x.som, 'som') + medida('Fluência', x.flu, 'flu'))).join('')
+    || `<p class="aviso">Nenhuma frase com exatamente essas vogais.${est.folga ? ' Tente um trecho menor.' : '<br><br><button class="b" data-ac="folga">Aceitar vogais parecidas</button>'}</p>`;
+}
+
+/* ── voz ── */
+const temVoz = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const voz = () => { const v = speechSynthesis.getVoices(); return v.find(x => /en[-_]US/i.test(x.lang) && x.localService) || v.find(x => /en[-_]US/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)); };
+if (temVoz) speechSynthesis.getVoices();
+function fala(...textos) {
+  if (!temVoz) { $('semVoz').hidden = false; return; }
+  speechSynthesis.cancel();
+  let comecou = false;
+  textos.forEach(t => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .9; const v = voz(); if (v) u.voice = v; u.onstart = () => { comecou = true; $('semVoz').hidden = true; }; speechSynthesis.speak(u); });
+  setTimeout(() => { if (!comecou) $('semVoz').hidden = false; }, 2500);
+}
+
+/* ── barra da escolhida ── */
+function escolhe(t) {
+  est.sel = t; $('barra').hidden = !t;
+  document.querySelectorAll('.c').forEach(c => c.classList.toggle('sel', c.dataset.t === t));
+  if (!t) return;
+  $('escolhida').textContent = t; $('copiar').textContent = 'Copiar';
+  $('ouvirDois').hidden = !est.q || est.q === t;
+  const tem = guardadas.includes(t);
+  $('guardar').textContent = tem ? '★ Guardada' : '☆ Guardar'; $('guardar').setAttribute('aria-pressed', tem);
+}
+async function copia(t, b) { try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado ✓'; } catch { b.textContent = 'Não deu para copiar'; } }
+
+$('f').onsubmit = e => { e.preventDefault(); $('q').blur(); busca($('q').value); };
+$('verGuardadas').onclick = () => { est.guardadas = !est.guardadas; escolhe(null); desenha(); };
+$('grade').onclick = e => { const c = e.target.closest('.c'); if (c) escolhe(c.dataset.t); };
+$('ouvir').onclick = () => fala(est.sel);
+$('ouvirDois').onclick = () => fala(est.q, est.sel);
+$('copiar').onclick = e => copia(est.sel, e.target);
+$('buscarEsta').onclick = () => busca(est.sel);
+$('fechar').onclick = () => escolhe(null);
+$('guardar').onclick = () => {
+  const t = est.sel; guardadas = guardadas.includes(t) ? guardadas.filter(x => x !== t) : [...guardadas, t];
+  try { localStorage.setItem('en-guardadas', JSON.stringify(guardadas)); } catch {}
+  document.querySelectorAll('.c').forEach(c => c.classList.toggle('guardada', guardadas.includes(c.dataset.t)));
+  escolhe(t);
+};
+document.addEventListener('click', e => {
+  const ex = e.target.closest('[data-ex]'); if (ex) return busca(ex.dataset.ex);
+  const ac = e.target.closest('button[data-ac]')?.dataset.ac; if (!ac) return;
+  if (ac.startsWith('g:')) { est.grupo = ac.slice(2); est.mostra = LOTE; desenha(); }
+  else if (ac === 'mais') { est.mostra += LOTE * 2; desenha(); }
+  else if (ac === 'copiarTudo') copia(guardadas.join('\n'), e.target);
+  else { if (ac === 'natural') est.som = false; else if (ac === 'som') est.som = true; else est[ac] = !est[ac]; pede(); }
+});
+document.addEventListener('change', e => { const ac = e.target.dataset?.ac; if (ac) { est[ac] = e.target.value; est.mostra = LOTE; desenha(); } });
+const daHash = () => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch {} const q = limpa(h.replace(/-/g, ' ')); if (q && q !== est.q) busca(q, false); };
+addEventListener('hashchange', daHash);
+daHash(); if (!est.q) busca('out of sight', false);
+}
+</script>
+</body>
+</html>

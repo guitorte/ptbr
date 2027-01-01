@@ -1,21 +1,16 @@
 /**
- * node en/frases.js [--som] [--folga] "out of sight" "make it dry" …
+ * node en/frases.js [--som] [--folga] [--leve] "out of sight" "make it dry" …
  * Phrases with the same beats and strong vowels, built word by word from common word pairs.
  *   (default)  natural first: how often the words go together
  *   --som      the sound score also counts
+ *   --leve     only lines at least as fluent as the one typed
  *   --folga    strong vowels may be near instead of equal (needed for whole lines and rare sounds: oil)
+ * Each result shows: words sound/fluency (0–100; sound tops out at 78).
  */
 'use strict';
-const fs = require('fs'), path = require('path');
-const M = require('./motor.js');
-const conta = new Map(), pares = new Map();
-for (const l of fs.readFileSync(path.join(M.DADOS, 'unigrams.txt'), 'utf8').split('\n')) { const [w, n] = l.split('\t'); conta.set(w, +n); }
-for (const l of fs.readFileSync(path.join(M.DADOS, 'bigrams.txt'), 'utf8').split('\n')) {
-    const [k, n] = l.split('\t'); if (!n) continue;
-    const [a, b] = k.toLowerCase().split(' ');
-    if (!pares.has(a)) pares.set(a, new Map());
-    pares.get(a).set(b, (pares.get(a).get(b) || 0) + +n);
-}
+(function (raiz) {
+// conta: Map word → count; pares: Map word → Map next word → count
+function criarFrases(M, conta, pares) {
 const TOTAL = 1024908267229;
 // Web-page debris of the pair list (menus, months, porn)
 const LIXO = new Set(('usa inc jan feb mar apr jun jul aug sep oct nov dec http www com pm am edu org porn sex nude anal xxx fuck fucking ' +
@@ -59,7 +54,7 @@ function gerar(texto, { folga = false, feixe = 6000 } = {}) {
     }
     return camadas[n].filter(x => !PEQUENAS.has(x.ws.at(-1).w)).map(x => ({
         txt: x.ws.map(p => p.w).join(' '), ini: x.ws[0].w, fim: x.ws.at(-1).w,
-        nota: M.notaLinha(T, M.linha(x.ws)), natural: x.lp / x.ws.length }));
+        nota: M.notaLinha(T, M.linha(x.ws)), fluencia: M.notaFluencia(x.ws), natural: x.lp / x.ws.length }));
 }
 function variar(lista, { som = false, piso = 60, lim = 30 } = {}) {              // no more than a few with the same start / end
     const v = x => x.natural + (som ? x.nota / 15 : 0), ini = {}, fim = {}, out = [];
@@ -70,12 +65,29 @@ function variar(lista, { som = false, piso = 60, lim = 30 } = {}) {             
     }
     return out;
 }
-module.exports = { gerar, variar };
+return { gerar, variar, PALAVRAS };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+const fs = require('fs'), path = require('path');
+const M = require('./motor.js');
+const conta = new Map(), pares = new Map();
+for (const l of fs.readFileSync(path.join(M.DADOS, 'unigrams.txt'), 'utf8').split('\n')) { const [w, n] = l.split('\t'); conta.set(w, +n); }
+for (const l of fs.readFileSync(path.join(M.DADOS, 'bigrams.txt'), 'utf8').split('\n')) {
+    const [k, n] = l.split('\t'); if (!n) continue;
+    const [a, b] = k.toLowerCase().split(' ');
+    if (!pares.has(a)) pares.set(a, new Map());
+    pares.get(a).set(b, (pares.get(a).get(b) || 0) + +n);
+}
+const F = criarFrases(M, conta, pares), { gerar, variar } = F;
+module.exports = Object.assign(F, { conta, pares });
 if (require.main === module) {
-    const a = process.argv.slice(2), som = a.includes('--som'), folga = a.includes('--folga');
+    const a = process.argv.slice(2), som = a.includes('--som'), folga = a.includes('--folga'), leve = a.includes('--leve');
     for (const q of a.filter(x => !x.startsWith('--'))) {
-        const T = M.alvo(q);
-        console.log(`\n## ${q}  ${T.s.map(x => x.s ? M.mostrar(x.v).toUpperCase() : M.mostrar(x.v)).join(' ')}`);
-        console.log(variar(gerar(q, { folga }), { som, piso: folga ? 45 : 60 }).map(x => `${x.txt} ${x.nota}`).join(' | ') || '—');
+        const T = M.alvo(q), fl = M.notaFluencia(M.frase(q));
+        console.log(`\n## ${q}  ${T.s.map(x => x.s ? M.mostrar(x.v).toUpperCase() : M.mostrar(x.v)).join(' ')}  fluency ${fl}`);
+        console.log(variar(gerar(q, { folga }).filter(x => !leve || x.fluencia >= fl), { som, piso: folga ? 45 : 60 }).map(x => `${x.txt} ${x.nota}/${x.fluencia}`).join(' | ') || '—');
     }
 }
+} else raiz.criarFrases = criarFrases;
+})(typeof self !== 'undefined' ? self : this);
