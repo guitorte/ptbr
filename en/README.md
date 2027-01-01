@@ -70,12 +70,21 @@ Two findings with no rule yet:
 
 ## 4. How far to trust it
 
-- It agrees with 27 of 28 word pairs and 10 of 11 lines, **but it was tuned on those same pairs**.
-  The 12 `pending` pairs were never rated: they are the real test, and the first thing to do next.
-- Only **17** ratings were said by the user. The other **30** are Claude's guesses that the user,
-  told silence meant agreement, didn't contest.
+- **Blind test** (2027-01-01): 12 new pairs, rated by the user after listening, with no guess or score shown.
+  The scorer, unchanged, agrees on 4 of 6 words and 4 of 6 lines.
+  - Words: a little too harsh. *labels / betrayal* (77) and *dry / fire* (74) are a yes, and it gives
+    so-so (under 80). The order is right: *twine / lion*, "a que menos rima", is its lowest (65).
+  - Lines: one real miss. *open it up / poem in luck* got 78, the maximum; for the user it is among the most
+    distant, "por motivos de consoantes". *make it dry / age is fly* (30) is the other one.
+- Before that it agreed with 27 of 28 words and 10 of 11 lines, but it had been tuned on those same pairs.
+- The levels of *twine / lion*, *poem in luck* and *age is fly* are written down as so-so; the user only
+  said they were the weakest.
+- In the earlier rounds, **17** ratings were said by the user; the other **30** are Claude's guesses that the
+  user, told silence meant agreement, didn't contest. The 12 blind ones are the best evidence here.
 - *want / front* and *knot / cut* may rest on a misheard *want*; worth listening again.
-- The two-consonant rule is probably too harsh: *make me dry / stay the night* gets 21.
+- Counting shared consonants is too crude. It is too harsh at times (*make me dry / stay the night* gets 21) and
+  too generous at others: *open it up* and *poem in luck* share p and n, and that alone gives full marks.
+  Perhaps what counts is **where** the consonants fall. One pair isn't enough to set a rule.
 - The vowel distances used for the vowel skeleton (`POS`) are a first guess, never rated.
 - Line scores stop at 78; that is the maximum, not a mediocre mark.
 - American pronunciation throughout.
@@ -99,7 +108,8 @@ Tested on a whole song lyric, phrase by phrase.
 
 ## 6. Next steps
 
-1. Rate the `pending` pairs, **listening first** (any text-to-speech, American voice).
+1. Find out which consonants count in a line: rate pairs that differ **only** in where the shared
+   consonants fall, **blind** (no guess shown) and listening first (American voice).
 2. **Leap**: how far the meaning jumps between two lines. See *When the sound is the meaning* in
    `docs/VISAO.md`: each line stands on its own, the meanings are far apart, the sound joins them.
    The score here knows nothing of this, and ranks *high / by* above *high / might*.

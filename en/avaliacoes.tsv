@@ -1,7 +1,8 @@
 # The user's ear on English pairs, 2026-12-29 → 2027-01-01. American pronunciation.
 # rating: yes / so-so / no, or the percentage the user gave (sound only).
 # source: user = said by the user · silent = Claude's guess, kept because the user was told that
-#   anything not mentioned would count as agreed (weaker evidence) · pending = never rated.
+#   anything not mentioned would count as agreed (weaker evidence) · pending = never rated
+#   · blind = said by the user without seeing any guess or score (2027-01-01, "Silence is yes"): the strongest.
 type	a	b	rating	source	note
 rima	twine	time	yes	silent	
 rima	sharp	heart	yes	silent	
@@ -31,12 +32,12 @@ rima	table	maple	yes	silent
 rima	little	giggle	yes	silent	
 rima	down	drowning	so-so	silent	
 rima	bit	bed	so-so	silent	
-rima	want	swan		pending	
-rima	dog	talk		pending	
-rima	unravel	castle		pending	
-rima	labels	betrayal		pending	
-rima	dry	fire		pending	
-rima	twine	lion		pending	
+rima	want	swan	yes	blind	
+rima	dog	talk	yes	blind	
+rima	unravel	castle	yes	blind	
+rima	labels	betrayal	yes	blind	
+rima	dry	fire	yes	blind	
+rima	twine	lion	so-so	blind	"É a que menos rima" (of the six words); exact level not given
 parente	diamond	demand	yes	silent	
 parente	unravel	reveal	yes	silent	
 parente	twine	town	yes	silent	
@@ -56,9 +57,9 @@ linha	open it up	over the sun	40	user	same case, less so
 linha	labels down	gate and town	75	silent	
 linha	labels down	pace a couch	20	silent	
 linha	diamond-sharp	crime and parts	70	user	
-linha	twine unravel	fight the battle		pending	
-linha	diamond-sharp	eyes and heart		pending	
-linha	labels down	wave of sound		pending	
-linha	ball and twine	storm and crime		pending	
-linha	open it up	poem in luck		pending	
-linha	make it dry	age is fly		pending	
+linha	twine unravel	fight the battle	yes	blind	
+linha	diamond-sharp	eyes and heart	yes	blind	
+linha	labels down	wave of sound	yes	blind	
+linha	ball and twine	storm and crime	yes	blind	
+linha	open it up	poem in luck	so-so	blind	with the next one, "talvez as mais distantes, mas por motivos de consoantes"; exact level not given
+linha	make it dry	age is fly	so-so	blind	see the line above; exact level not given
