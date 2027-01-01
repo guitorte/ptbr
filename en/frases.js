@@ -8,16 +8,9 @@
  * Each result shows: words sound/fluency (0–100; sound tops out at 78).
  */
 'use strict';
-const fs = require('fs'), path = require('path');
-const M = require('./motor.js');
-const conta = new Map(), pares = new Map();
-for (const l of fs.readFileSync(path.join(M.DADOS, 'unigrams.txt'), 'utf8').split('\n')) { const [w, n] = l.split('\t'); conta.set(w, +n); }
-for (const l of fs.readFileSync(path.join(M.DADOS, 'bigrams.txt'), 'utf8').split('\n')) {
-    const [k, n] = l.split('\t'); if (!n) continue;
-    const [a, b] = k.toLowerCase().split(' ');
-    if (!pares.has(a)) pares.set(a, new Map());
-    pares.get(a).set(b, (pares.get(a).get(b) || 0) + +n);
-}
+(function (raiz) {
+// conta: Map word → count; pares: Map word → Map next word → count
+function criarFrases(M, conta, pares) {
 const TOTAL = 1024908267229;
 // Web-page debris of the pair list (menus, months, porn)
 const LIXO = new Set(('usa inc jan feb mar apr jun jul aug sep oct nov dec http www com pm am edu org porn sex nude anal xxx fuck fucking ' +
@@ -72,7 +65,22 @@ function variar(lista, { som = false, piso = 60, lim = 30 } = {}) {             
     }
     return out;
 }
-module.exports = { gerar, variar };
+return { gerar, variar, PALAVRAS };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+const fs = require('fs'), path = require('path');
+const M = require('./motor.js');
+const conta = new Map(), pares = new Map();
+for (const l of fs.readFileSync(path.join(M.DADOS, 'unigrams.txt'), 'utf8').split('\n')) { const [w, n] = l.split('\t'); conta.set(w, +n); }
+for (const l of fs.readFileSync(path.join(M.DADOS, 'bigrams.txt'), 'utf8').split('\n')) {
+    const [k, n] = l.split('\t'); if (!n) continue;
+    const [a, b] = k.toLowerCase().split(' ');
+    if (!pares.has(a)) pares.set(a, new Map());
+    pares.get(a).set(b, (pares.get(a).get(b) || 0) + +n);
+}
+const F = criarFrases(M, conta, pares), { gerar, variar } = F;
+module.exports = Object.assign(F, { conta, pares });
 if (require.main === module) {
     const a = process.argv.slice(2), som = a.includes('--som'), folga = a.includes('--folga'), leve = a.includes('--leve');
     for (const q of a.filter(x => !x.startsWith('--'))) {
@@ -81,3 +89,5 @@ if (require.main === module) {
         console.log(variar(gerar(q, { folga }).filter(x => !leve || x.fluencia >= fl), { som, piso: folga ? 45 : 60 }).map(x => `${x.txt} ${x.nota}/${x.fluencia}`).join(' | ') || '—');
     }
 }
+} else raiz.criarFrases = criarFrases;
+})(typeof self !== 'undefined' ? self : this);

@@ -1,9 +1,12 @@
 # en/ — the English ear (experiment)
 
-Can the project's idea work in English? This folder keeps the answer so far: a command-line
-prototype, the **user's ratings** of English pairs, and the rules drawn from them
-(2026-12-29 → 2027-01-01). There is **no page**: nothing here is linked from the app, and `exp/`
-is untouched.
+Can the project's idea work in English? This folder holds the answer so far: a **page with a dictionary**
+(`index.html`), the engine behind it, the **user's ratings** of English pairs and the rules drawn from them
+(2026-12-29 → 2027-01-01). `SESSAO.md` records how it came about, with the user's words.
+
+The page is **not live**: its data isn't in the repo (§7), so on GitHub Pages it can only say that the dictionary
+didn't load. The working copy is private to the user: https://claude.ai/artifact/82UkBbo6p2uoLpPSsT8pgL
+Nothing in the app links here, and `exp/` doesn't depend on it.
 
 **The ratings are the valuable part.** The code can be rewritten; the ear behind it can't.
 
@@ -14,6 +17,7 @@ is untouched.
 ```bash
 pip install msgpack
 python3 en/preparar.py                      # once: downloads the data into en/dados/ (13 MB, not committed)
+node en/empacotar.js                        # packs the data for the page; then serve the repo and open /en/
 node en/palavras.js twine diamond           # rhymes, same consonants, same vowels
 node en/frases.js "out of sight"            # phrases, natural first
 node en/frases.js --som "out of sight"      # the sound score also counts
@@ -24,6 +28,8 @@ node en/testar.js                           # the scorer against the ratings
 
 | File | Role |
 |---|---|
+| `index.html`, `worker.js` | The page (§1b) and the worker that loads the data and searches |
+| `SESSAO.md` | Session record: method, sound and sense, the lyric rewritten with the tool |
 | `avaliacoes.tsv` | The ratings, with the user's own words where they gave a reason |
 | `motor.js` | Reads English by pronunciation; scores two words (`notaPalavra`) or two lines (`notaLinha`), 0–100 |
 | `frases.js` | Builds phrases on the beats and strong vowels of the one typed, chaining common word pairs |
@@ -31,8 +37,23 @@ node en/testar.js                           # the scorer against the ratings
 | `fluencia.js` | Shows the "brakes" in a line (vowels in a row, consonants piling up) and its fluency score |
 | `testar.js` | Shows every rating the scorer disagrees with |
 | `preparar.py` | Downloads the sources, builds `dados/` |
+| `empacotar.js` | `dados/` → `palavras.json` (39,944 words) + `pares.json` for the page, 5.3 MB |
 
 Reuses `../phonetic-engine.js` and `../vogais.js`; adds **no** copy of the Portuguese engine.
+
+`motor.js` and `frases.js` are dual-mode: `require()` in Node, `criarMotor` / `criarFrases` in the worker.
+
+### 1b. The page
+
+- **One word** → Rima / Quase / Solta / Consoantes / Vogais, commonest first, filtered by class, syllables and
+  meaning (WordNet's categories, grouped). **A phrase** (up to 12 syllables) → phrases with the same beats and strong vowels.
+- Phrases: **Mais natural ↔ Mais som**, **Fáceis de dizer** (`--leve`), **Vogais parecidas** (`--folga`). Each shows
+  Som and Fluência. Som is rescaled so that 78 reads 100.
+- Tap a result: hear it, hear it after yours, save (`localStorage['en-guardadas']`), copy, search it.
+  No voice on the device → it says so and points to Google Translate.
+- Hash = the search: `#twine`, `#out-of-sight`.
+- **To update the private copy**: copy `index.html`, `worker.js`, `motor.js`, `frases.js`, `../phonetic-engine.js`,
+  `../vogais.js` and `dados/{palavras,pares}.json` into one folder, drop the `../` in `worker.js`, and republish to that address.
 
 ---
 
@@ -138,9 +159,9 @@ Tested on a whole song lyric, phrase by phrase.
    The score here knows nothing of this, and ranks *high / by* above *high / might*.
 3. **Wear**: "in X songs" beside a rhyme, as neutral information — no red mark, no demotion. Built for
    Portuguese on 2027-01-01 (`build-desgaste.js`, shown in `exp/`); English would need an English corpus.
-4. A page: Natural ↔ Sound switch, separate rhythm and sound scores, rhyme / flow setting, 🔊 per result.
+4. **Use the page to write something real** and note what was missing. Settle the data licences before it goes live (§7).
 
-Not carried over from the session: English trials of `som/` and `gancho/` (they ran, uncalibrated).
+English trials of `som/` and `gancho/` ran once, uncalibrated, and weren't kept: see `SESSAO.md` §5.
 
 ---
 

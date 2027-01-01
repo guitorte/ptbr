@@ -4,22 +4,15 @@
  * Reads English by pronunciation (CMUdict), never by spelling, and scores how
  * close two words or two lines sound, 0–100. The weights were set by hand from
  * the user's ratings (avaliacoes.tsv) — see README.md for the rule behind each.
- * Node only. Needs en/dados/ (python3 en/preparar.py).
+ * Dual-mode: in Node, require() gives the engine ready (needs en/dados/: python3 en/preparar.py);
+ * in the browser, self.criarMotor(BASE, PhoneticEngine, simEsq) — see worker.js.
  *
  * Every sound is ONE character. Diphthongs and affricates use capitals / c:
  *   A=aʊ  I=aɪ  E=eɪ  O=oʊ  Y=ɔɪ  c=tʃ  J=dʒ
  */
 'use strict';
-const fs = require('fs'), path = require('path');
-const PE = require('../phonetic-engine.js');
-const { simEsq } = require('../vogais.js');
-
-const DADOS = path.join(__dirname, 'dados');
-if (!fs.existsSync(path.join(DADOS, 'base.json'))) {
-    console.error('en/dados/ is missing. Run: pip install msgpack && python3 en/preparar.py');
-    process.exit(1);
-}
-const BASE = JSON.parse(fs.readFileSync(path.join(DADOS, 'base.json'), 'utf8'));
+(function (raiz) {
+function criarMotor(BASE, PE, simEsq) {
 
 /* ── sounds ───────────────────────────────────────────────── */
 const V = { AA:'ɑ', AE:'æ', AH:'ʌ', AO:'ɔ', AW:'A', AY:'I', EH:'ɛ', ER:'ɝ', EY:'E', IH:'ɪ', IY:'i', OW:'O', OY:'Y', UH:'ʊ', UW:'u' };
@@ -146,9 +139,14 @@ function notaRima(a, b) {                                                       
     if (clara.test(sA) && escura.test(sB) || clara.test(sB) && escura.test(sA)) pena += 12;
     return Math.max(0, Math.round(100 - pena));
 }
-const rimasDe = w => (pronuncias.get(w) || []).slice(0, 3).map(pr => {
-    const p = perfil(w, pr); return p.fraca ? null : p.f.slice(p.t);
-}).filter(Boolean);
+const memoRimas = new Map();
+function rimasDe(w) {
+    let r = memoRimas.get(w);
+    if (!r) memoRimas.set(w, r = (pronuncias.get(w) || []).slice(0, 3).map(pr => {
+        const p = perfil(w, pr); return p.fraca ? null : p.f.slice(p.t);
+    }).filter(Boolean));
+    return r;
+}
 // Best pair among the listed pronunciations; a non-first one costs 10 (want / haunt).
 function notaPalavra(a, b) {
     let m = 0;
@@ -208,5 +206,17 @@ function notaFluencia(ps) {                                                     
     return passagens < 1 ? 100 : Math.max(0, Math.round(100 * (1 - n / passagens)));
 }
 
-module.exports = { freios, notaFluencia, DADOS, FRACAS, dicionario, porPalavra, frase, perfil, esqueletos, mostrar, ehVogal, custoVogal, custoConsoante, simEsq,
+return { freios, notaFluencia, FRACAS, dicionario, porPalavra, frase, perfil, esqueletos, mostrar, ehVogal, custoVogal, custoConsoante, simEsq,
                    notaRima, notaPalavra, linha, alvo, ritmo, notaLinha };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    const fs = require('fs'), path = require('path'), DADOS = path.join(__dirname, 'dados');
+    if (!fs.existsSync(path.join(DADOS, 'base.json'))) {
+        console.error('en/dados/ is missing. Run: pip install msgpack && python3 en/preparar.py');
+        process.exit(1);
+    }
+    const BASE = JSON.parse(fs.readFileSync(path.join(DADOS, 'base.json'), 'utf8'));
+    module.exports = Object.assign(criarMotor(BASE, require('../phonetic-engine.js'), require('../vogais.js').simEsq), { DADOS, BASE });
+} else raiz.criarMotor = criarMotor;
+})(typeof self !== 'undefined' ? self : this);
