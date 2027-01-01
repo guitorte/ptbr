@@ -1,0 +1,64 @@
+# The user's ear on English pairs, 2026-12-29 → 2027-01-01. American pronunciation.
+# rating: yes / so-so / no, or the percentage the user gave (sound only).
+# source: user = said by the user · silent = Claude's guess, kept because the user was told that
+#   anything not mentioned would count as agreed (weaker evidence) · pending = never rated.
+type	a	b	rating	source	note
+rima	twine	time	yes	silent	
+rima	sharp	heart	yes	silent	
+rima	unravel	apple	yes	user	guess was so-so
+rima	crowned	down	yes	user	
+rima	dry	ride	so-so	silent	
+rima	labels	angels	yes	silent	
+rima	want	haunt	yes	user	first so-so ("hunt seria melhor"); changed after listening: "Funciona sim"
+rima	twine	tiny	so-so	user	depends on the rest of the flow, but could work
+rima	beg	bed	yes	silent	
+rima	king	thin	yes	silent	
+rima	sharp	stop	so-so	silent	
+rima	unravel	level	yes	silent	
+rima	twine	coin	so-so	silent	
+rima	crowned	count	yes	silent	
+rima	well	help	so-so	silent	
+rima	knot	thought	yes	silent	
+rima	labels	tales	so-so	silent	
+rima	me	money	no	silent	
+rima	beg	back	so-so	user	"Talvez funcionasse"
+rima	twine	find	yes	silent	
+rima	want	front	so-so	user	rated before listening to "want"; worth a second listen
+rima	knot	cut	so-so	silent	idem
+rima	travel	channel	so-so	user	the ending differs: "Travel é mais grave do que channel"
+rima	had	hand	so-so	user	"Talvez funcionasse"
+rima	table	maple	yes	silent	
+rima	little	giggle	yes	silent	
+rima	down	drowning	so-so	silent	
+rima	bit	bed	so-so	silent	
+rima	want	swan		pending	
+rima	dog	talk		pending	
+rima	unravel	castle		pending	
+rima	labels	betrayal		pending	
+rima	dry	fire		pending	
+rima	twine	lion		pending	
+parente	diamond	demand	yes	silent	
+parente	unravel	reveal	yes	silent	
+parente	twine	town	yes	silent	
+parente	table	double	yes	silent	
+parente	unravel	marvel	so-so	silent	
+parente	unravel	companion	no	user	"Diferença muito grande de vogais", though the dictionary gives both ə·æ·ə
+parente	never get it	energetic	yes	silent	
+parente	ball and twine	glorify	so-so	user	"Até pode funcionar em alguns casos"
+linha	make it dry	shade in sight	yes	silent	
+linha	open it up	poet is done	65	user	works as poetic feet; as sound, 65%. "poet" tends to one syllable
+linha	labels down	raise the mouth	30	user	
+linha	labels down	day and house	70	user	
+linha	twine unravel	bite the barrels	yes	silent	
+linha	diamond-sharp	eyes of tom	no	user	
+linha	make it dry	stay alive	so-so	user	works inside a flow, not as a rhyme between two lines
+linha	open it up	over the sun	40	user	same case, less so
+linha	labels down	gate and town	75	silent	
+linha	labels down	pace a couch	20	silent	
+linha	diamond-sharp	crime and parts	70	user	
+linha	twine unravel	fight the battle		pending	
+linha	diamond-sharp	eyes and heart		pending	
+linha	labels down	wave of sound		pending	
+linha	ball and twine	storm and crime		pending	
+linha	open it up	poem in luck		pending	
+linha	make it dry	age is fly		pending	
